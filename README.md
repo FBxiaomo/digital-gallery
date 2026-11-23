@@ -14,8 +14,8 @@
 ## 目录结构
 
 ```
-landing.html        引导页（站点入口，含设备精选与使用说明）
-index.html          图鉴主页面
+index.html          图鉴主页面（站点入口）
+landing.html        引导页（设备精选与使用说明）
 analysis.html       数据分析页
 device.html         设备独立详情页（?category=&id=）
 easter-egg.js       白厄彩蛋脚本（按需异步加载）
@@ -48,7 +48,7 @@ docs/               课程项目文档（PRD、迭代计划）
 
 ## 本地运行
 
-直接用浏览器打开 `landing.html` 或 `index.html` 即可，或起一个静态服务器：
+直接用浏览器打开 `index.html` 即可进入图鉴，打开 `landing.html` 查看引导页；也可以起一个静态服务器：
 
 ```bash
 python -m http.server 8080

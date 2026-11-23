@@ -1,0 +1,21 @@
+[data-theme="dark"][data-theme-preset="ocean"] {
+  --formgrid-ink: #6b7280;
+  --formgrid-paper: #1a1a1a;
+  --formgrid-shadow: 4px 4px 0 rgba(0,0,0,0.38);
+  --formgrid-shadow-soft: 2px 2px 0 rgba(0,0,0,0.34);
+  --formgrid-shadow-hover: 3px 3px 0 rgba(0,0,0,0.42);
+  --formgrid-control-shadow: 2px 2px 0 rgba(0,0,0,0.30);
+  --formgrid-topbar-shadow: 0 3px 0 rgba(0,0,0,0.32);
+  --formgrid-dot: rgba(255,255,255,0.07);
+}
+
+html[data-page="device"][data-theme="dark"][data-theme-preset="ocean"] .purchase-link.is-jd {
+  background: linear-gradient(180deg,rgba(255,99,89,0.22),rgba(255,99,89,0.15));
+  border-color: rgba(255,130,120,0.30);
+  color: #ffa49d;
+}
+
+html[data-page="device"][data-theme="dark"][data-theme-preset="ocean"] .purchase-link.is-jd:hover {
+  background: linear-gradient(180deg,rgba(255,99,89,0.30),rgba(255,99,89,0.22));
+  color: #ffc0ba;
+}

@@ -15,9 +15,9 @@
   try {
     var saved = localStorage.getItem('theme');
     var savedPreset = localStorage.getItem('theme-preset');
-    var validPreset = ['default', 'ocean', 'forest'].indexOf(savedPreset) !== -1;
+    var validPreset = ['default', 'ocean'].indexOf(savedPreset) !== -1;
     preset = validPreset ? savedPreset : 'default';
-    if (saved === 'ocean' || saved === 'forest') {
+    if (saved === 'ocean') {
       mode = 'light';
       if (!validPreset) preset = saved;
       localStorage.setItem('theme-preset', preset);
@@ -96,20 +96,6 @@
   --accent-border: rgba(34,111,145,.17);
   --topbar-bg: rgba(249,253,255,.76);
   --section-glow: rgba(34,111,145,.12);
-}
-[data-theme="light"][data-theme-preset="forest"] {
-  --bg: #f2f5ed;
-  --surface: #eaf0e4;
-  --text: #26352a;
-  --text2: rgba(38,53,42,.66);
-  --text3: rgba(38,53,42,.42);
-  --border: #d9e0d2;
-  --primary: #3f7654;
-  --accent-text: #3f7654;
-  --accent-soft: rgba(63,118,84,.10);
-  --accent-border: rgba(63,118,84,.17);
-  --topbar-bg: rgba(251,253,248,.76);
-  --section-glow: rgba(63,118,84,.12);
 }
 * { box-sizing: border-box; }
 html { min-width: 320px; background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 90px; }
@@ -278,10 +264,10 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   height: 260px;
   margin: 0;
   overflow: visible;
-  border: 1px solid rgba(255,255,255,.55);
+  border: 1px solid rgba(255,255,255,.72);
   border-radius: var(--r-md);
-  background: #e6e9ed;
-  box-shadow: var(--card-shadow);
+  background: #e7e9eb;
+  box-shadow: 0 9px 24px rgba(18,24,30,.12), 0 1px 3px rgba(18,24,30,.08);
   color: #191919;
   transform-origin: 50% 50%;
   will-change: transform, opacity;
@@ -292,9 +278,9 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   inset: 0;
   pointer-events: none;
   border-radius: inherit;
-  background: linear-gradient(125deg, rgba(255,255,255,.26), transparent 40%, rgba(255,255,255,.05));
+  background: linear-gradient(145deg, rgba(255,255,255,.12), transparent 34%, rgba(20,25,30,.035));
 }
-.device-card.is-dark { color: #f7f7f7; border-color: rgba(255,255,255,.13); }
+.device-card.is-dark { color: #f7f7f7; border-color: rgba(255,255,255,.22); box-shadow: 0 12px 28px rgba(0,0,0,.3), 0 1px 3px rgba(0,0,0,.22); }
 .device-category {
   position: absolute;
   top: 9px;
@@ -302,13 +288,13 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   z-index: 2;
   padding: 2px 8px;
   border-radius: var(--r-chip);
-  background: rgba(17,17,17,.72);
-  color: #ffffff;
+  background: rgba(17,17,17,.08);
+  color: rgba(17,17,17,.65);
   font-size: 9px;
   font-weight: 600;
   letter-spacing: .02em;
 }
-.device-card.is-dark .device-category { background: rgba(255,255,255,.16); color: #f2f2f2; }
+.device-card.is-dark .device-category { background: rgba(255,255,255,.08); color: rgba(255,255,255,.65); }
 .device-visual {
   position: absolute;
   inset: 27px 8px 29px;
@@ -351,6 +337,17 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .tone-sky { background: #d4e6ef; }
 .tone-black { background: #17191c; }
 .tone-green { background: #dce8dc; }
+.showcase-stage .tone-silver { background: #e4e6e8; }
+.showcase-stage .tone-blue { background: #26313d; }
+.showcase-stage .tone-mint { background: #e1e8e5; }
+.showcase-stage .tone-sand { background: #e9e6e1; }
+.showcase-stage .tone-graphite { background: #34383b; }
+.showcase-stage .tone-orange { background: #b97759; }
+.showcase-stage .tone-ice { background: #e2e7e9; }
+.showcase-stage .tone-lilac { background: #e5e2e7; }
+.showcase-stage .tone-sky { background: #dfe7e9; }
+.showcase-stage .tone-black { background: #202326; }
+.showcase-stage .tone-green { background: #e1e6df; }
 .motion-toggle {
   position: absolute;
   right: 28px;
@@ -500,7 +497,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .showcase-stage::after { right: 0; mask-image: linear-gradient(270deg, #000, transparent); -webkit-mask-image: linear-gradient(270deg, #000, transparent); }
 .device-card .edge-echo {
   position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  opacity: var(--edge-strength, 0); transform: translateX(var(--edge-shift, 0px)) scaleX(var(--edge-stretch, 1.04));
+  opacity: var(--edge-strength, 0); transform: translateX(var(--edge-shift, 0px)) scaleX(var(--edge-stretch, 1.02));
   filter: url(#edge-smear); overflow: hidden;
 }
 .edge-echo .device-visual { inset: 27px 8px 29px; }
@@ -508,7 +505,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .device-card::before {
   content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
   opacity: var(--edge-strength, 0);
-  box-shadow: -4px 0 3px rgba(70,183,255,.85), 4px 0 3px rgba(255,165,63,.85), 7px 0 7px rgba(139,87,255,.3);
+  box-shadow: -2px 0 4px rgba(154,190,210,.42), 2px 0 4px rgba(218,177,145,.34), 6px 0 10px rgba(185,194,202,.18);
 }
 .scroll-cue { display: none; margin-top: auto; padding-top: 26px; color: var(--text3); font-size: 11px; text-decoration: none; line-height: 2; }
 .scroll-cue span { display: block; font-size: 18px; }
@@ -658,11 +655,18 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 }
 .footer-wordmark {
   position: relative; z-index: 1; box-sizing: content-box;
-  width: 100%; max-width: 1160px; aspect-ratio: 9 / 1; padding-top: 40px; margin: 0 auto;
+  width: 100%; max-width: 1160px; aspect-ratio: 9 / 1; padding-top: clamp(40px, 4.1vw, 60px); margin: 0 auto;
   overflow: hidden; color: #222222;
 }
 .footer-wordmark svg { display: block; width: 100%; height: auto; overflow: visible; }
 .footer-wordmark text { fill: currentColor; font-family: "DinkieBitmap-9pxDemo", sans-serif; font-size: 240px; font-weight: 400; letter-spacing: 0; text-anchor: middle; }
+.footer-wordmark text.wm-letter { text-anchor: start; will-change: transform; }
+@keyframes wm-hop {
+  0% { transform: translateY(0); fill: #222222; animation-timing-function: cubic-bezier(.2,.7,.45,1); }
+  38% { transform: translateY(calc(var(--wm-hop, 24px) * -1)); fill: #3d3d3d; animation-timing-function: cubic-bezier(.4,0,.8,.4); }
+  100% { transform: translateY(0); fill: #222222; }
+}
+.footer-wordmark text.wm-letter.is-hopping { animation: wm-hop var(--wm-hop-duration, 480ms); }
 .footer-bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 32px; font-size: 10px; color: rgba(255,255,255,.5); }
 .footer-bottom a { color: rgba(255,255,255,.65); text-decoration: none; }
 @media (max-width: 900px) {
@@ -804,7 +808,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
     </div>
   </div>
   <div class="footer-inner footer-bottom"><span>© <span id="footer-year">2026</span> 风暴小末</span><a href="#main-content">数码图鉴 ↑</a></div>
-  <div class="footer-wordmark" aria-hidden="true"><svg viewBox="0 0 1160 210" focusable="false"><text x="580" y="174">Xiaomowiki</text></svg></div>
+  <div class="footer-wordmark" aria-hidden="true"><svg viewBox="0 0 1160 210" focusable="false"><text class="wm-letter" data-i="0" x="4" y="174">X</text><text class="wm-letter" data-i="1" x="148" y="174">i</text><text class="wm-letter" data-i="2" x="196" y="174">a</text><text class="wm-letter" data-i="3" x="316" y="174">o</text><text class="wm-letter" data-i="4" x="436" y="174">m</text><text class="wm-letter" data-i="5" x="628" y="174">o</text><text class="wm-letter" data-i="6" x="748" y="174">w</text><text class="wm-letter" data-i="7" x="940" y="174">i</text><text class="wm-letter" data-i="8" x="988" y="174">k</text><text class="wm-letter" data-i="9" x="1108" y="174">i</text></svg></div>
 </footer>
 <script src="db/phones.js"></script>
 <script src="db/chargers.js"></script>
@@ -1036,7 +1040,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
       var saved = localStorage.getItem('theme');
       var savedPreset = localStorage.getItem('theme-preset');
       mode = ['auto', 'light', 'dark'].indexOf(saved) !== -1 ? saved : 'auto';
-      preset = ['default', 'ocean', 'forest'].indexOf(savedPreset) !== -1 ? savedPreset : 'default';
+      preset = ['default', 'ocean'].indexOf(savedPreset) !== -1 ? savedPreset : 'default';
     } catch (e) { return; }
     root.setAttribute('data-theme-mode', mode);
     root.setAttribute('data-theme-preset', preset);
@@ -1088,10 +1092,11 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
       var edgeFx = Math.max(0, Math.min(1, (distance / ring.edge - .62) / .38));
       var opacity = distance > ring.edge + ring.step ? 0 : 1;
       card.style.transform = 'translate(-50%, -50%) translate3d(' + x.toFixed(2) + 'px,0,' + z.toFixed(2) + 'px) rotateY(' + (-theta * 180 / Math.PI).toFixed(2) + 'deg)';
-      card.style.setProperty('--edge-strength', (edgeFx * .8).toFixed(3));
-      card.style.setProperty('--edge-shift', (Math.sign(theta) * edgeFx * 20).toFixed(2) + 'px');
-      card.style.setProperty('--edge-stretch', (1 + edgeFx * .3).toFixed(3));
-      card.style.filter = edgeFx > .7 ? 'url(#edge-blur-strong)' : edgeFx > .2 ? 'url(#edge-blur-soft)' : 'none';
+      card.style.setProperty('--edge-strength', (edgeFx * .52).toFixed(3));
+      card.style.setProperty('--edge-shift', (Math.sign(theta) * edgeFx * 16).toFixed(2) + 'px');
+      card.style.setProperty('--edge-stretch', (1 + edgeFx * .22).toFixed(3));
+      var blur = Math.max(0, (edgeFx - .08) / .92 * 1.8);
+      card.style.filter = blur > .02 ? 'blur(' + blur.toFixed(2) + 'px)' : 'none';
       card.style.opacity = opacity;
       card.style.zIndex = String(Math.round(100 + distance * 10));
       card.style.visibility = opacity ? 'visible' : 'hidden';
@@ -1234,6 +1239,114 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
     }
     syncMotionButton();
   });
+  /* Footer wordmark: hop a random letter when the page is already at the bottom and the wheel keeps scrolling down.
+     Faster wheel input raises both the hop rate and the hop height, capped by the real headroom above the glyphs. */
+  var wordmark = document.querySelector('.footer-wordmark');
+  var wmLetters = wordmark ? Array.prototype.slice.call(wordmark.querySelectorAll('text.wm-letter')) : [];
+  var wordmarkLabel = wmLetters.map(function (letter) { return letter.textContent; }).join('');
+  var wmHopLimit = 0;
+  var wmLastLetter = -1;
+  var wmLastHop = -9999;
+  var wmSpeed = 0;
+  var wmSpeedTime = 0;
+
+  /* Re-derive every letter origin from the actually loaded font so the wordmark stays centred even when the webfont falls back. */
+  function layoutWordmark() {
+    if (wmLetters.length < 2) return;
+    var svg = wmLetters[0].ownerSVGElement;
+    if (!svg || typeof svg.createSVGPoint !== 'function') return;
+    var probe = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    probe.setAttribute('x', '0');
+    probe.setAttribute('y', wmLetters[0].getAttribute('y') || '174');
+    probe.setAttribute('visibility', 'hidden');
+    /* Inline style wins over the stylesheet's text-anchor: middle so advances are measured from x = 0. */
+    probe.style.textAnchor = 'start';
+    probe.textContent = wordmarkLabel;
+    svg.appendChild(probe);
+    var total = probe.getComputedTextLength();
+    var origin = 580 - total / 2;
+    wmLetters.forEach(function (letter, index) {
+      letter.setAttribute('x', (origin + probe.getStartPositionOfChar(index).x).toFixed(3));
+    });
+    svg.removeChild(probe);
+    measureWordmark();
+  }
+  function measureWordmark() {
+    if (!wmLetters.length || !wordmark) { wmHopLimit = 0; return; }
+    var markTop = wordmark.getBoundingClientRect().top;
+    var glyphTop = Infinity;
+    var glyphBottom = -Infinity;
+    wmLetters.forEach(function (letter) {
+      var box = letter.getBoundingClientRect();
+      if (box.top < glyphTop) glyphTop = box.top;
+      if (box.bottom > glyphBottom) glyphBottom = box.bottom;
+    });
+    var glyphHeight = Math.max(0, glyphBottom - glyphTop);
+    /* Free space above the glyphs is the gap to the copyright row plus the wordmark's top padding. */
+    var row = document.querySelector('.footer-bottom');
+    var rowBottom = row ? row.getBoundingClientRect().bottom : markTop;
+    var freeSpace = Math.max(0, glyphTop - rowBottom);
+    /* Cap the travel so a hop never reaches the copyright row; the ratio limit keeps small screens lively. */
+    wmHopLimit = Math.round(Math.min(glyphHeight * .46, freeSpace * .78, 96));
+  }
+  function hopLetter() {
+    if (wmHopLimit < 6 || reducedMotion.matches) return;
+    var index = Math.floor(Math.random() * wmLetters.length);
+    if (wmLetters.length > 2 && index === wmLastLetter) index = (index + 1 + Math.floor(Math.random() * (wmLetters.length - 1))) % wmLetters.length;
+    wmLastLetter = index;
+    var letter = wmLetters[index];
+    var intensity = Math.max(0, Math.min(1, wmSpeed / 180));
+    var height = Math.round(wmHopLimit * (.32 + .68 * intensity));
+    var duration = Math.round(560 - 220 * intensity);
+    letter.style.setProperty('--wm-hop', height + 'px');
+    letter.style.setProperty('--wm-hop-duration', duration + 'ms');
+    letter.classList.remove('is-hopping');
+    void letter.getBoundingClientRect();
+    letter.classList.add('is-hopping');
+    wmLastHop = performance.now();
+  }
+  wmLetters.forEach(function (letter) {
+    letter.addEventListener('animationend', function () { letter.classList.remove('is-hopping'); });
+  });
+  function atPageBottom() {
+    var scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+    var viewport = window.innerHeight || document.documentElement.clientHeight || 0;
+    var total = Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0);
+    return total - scrollTop - viewport <= 2;
+  }
+  function wordmarkOnScreen() {
+    if (!wordmark) return false;
+    var box = wordmark.getBoundingClientRect();
+    var viewport = window.innerHeight || document.documentElement.clientHeight || 0;
+    return box.bottom > 0 && box.top < viewport;
+  }
+  function onWordmarkWheel(event) {
+    if (reducedMotion.matches || event.ctrlKey) return;
+    if (!wordmarkOnScreen() || !atPageBottom()) { wmSpeed = 0; return; }
+    var delta = event.deltaY;
+    if (event.deltaMode === 1) delta *= 16;
+    else if (event.deltaMode === 2) delta *= (window.innerHeight || 800);
+    if (delta <= 0) { wmSpeed *= .4; return; }
+    var now = performance.now();
+    var elapsed = wmSpeedTime ? Math.max(8, now - wmSpeedTime) : 16;
+    wmSpeedTime = now;
+    /* Smooth the incoming wheel rate so a single notch is gentle and a flick reaches the height cap. */
+    wmSpeed = wmSpeed * Math.exp(-elapsed / 180) + Math.min(420, delta) * (1 - Math.exp(-elapsed / 180));
+    var intensity = Math.max(0, Math.min(1, wmSpeed / 180));
+    /* Slow notches fire rarely, a flick fires almost every frame. */
+    var gap = 900 - 620 * intensity;
+    if (now - wmLastHop < gap) return;
+    hopLetter();
+  }
+  if (wmLetters.length && !reducedMotion.matches) {
+    window.addEventListener('wheel', onWordmarkWheel, { passive: true });
+    window.addEventListener('resize', measureWordmark, { passive: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(layoutWordmark).catch(function () { layoutWordmark(); });
+    } else {
+      layoutWordmark();
+    }
+  }
   document.getElementById('footer-year').textContent = new Date().getFullYear();
   applyTheme();
   measure();

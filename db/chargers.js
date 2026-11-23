@@ -49,6 +49,14 @@ var chargers = [
         "publishedAt": "2024-08-29",
         "checkedAt": "2026-11-06"
       }
+    ],
+    "purchaseLinks": [
+      {
+        "platform": "京东",
+        "url": "https://item.jd.com/100109850408.html",
+        "variant": "AD1003",
+        "checkedAt": "2026-11-18"
+      }
     ]
   },
   {
@@ -93,6 +101,14 @@ var chargers = [
         "author": "充电头网评测室",
         "publishedAt": "2024-04-30",
         "checkedAt": "2026-11-07"
+      }
+    ],
+    "purchaseLinks": [
+      {
+        "platform": "京东",
+        "url": "https://item.jd.com/100068768072.html",
+        "variant": "AD1404U",
+        "checkedAt": "2026-11-18"
       }
     ]
   },
@@ -192,6 +208,14 @@ var chargers = [
         "publishedAt": "2026-07-31",
         "checkedAt": "2026-11-07"
       }
+    ],
+    "purchaseLinks": [
+      {
+        "platform": "京东",
+        "url": "https://item.jd.com/100125429325.html",
+        "variant": "AD652S",
+        "checkedAt": "2026-11-18"
+      }
     ]
   },
   {
@@ -248,7 +272,15 @@ var chargers = [
     },
     "price": "参考价 469 元",
     "release_date": "2025-05",
-    "notes": "桌面充电站形态，DC口支持300W为游戏本供电；配备IPS屏幕可实时显示各接口功率/电压/电流/温控；DC口支持100W/140W/180W/240W四档模式切换；采用PFC+LLC+SR拓扑+五路独立DC-DC二次降压架构"
+    "notes": "桌面充电站形态，DC口支持300W为游戏本供电；配备IPS屏幕可实时显示各接口功率/电压/电流/温控；DC口支持100W/140W/180W/240W四档模式切换；采用PFC+LLC+SR拓扑+五路独立DC-DC二次降压架构",
+    "purchaseLinks": [
+      {
+        "platform": "京东",
+        "url": "https://item.jd.com/100176230601.html",
+        "variant": "TA3005U",
+        "checkedAt": "2026-11-18"
+      }
+    ]
   },
   {
     "id": "cuktech-10-ultra-120w",
@@ -304,7 +336,15 @@ var chargers = [
     },
     "price": "参考价 169 元（线充套装）",
     "release_date": "2025-06",
-    "notes": "便携定位，支持蓝牙连接米家APP自定义输出模式和接口开关；采用PFC+QR反激拓扑+三路独立DC-DC二次降压架构；必易微KP2806+KP2208X+KP4070全套电源方案"
+    "notes": "便携定位，支持蓝牙连接米家APP自定义输出模式和接口开关；采用PFC+QR反激拓扑+三路独立DC-DC二次降压架构；必易微KP2806+KP2208X+KP4070全套电源方案",
+    "purchaseLinks": [
+      {
+        "platform": "京东",
+        "url": "https://item.jd.com/100241977018.html",
+        "variant": "AD1204U",
+        "checkedAt": "2026-11-18"
+      }
+    ]
   },
   {
     "id": "cuktech-6-mini-90w",
@@ -345,6 +385,14 @@ var chargers = [
         "publishedAt": "2026-01-19",
         "cover": "https://i1.hdslb.com/bfs/archive/b9eab3c1cfe5159f1654b47cb6867968527d21e9.jpg",
         "checkedAt": "2026-11-06"
+      }
+    ],
+    "purchaseLinks": [
+      {
+        "platform": "京东",
+        "url": "https://item.jd.com/100213696319.html",
+        "variant": "AD653",
+        "checkedAt": "2026-11-18"
       }
     ]
   },
@@ -410,6 +458,14 @@ var chargers = [
         "publishedAt": "2026-03-28",
         "checkedAt": "2026-11-07"
       }
+    ],
+    "purchaseLinks": [
+      {
+        "platform": "京东",
+        "url": "https://item.jd.com/100244560795.html",
+        "variant": "AD653U",
+        "checkedAt": "2026-11-18"
+      }
     ]
   },
   {
@@ -456,7 +512,15 @@ var chargers = [
     },
     "price": "参考价 159 元",
     "release_date": "2025-07",
-    "notes": "采用PFC+AHB电源架构；德州仪器UCC28056+LMG3624+LMG2640氮化镓方案；英集芯IP6550二次降压；平面变压器设计；PCBA灌胶工艺；UFCS仅C2支持60W，C1不支持，A口33W；输入1/2按铭牌定义，不能将输入1简写为110V。"
+    "notes": "采用PFC+AHB电源架构；德州仪器UCC28056+LMG3624+LMG2640氮化镓方案；英集芯IP6550二次降压；平面变压器设计；PCBA灌胶工艺；UFCS仅C2支持60W，C1不支持，A口33W；输入1/2按铭牌定义，不能将输入1简写为110V。",
+    "purchaseLinks": [
+      {
+        "platform": "京东",
+        "url": "https://item.jd.com/100280149890.html",
+        "variant": "AD1203P",
+        "checkedAt": "2026-11-18"
+      }
+    ]
   },
   {
     "id": "cuktech-cp6-67w",
@@ -500,7 +564,15 @@ var chargers = [
     },
     "price": "参考价 119 元",
     "release_date": "2025-06",
-    "notes": "自带USB-C磁吸伸缩线，一拉即充；必易微KP2202+KP4060+纳微NV6144C氮化镓方案；英集芯IP6550二次降压；伸缩线通过10000+次弯折和20000+次拉伸测试"
+    "notes": "自带USB-C磁吸伸缩线，一拉即充；必易微KP2202+KP4060+纳微NV6144C氮化镓方案；英集芯IP6550二次降压；伸缩线通过10000+次弯折和20000+次拉伸测试",
+    "purchaseLinks": [
+      {
+        "platform": "京东",
+        "url": "https://item.jd.com/100246243052.html",
+        "variant": "AD653W",
+        "checkedAt": "2026-11-18"
+      }
+    ]
   },
   {
     "id": "cuktech-15-station-140w",
@@ -549,7 +621,15 @@ var chargers = [
     },
     "price": "参考价 319 元",
     "release_date": "2025-11",
-    "notes": "桌面充电站形态，集有线+无线充电于一体；PFC+LLC+同步整流架构；芯源系统CD1271+MP6925方案；英诺赛科INN700D190B PFC开关管；磁吸无线充采用英集芯IP6802，TWS无线充采用IP6823"
+    "notes": "桌面充电站形态，集有线+无线充电于一体；PFC+LLC+同步整流架构；芯源系统CD1271+MP6925方案；英诺赛科INN700D190B PFC开关管；磁吸无线充采用英集芯IP6802，TWS无线充采用IP6823",
+    "purchaseLinks": [
+      {
+        "platform": "京东",
+        "url": "https://item.jd.com/100288586810.html",
+        "variant": "TA1406U",
+        "checkedAt": "2026-11-18"
+      }
+    ]
   },
   {
     "id": "cuktech-car-100w",
@@ -594,6 +674,14 @@ var chargers = [
         "publishedAt": "2026-06-21",
         "checkedAt": "2026-11-07"
       }
+    ],
+    "purchaseLinks": [
+      {
+        "platform": "京东",
+        "url": "https://item.jd.com/100214415483.html",
+        "variant": "CC903P",
+        "checkedAt": "2026-11-18"
+      }
     ]
   },
   {
@@ -622,7 +710,15 @@ var chargers = [
     },
     "price": "参考价 49 元",
     "release_date": "2025-05",
-    "notes": "入门级迷你单C口充电器，主打性价比；30分钟可为iPhone 16 Pro Max充至58%；PPS上限及样品重量补自ChargeDB，完整PDO电流待核实；上市月份按2025年5月27日单体版首销公告修正。"
+    "notes": "入门级迷你单C口充电器，主打性价比；30分钟可为iPhone 16 Pro Max充至58%；PPS上限及样品重量补自ChargeDB，完整PDO电流待核实；上市月份按2025年5月27日单体版首销公告修正。",
+    "purchaseLinks": [
+      {
+        "platform": "京东",
+        "url": "https://item.jd.com/10156875935028.html",
+        "variant": "AC301",
+        "checkedAt": "2026-11-18"
+      }
+    ]
   },
   {
     "id": "cuktech-30w-gan",
@@ -659,6 +755,14 @@ var chargers = [
         "author": "站长巨帅",
         "publishedAt": "2025-03-06",
         "checkedAt": "2026-11-07"
+      }
+    ],
+    "purchaseLinks": [
+      {
+        "platform": "京东",
+        "url": "https://item.jd.com/100102757196.html",
+        "variant": "A18C",
+        "checkedAt": "2026-11-18"
       }
     ]
   },
@@ -709,9 +813,8 @@ var chargers = [
   {
     "id": "anker-nano-70w",
     "category": "充电器",
-    "name": "安克Nano 70W氮化镓充电器",
+    "name": "安克Nano 70W氮化镓",
     "brand": "安克 Anker",
-    "model": "A121A",
     "tags": [
       "氮化镓",
       "70W",
@@ -734,9 +837,6 @@ var chargers = [
       "特色功能": "氮化镓、折叠插脚（新国标半包胶）、麦穗雕花纹理、金属质感边框、灵动微光面板",
       "配色": "黑、白、蓝、粉"
     },
-    "price": "参考价 119 元",
-    "release_date": "2025-07",
-    "notes": "两路开关电源设计；智融科技SW1121P+SW1608（A口）+必易微KP2208X+KP4060（C口）双方案；拓尔微IM2423P+TMI9431协议芯片",
     "reviews": [
       {
         "title": "安克新品70W氮化镓充电器测评，到底值不值168？",
@@ -747,14 +847,17 @@ var chargers = [
         "publishedAt": "2025-05-21",
         "checkedAt": "2026-11-07"
       }
-    ]
+    ],
+    "model": "A121A",
+    "price": "参考价 119 元",
+    "release_date": "2025-07",
+    "notes": "两路开关电源设计；智融科技SW1121P+SW1608（A口）+必易微KP2208X+KP4060（C口）双方案；拓尔微IM2423P+TMI9431协议芯片"
   },
   {
     "id": "anker-nano-30w",
     "category": "充电器",
-    "name": "安克安芯充Pro 30W氮化镓充电器",
+    "name": "安克 安芯充Pro 30W氮化镓",
     "brand": "安克 Anker",
-    "model": "A2147",
     "tags": [
       "氮化镓",
       "30W",
@@ -773,9 +876,6 @@ var chargers = [
       "特色功能": "氮化镓、折叠插脚、五种莫兰迪配色、智能控温技术",
       "配色": "幻影黑、极光白、自然青、丁香紫、晨雾蓝"
     },
-    "price": "参考价 65 元",
-    "release_date": "2022-9",
-    "notes": "智融科技SW1121P合封氮化镓+华源智信HYC935同步整流协议一体芯片，两颗芯片完成传统五颗芯片功能",
     "reviews": [
       {
         "title": "Anker安克安芯充Pro快充套装上手体验：iPhone14系列的专属充电器",
@@ -786,14 +886,17 @@ var chargers = [
         "publishedAt": "2022-09-21",
         "checkedAt": "2026-11-07"
       }
-    ]
+    ],
+    "model": "A2147",
+    "price": "参考价 65 元",
+    "release_date": "2022-9",
+    "notes": "智融科技SW1121P合封氮化镓+华源智信HYC935同步整流协议一体芯片，两颗芯片完成传统五颗芯片功能"
   },
   {
     "id": "anker-zhixian-140w",
     "category": "充电器",
-    "name": "安克140W 3C1A氮化镓充电器",
+    "name": "安克智显充 140W",
     "brand": "安克 Anker",
-    "model": "A2697",
     "tags": [
       "氮化镓",
       "140W",
@@ -819,9 +922,6 @@ var chargers = [
       "特色功能": "氮化镓、折叠插脚、智控显示屏（功率/温度实时显示）、触控键、长按翻转屏幕",
       "配色": "银灰"
     },
-    "price": "参考价 259 元",
-    "release_date": "2024-10",
-    "notes": "奥海科技代工；PFC+AHB架构；杰华特JW1572+JW1556电源方案+JW1568K氮化镓半桥芯片；英诺赛科INN700D140C PFC开关管；MPS MP6951同步整流；三颗智融科技SW3566H二次降压控制四口输出",
     "reviews": [
       {
         "title": "评测拆解安克140W屏显充电器，有点意思！",
@@ -832,40 +932,17 @@ var chargers = [
         "publishedAt": "2024-10-20",
         "checkedAt": "2026-11-07"
       }
-    ]
-  },
-  {
-    "id": "anker-65w-2c1a",
-    "category": "充电器",
-    "name": "安克65W 2C1A氮化镓充电器",
-    "brand": "安克 Anker",
-    "model": "A9521",
-    "tags": [
-      "氮化镓",
-      "65W",
-      "2C1A"
     ],
-    "specs": {
-      "最大功率": "65W MAX",
-      "接口配置": "2C1A",
-      "输入电压": "100-240V~50/60Hz",
-      "C1/C2输出": "5V/3A、9V/3A、15V/3A、20V/3.25A（65W Max）",
-      "A口输出": "5V/3A、9V/2A、12V/1.5A（22.5W Max）",
-      "多口功率分配": "C1+C2: 45W+20W / C+A: 45W+22.5W / 三口: 45W+15W",
-      "快充协议": "PD 3.0（PPS）、QC3.0、FCP、SCP、AFC",
-      "特色功能": "氮化镓、折叠插脚",
-      "尺寸": "72.63 × 32.12 × 37.1 mm"
-    },
-    "price": "参考价 129 元",
-    "release_date": "2022-09",
-    "notes": "安克经典65W多口氮化镓充电器"
+    "model": "A2697",
+    "price": "参考价 259 元",
+    "release_date": "2024-10",
+    "notes": "奥海科技代工；PFC+AHB架构；杰华特JW1572+JW1556电源方案+JW1568K氮化镓半桥芯片；英诺赛科INN700D140C PFC开关管；MPS MP6951同步整流；三颗智融科技SW3566H二次降压控制四口输出"
   },
   {
     "id": "oppo-100w-xiaofangping",
     "category": "充电器",
-    "name": "OPPO 100W小方瓶超级闪充氮化镓充电器",
+    "name": "OPPO 100W小方瓶超级闪充",
     "brand": "OPPO",
-    "model": "OSA00CB9AC",
     "tags": [
       "氮化镓",
       "100W",
@@ -888,9 +965,6 @@ var chargers = [
       "特色功能": "氮化镓、折叠插脚（新国标绝缘护套）、1.59W/cm³超高功率密度、磁力集结线（自卷磁吸收纳）",
       "配色": "白色（另有线条小狗联名款）"
     },
-    "price": "参考价 189 元",
-    "release_date": "2025-04",
-    "notes": "OPPO/一加/realme系手机可握手SUPERVOOC满速充电；配套磁力集结线支持10A大电流；新国标首批绝缘护套充电器",
     "reviews": [
       {
         "title": "不只看个皮毛，必须测详细！OPPO新款100W小方瓶氮化镓充电器详细测试",
@@ -901,14 +975,17 @@ var chargers = [
         "publishedAt": "2025-05-26",
         "checkedAt": "2026-11-07"
       }
-    ]
+    ],
+    "model": "OSA00CB9AC",
+    "price": "参考价 189 元",
+    "release_date": "2025-04",
+    "notes": "OPPO/一加/realme系手机可握手SUPERVOOC满速充电；配套磁力集结线支持10A大电流；新国标首批绝缘护套充电器"
   },
   {
     "id": "ugreen-xianxian-160w",
     "category": "充电器",
-    "name": "绿联速显充160W氮化镓充电器",
+    "name": "绿联速显充160W",
     "brand": "绿联 UGREEN",
-    "model": "X774",
     "tags": [
       "氮化镓",
       "160W",
@@ -933,9 +1010,6 @@ var chargers = [
       "特色功能": "氮化镓、折叠插脚（新国标半包胶）、LCD屏幕（总功率/各口功率/充电协议/温度显示）、触摸按键、屏幕旋转",
       "配色": "银灰"
     },
-    "price": "参考价 229 元",
-    "release_date": "2025-11",
-    "notes": "PFC+AHB+同步整流架构；立锜科技RT7333+RT7795M+RT7220E电源方案；英诺赛科ISG6106QA PFC开关管+INN700DA190B AHB开关管；至信微碳化硅二极管；智融SW3566H二次降压（C1/C2）；慧能泰HUSB392协议芯片（C3/C4/A）；PCBA灌胶工艺",
     "reviews": [
       {
         "title": "稳定性比参数更重要！绿联速显充160W五口氮化镓充电器深度测试",
@@ -946,12 +1020,16 @@ var chargers = [
         "publishedAt": "2026-01-06",
         "checkedAt": "2026-11-07"
       }
-    ]
+    ],
+    "model": "X774",
+    "price": "参考价 229 元",
+    "release_date": "2025-11",
+    "notes": "PFC+AHB+同步整流架构；立锜科技RT7333+RT7795M+RT7220E电源方案；英诺赛科ISG6106QA PFC开关管+INN700DA190B AHB开关管；至信微碳化硅二极管；智融SW3566H二次降压（C1/C2）；慧能泰HUSB392协议芯片（C3/C4/A）；PCBA灌胶工艺"
   },
   {
     "id": "sharge-pixel-140w",
     "category": "充电器",
-    "name": "闪极点阵屏140W氮化镓充电器",
+    "name": "闪极点阵屏140W",
     "brand": "闪极 SHARGE",
     "tags": [
       "氮化镓",
@@ -1002,9 +1080,8 @@ var chargers = [
   {
     "id": "sharge-pixel-100w",
     "category": "充电器",
-    "name": "闪极点阵屏100W氮化镓充电器",
+    "name": "闪极点阵屏100W",
     "brand": "闪极 SHARGE",
-    "model": "S1",
     "tags": [
       "氮化镓",
       "100W",
@@ -1024,9 +1101,6 @@ var chargers = [
       "快充协议": "PD 3.0（PPS）、QC、AFC、FCP、SCP",
       "特色功能": "氮化镓、折叠插脚、可控像素点阵数显（总功率/单口功率/接口占用）、物理按键（亮度+角度调节）"
     },
-    "price": "参考价 149 元",
-    "release_date": "2025-05",
-    "notes": "140W版本的3C1A低功率版；像素点阵屏灵感源自1958年博朗收音机",
     "reviews": [
       {
         "title": "89元值不值？闪极100W点阵屏充电器体验评测",
@@ -1037,14 +1111,17 @@ var chargers = [
         "publishedAt": "2026-05-02",
         "checkedAt": "2026-11-07"
       }
-    ]
+    ],
+    "model": "S1",
+    "price": "参考价 149 元",
+    "release_date": "2025-05",
+    "notes": "140W版本的3C1A低功率版；像素点阵屏灵感源自1958年博朗收音机"
   },
   {
     "id": "vivo-120w-2c1a",
     "category": "充电器",
-    "name": "vivo 120W多口闪充氮化镓充电器",
+    "name": "vivo 120W多口闪充",
     "brand": "vivo",
-    "model": "V12060L0C0-CN",
     "tags": [
       "氮化镓",
       "120W",
@@ -1062,9 +1139,6 @@ var chargers = [
       "附赠线材": "定制9.2A双Type-C数据线（约1m，含信号屏蔽层）",
       "特色功能": "氮化镓、智能多设备快充分配机制"
     },
-    "price": "参考价 179 元",
-    "release_date": "2025-10",
-    "notes": "南芯科技SC3004+SC1856高频QR电源方案；纳微NV6144C氮化镓器件；平伟同步整流管；南芯科技SC9712B三路DC-DC二次降压；vivo/iQOO系手机可握手VFCP满速充电",
     "reviews": [
       {
         "title": "149元有惊喜！评测拆解vivo iQOO 120W三口氮化镓",
@@ -1075,12 +1149,16 @@ var chargers = [
         "cover": "https://i2.hdslb.com/bfs/archive/77675084b4ad1472628324fb0d0241a6cbdb76dc.jpg",
         "checkedAt": "2026-11-06"
       }
-    ]
+    ],
+    "model": "V12060L0C0-CN",
+    "price": "参考价 179 元",
+    "release_date": "2025-10",
+    "notes": "南芯科技SC3004+SC1856高频QR电源方案；纳微NV6144C氮化镓器件；平伟同步整流管；南芯科技SC9712B三路DC-DC二次降压；vivo/iQOO系手机可握手VFCP满速充电"
   },
   {
     "id": "aohi-140w-2c1a",
     "category": "充电器",
-    "name": "奥海140W氮化镓充电器",
+    "name": "奥海140W",
     "brand": "奥海 AOHI",
     "tags": [
       "氮化镓",
@@ -1173,9 +1251,8 @@ var chargers = [
   {
     "id": "miiiw-140w-ca514pro",
     "category": "充电器",
-    "name": "米物140W智显秒充氮化镓充电器",
+    "name": "米物140W智显秒充",
     "brand": "米物 MIIIW",
-    "model": "iCA1404",
     "tags": [
       "氮化镓",
       "140W",
@@ -1202,9 +1279,6 @@ var chargers = [
       "附赠线材": "6A编织线（支持小米120W澎湃秒充，约154.5cm）",
       "配色": "银灰"
     },
-    "price": "参考价 229 元",
-    "release_date": "2025-12",
-    "notes": "必易微KP2815+KP4060单级高PF电源方案；英诺赛科INN700D105C氮化镓开关管；三路硅动力SP1250HN二次降压；华源智信HY5515E+HY5324协议芯片；小米生态链企业米物科技出品",
     "reviews": [
       {
         "title": "高速全能充，智显随身行！米物140W智显充充电器体验评测",
@@ -1224,7 +1298,11 @@ var chargers = [
         "publishedAt": "2026-02-10",
         "checkedAt": "2026-11-07"
       }
-    ]
+    ],
+    "model": "iCA1404",
+    "price": "参考价 229 元",
+    "release_date": "2025-12",
+    "notes": "必易微KP2815+KP4060单级高PF电源方案；英诺赛科INN700D105C氮化镓开关管；三路硅动力SP1250HN二次降压；华源智信HY5515E+HY5324协议芯片；小米生态链企业米物科技出品"
   },
   {
     "id": "anker-a121d",
@@ -1363,7 +1441,15 @@ var chargers = [
     },
     "price": "参考价 299 元（万象屏套装首发价）",
     "release_date": "2026-06",
-    "notes": "铭牌名「延长线插座（带电源适配器）」；AC插座2500W为市电口径，不计入USB快充排序；万象屏AP01为套装内磁吸模块，屏幕显示/米家/OTA等功能需搭配万象屏使用（官网脚注）；搭配万象屏时四口合计100W低于仅底座110W；AVS支持未公开（实测PD3.0）；重量官方未公开，实测值仅供参考"
+    "notes": "铭牌名「延长线插座（带电源适配器）」；AC插座2500W为市电口径，不计入USB快充排序；万象屏AP01为套装内磁吸模块，屏幕显示/米家/OTA等功能需搭配万象屏使用（官网脚注）；搭配万象屏时四口合计100W低于仅底座110W；AVS支持未公开（实测PD3.0）；重量官方未公开，实测值仅供参考",
+    "purchaseLinks": [
+      {
+        "platform": "京东",
+        "url": "https://item.jd.com/100271388035.html",
+        "variant": "TA1208",
+        "checkedAt": "2026-11-18"
+      }
+    ]
   },
   {
     "id": "cuktech-6-card-ad902s",
@@ -1409,6 +1495,14 @@ var chargers = [
         "publishedAt": "2026-08-06",
         "cover": "http://i2.hdslb.com/bfs/archive/7778303504e9ec650f76e419496a9ff007e4bf8b.jpg"
       }
+    ],
+    "purchaseLinks": [
+      {
+        "platform": "京东",
+        "url": "https://item.jd.com/100301321393.html",
+        "variant": "AD902S",
+        "checkedAt": "2026-11-18"
+      }
     ]
   },
   {
@@ -1450,6 +1544,14 @@ var chargers = [
         "author": "阿甘体验",
         "publishedAt": "2026-09-04",
         "cover": "http://i0.hdslb.com/bfs/archive/b9f7f41f31d7d391716c5baab28f00ca64818454.jpg"
+      }
+    ],
+    "purchaseLinks": [
+      {
+        "platform": "京东",
+        "url": "https://item.jd.com/100397263796.html",
+        "variant": "AC452",
+        "checkedAt": "2026-11-18"
       }
     ]
   },
@@ -2645,6 +2747,976 @@ var chargers = [
         "name": "制糖工厂官方微博Core/Mirror关系",
         "url": "https://weibo.com/2/detail/5346721887423088",
         "checkedAt": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "cuktech-65w-ad653c",
+    "category": "充电器",
+    "name": "酷态科氮化镓充电器65W",
+    "brand": "酷态科 CUKTECH",
+    "model": "AD653C",
+    "tags": [
+      "氮化镓",
+      "65W",
+      "2C1A",
+      "小米快充",
+      "折叠插脚"
+    ],
+    "specs": {
+      "最大功率": "65W MAX（200-240V输入）",
+      "接口配置": "2C1A，三口独立输出",
+      "输入电压": "输入1：200-240V~50/60Hz 1.8A；输入2：110-130V~50/60Hz 1.8A",
+      "C1输出": "5V/3A、9V/3A、11V/5A、12V/3A、15V/3A、20V/3.25A（65W Max）",
+      "C2输出": "5V/3A、9V/3A、11V/3A、12V/2.5A（33W Max）",
+      "A口输出": "5V/3A、9V/2A、10V/2.25A、12V/1.5A（22.5W Max）",
+      "多口功率分配": "C1+C2：5V/2A、9V/3A、12V/3A、15V/2.6A、20V/2.25A + 5V/3A、9V/2.22A；C1+A：5V/2A、9V/3A、12V/3A、15V/2.6A、20V/2.25A + 5V/3A、9V/2A；C2+A：5V/4A；三口：5V/2A、9V/3A、12V/3A、15V/2.6A、20V/2.25A + 5V/3A",
+      "私有协议": "小米：65W 澎湃秒充（C1）",
+      "尺寸": "53 × 28 × 53.9 mm（不含折叠插脚）",
+      "快充协议": "PD、QC、AFC、FCP、SCP、PPS、小米澎湃秒充",
+      "特色功能": "氮化镓、折叠插脚、2C1A三口同充、每小时36000次温度监测",
+      "配色": "灰色"
+    },
+    "valueInputs": {
+      "singlePortPowerW": 65,
+      "powerConditions": "C1单口，200-240V输入",
+      "sourceUrl": "https://cuktech.com.cn/products/ad653c.html"
+    },
+    "notes": "与6号超级电能充mini（AD653）、6号屏显充Ultra（AD653U）为不同型号；官网规格表未列重量。",
+    "sources": [
+      {
+        "name": "酷态科官网 氮化镓充电器65W 产品详情",
+        "url": "https://cuktech.com.cn/products/ad653c.html",
+        "checkedAt": "2026-11-18"
+      },
+      {
+        "name": "酷态科官网 充电器产品列表",
+        "url": "https://cuktech.com.cn/products-lists/charger.html",
+        "checkedAt": "2026-11-18"
+      }
+    ],
+    "purchaseLinks": [
+      {
+        "platform": "京东",
+        "url": "https://item.jd.com/100163943092.html",
+        "variant": "AD653C",
+        "checkedAt": "2026-11-18"
+      }
+    ]
+  },
+  {
+    "id": "cuktech-6-car-cc652",
+    "category": "充电器",
+    "name": "酷态科6号车充（伸缩线）",
+    "brand": "酷态科 CUKTECH",
+    "model": "CC652",
+    "tags": [
+      "车载",
+      "77W",
+      "伸缩线",
+      "小米快充",
+      "数显"
+    ],
+    "specs": {
+      "最大功率": "77W MAX（双口同时输出）/ 65W（C口单口）",
+      "接口配置": "1C1A（C口为约70cm伸缩线）",
+      "输入电压": "12-24V/9.5A（车载）",
+      "C1伸缩线输出": "5V/3A、9V/3A、12V/3A、15V/3A、20V/3.25A、5-11V/5A、5-20V/3.25A（65W Max）",
+      "A口输出": "5V/2.4A（12W Max）",
+      "多口功率分配": "双口同时：20V/3.25A + 5V/2.4A（77W Max）",
+      "伸缩线长度": "约 70 cm（磁吸收纳）",
+      "尺寸": "96.5 × 54.5 × 30 mm",
+      "快充协议": "PD3.0、AVS、QC3.0、AFC、FCP、SCP、PPS、小米澎湃秒充、DCP",
+      "特色功能": "0.77英寸数显屏（电压/功率）、磁吸伸缩线、车辆电压监测",
+      "配色": "黑色"
+    },
+    "valueInputs": {
+      "singlePortPowerW": 65,
+      "powerConditions": "Type-C伸缩线单口最大输出",
+      "sourceUrl": "https://cuktech.com.cn/products/cc652.html"
+    },
+    "notes": "与10号超级车充（CC903P）为不同型号；6号车充为双口77W。官网规格表未列重量。",
+    "sources": [
+      {
+        "name": "酷态科官网 6号车充「伸缩线」产品详情",
+        "url": "https://cuktech.com.cn/products/cc652.html",
+        "checkedAt": "2026-11-18"
+      },
+      {
+        "name": "酷态科官网 充电器产品列表",
+        "url": "https://cuktech.com.cn/products-lists/charger.html",
+        "checkedAt": "2026-11-18"
+      }
+    ],
+    "purchaseLinks": [
+      {
+        "platform": "京东",
+        "url": "https://item.jd.com/10232477347232.html",
+        "variant": "CC652",
+        "checkedAt": "2026-11-18"
+      }
+    ]
+  },
+  {
+    "id": "cuktech-10-car-wcj153",
+    "category": "充电器",
+    "name": "酷态科10号车载磁吸无线充（伸缩线）",
+    "brand": "酷态科 CUKTECH",
+    "model": "WCJ153",
+    "tags": [
+      "车载",
+      "90W",
+      "磁吸无线充",
+      "伸缩线",
+      "小米快充"
+    ],
+    "specs": {
+      "最大功率": "90W MAX（Type-C伸缩线/双口同时）",
+      "接口配置": "1C1A + 磁吸无线充（C口为伸缩线）",
+      "输入电压": "12-24V/9.5A（车载）",
+      "C1伸缩线输出": "5V/3A、9V/3A、12V/3A、15V/3A、20V/3.25A、5-11V/5A、5-20V/4.5A（90W Max）",
+      "磁吸无线充": "15W Max",
+      "A口输出": "5V/2A（配套车载充电器配件）",
+      "多口功率分配": "双口同时输出：90W Max",
+      "伸缩线长度": "约 0.7 m（磁吸收纳）",
+      "尺寸": "80 × 59 × 42 mm",
+      "快充协议": "PD、PPS、UFCS、QC、FCP、SCP、小米澎湃秒充",
+      "特色功能": "磁吸无线充（N52H强磁）、约0.7m伸缩线、车辆电压监测/功率显示、360°调节",
+      "配色": "钛灰色"
+    },
+    "valueInputs": {
+      "singlePortPowerW": 90,
+      "powerConditions": "Type-C伸缩线单口最大输出",
+      "sourceUrl": "https://cuktech.com.cn/products/wcj153.html"
+    },
+    "notes": "与10号超级车充（CC903P）为不同型号；配套点烟器车载充电器配件另带USB-A 5V/2A输出。官网规格表未列重量。",
+    "sources": [
+      {
+        "name": "酷态科官网 10号车载磁吸无线充「伸缩线」产品详情",
+        "url": "https://cuktech.com.cn/products/wcj153.html",
+        "checkedAt": "2026-11-18"
+      },
+      {
+        "name": "酷态科官网 充电器产品列表",
+        "url": "https://cuktech.com.cn/products-lists/charger.html",
+        "checkedAt": "2026-11-18"
+      }
+    ],
+    "purchaseLinks": [
+      {
+        "platform": "京东",
+        "url": "https://item.jd.com/100380287460.html",
+        "variant": "WCJ153",
+        "checkedAt": "2026-11-18"
+      }
+    ]
+  },
+  {
+    "id": "cuktech-30w-ac30s",
+    "category": "充电器",
+    "name": "酷态科氮化镓充电器30W",
+    "brand": "酷态科 CUKTECH",
+    "model": "AC30S",
+    "tags": [
+      "氮化镓",
+      "30W",
+      "1C",
+      "小米快充",
+      "折叠插脚"
+    ],
+    "specs": {
+      "最大功率": "30W MAX",
+      "接口配置": "1C",
+      "输入电压": "100-240V~",
+      "尺寸": "31 × 31 × 38 mm",
+      "快充协议": "PD3.0、QC3.0、AFC、FCP、SCP、PPS、小米澎湃秒充",
+      "特色功能": "氮化镓、90°可折叠插脚、全天候智能温控",
+      "配色": "透白、粉色"
+    },
+    "valueInputs": {
+      "singlePortPowerW": 30,
+      "powerConditions": "单C口最大输出",
+      "sourceUrl": "https://cuktech.com.cn/products/ac30s.html"
+    },
+    "notes": "90°折叠插脚版本；与固定插脚的酷态科30W氮化镓充电器（A18C）为不同型号。官网规格表未列完整输出档位与重量。",
+    "sources": [
+      {
+        "name": "酷态科官网 氮化镓充电器30W（AC30S）产品详情",
+        "url": "https://cuktech.com.cn/products/ac30s.html",
+        "checkedAt": "2026-11-18"
+      },
+      {
+        "name": "酷态科官网 充电器产品列表",
+        "url": "https://cuktech.com.cn/products-lists/charger.html",
+        "checkedAt": "2026-11-18"
+      }
+    ],
+    "purchaseLinks": [
+      {
+        "platform": "京东",
+        "url": "https://item.jd.com/10196874632576.html",
+        "variant": "AC30S",
+        "checkedAt": "2026-11-18"
+      }
+    ]
+  },
+  {
+    "id": "anker-prime-a2683-200w",
+    "category": "充电器",
+    "name": "安克Prime 200W氮化镓桌面充电器",
+    "brand": "安克 Anker",
+    "model": "A2683",
+    "tags": [
+      "氮化镓",
+      "200W",
+      "4C2A",
+      "桌面充电器",
+      "动态分配",
+      "UFCS"
+    ],
+    "specs": {
+      "最大功率": "200W（六口总输出）",
+      "接口配置": "4C2A，桌面充电站式设计",
+      "输入电压": "100-240V~ 50/60Hz 3.2A",
+      "单口最大输出": "100W（USB-C口）",
+      "C口输出": "5V/3A、9V/3A、10V/2.25A、15V/3A、20V/5A（100W Max）",
+      "C口PPS": "5-16V/5A（80W Max）",
+      "C口 UFCS": "5-11V/3A（33W Max）",
+      "A口输出": "5V/3A、9V/2A、10V/2.25A、12V/1.5A（22.5W Max）",
+      "A口 UFCS": "5-11V/2A（22W Max）",
+      "多口功率分配": "2、3、4口同时使用最大200W / 5、6口同时使用最大100W / 总输出200W",
+      "尺寸": "112 × 76 × 35 mm",
+      "重量": "约 563 g",
+      "快充协议": "PD3.0（PPS）、UFCS、QC3+/5、FCP、SCP、AFC",
+      "特色功能": "氮化镓、ActiveShield 3.0 温度监控、功率盲插、功率自动分配、桌面式六口设计、附 1.5m 电源线",
+      "配色": "银色"
+    },
+    "price": "",
+    "release_date": "2024-08",
+    "notes": "充电头网拆解实测机身长约112mm、宽约75.7mm、厚约35.1mm，重量约612g，与官网标注的112×76×35mm、563g存在差异，本条尺寸重量采用官网值。PFC+AHB架构：南芯科技SC3202 PFC控制器搭配英诺赛科INN700D140C氮化镓开关管，AHB电源采用东科半导体DK3718AD氮化镓合封芯片，同步整流采用华源智信HY923控制器搭配华瑞微HRG100N045G同步整流管，六口输出使用五颗智融科技SW3561S降压协议芯片，内置芯海科技CS32L015K8V6 MCU用于温度检测和功率自动分配。国内参考价未核实，留空。",
+    "reviews": [
+      {
+        "title": "安克氮化镓200W桌面充电器拆解：具备4C2A六个接口，可为多个设备同时快充",
+        "url": "https://www.bilibili.com/video/BV1i14reqE5o/",
+        "platform": "哔哩哔哩",
+        "author": "充电头网",
+        "publishedAt": "2024-09-12",
+        "cover": "https://i2.hdslb.com/bfs/archive/afcafc2006521441648b52a520c8f0564f6d544e.jpg"
+      },
+      {
+        "title": "【直插充电器推荐】影视飓风Tim推荐！ANKER安克Prime200W桌面充电站，氮化镓快充多口兼容苹果，到手仅494.1元 安克200W充电器",
+        "url": "https://www.bilibili.com/video/BV161srzFE7D/",
+        "platform": "哔哩哔哩",
+        "author": "开箱判官",
+        "publishedAt": "2025-10-27",
+        "cover": "https://i1.hdslb.com/bfs/archive/a16ff654bde2ef6e091a7951c56be51292690217.png"
+      }
+    ],
+    "sources": [
+      {
+        "name": "充电头网",
+        "url": "https://www.chongdiantou.com/archives/372844.html",
+        "checkedAt": "2026-11-20"
+      },
+      {
+        "name": "Anker官网",
+        "url": "https://www.anker.com/products/a2683-anker-prime-charger-200w-6-ports-gan",
+        "checkedAt": "2026-11-20"
+      },
+      {
+        "name": "Anker Japan",
+        "url": "https://www.ankerjapan.com/products/a2683",
+        "checkedAt": "2026-11-20"
+      }
+    ]
+  },
+  {
+    "id": "anker-737-a2148-120w",
+    "category": "充电器",
+    "name": "安克737 GaNPrime 120W氮化镓充电器",
+    "brand": "安克 Anker",
+    "model": "A2148",
+    "tags": [
+      "氮化镓",
+      "120W",
+      "2C1A",
+      "GaNPrime",
+      "PD3.0",
+      "PPS"
+    ],
+    "specs": {
+      "最大功率": "120W（三口总输出）",
+      "接口配置": "2C1A",
+      "输入电压": "100-240V~ 50/60Hz 1.9A",
+      "单口最大输出": "100W（USB-C口）",
+      "C1/C2输出": "5V/3A、9V/3A、15V/3A、20V/5A（100W Max）",
+      "C口PPS": "3.3-11V/5A（55W Max）",
+      "A口输出": "4.5V/5A、5V/4.5A、5V/3A、9V/2A、12V/1.5A（22.5W Max）",
+      "多口功率分配": "C1+C2: 120W Max / C1+A: 120W Max / C2+A: 24W Max / 三口: 120W Max",
+      "尺寸": "80 × 43 × 32 mm",
+      "重量": "约 193 g",
+      "快充协议": "PD3.0（PPS）、QC3.0/4+、FCP、SCP、AFC",
+      "特色功能": "GaNPrime 全氮化镓、HFB 架构、折叠插脚、PowerIQ 4.0 动态功率分配、ActiveShield 2.0 温度监控"
+    },
+    "price": "",
+    "release_date": "2022-06",
+    "notes": "充电头网实测机身长约80.53mm、高约43.08mm、厚约32.44mm，重量约195.1g；官网标注43×32×80mm、187g，本条尺寸重量采用官网值。官网标注折叠插脚仅美规版， UK/DE版为固定插脚，国内在售为国行折叠插脚版本。PFC+HFB架构，英飞凌氮化镓器件配安克自研迷你变压器。国内参考价未核实，留空。",
+    "reviews": [
+      {
+        "title": "Anker 737 120瓦氮化镓充电器开箱上手！小体积+高功率？",
+        "url": "https://www.bilibili.com/video/BV1at4y1G7og/",
+        "platform": "哔哩哔哩",
+        "author": "奥杰同学",
+        "publishedAt": "2022-08-07",
+        "cover": "https://i1.hdslb.com/bfs/archive/ca18a289da54f384d1d598aa51efa383d7b19646.jpg"
+      },
+      {
+        "title": "安克 120w anker 120w 737 GaN prime充电头入手让人失望了",
+        "url": "https://www.bilibili.com/video/BV1rG4y1a7Js/",
+        "platform": "哔哩哔哩",
+        "author": "老袁Craig",
+        "publishedAt": "2022-08-15",
+        "cover": "https://i1.hdslb.com/bfs/archive/e18731cd466f2e444b71e11d448df4307b161ef7.jpg"
+      }
+    ],
+    "sources": [
+      {
+        "name": "充电头网",
+        "url": "https://www.chongdiantou.com/archives/191601.html",
+        "checkedAt": "2026-11-20"
+      },
+      {
+        "name": "Anker官网",
+        "url": "https://service.anker.com/product-description/a085g000004xGpZAAU",
+        "checkedAt": "2026-11-20"
+      },
+      {
+        "name": "Anker官网",
+        "url": "https://www.anker.com/eu-en/products/a2148",
+        "checkedAt": "2026-11-20"
+      }
+    ]
+  },
+  {
+    "id": "anker-prime-a2688-100w",
+    "category": "充电器",
+    "name": "安克Prime 100W氮化镓三口充电器",
+    "brand": "安克 Anker",
+    "model": "A2688",
+    "tags": [
+      "氮化镓",
+      "100W",
+      "2C1A",
+      "PD3.0",
+      "PPS",
+      "动态分配"
+    ],
+    "specs": {
+      "最大功率": "100W（三口总输出）",
+      "接口配置": "2C1A",
+      "输入电压": "100-240V~ 50/60Hz 2.1A",
+      "单口最大输出": "100W（USB-C口）",
+      "C1/C2输出": "5V/3A、9V/3A、15V/3A、20V/5A（100W Max）",
+      "C口PPS": "3.3-21V/5A（100W Max）",
+      "A口输出": "5V/3A、9V/2A、10V/2.25A、12V/1.5A（22.5W Max）",
+      "多口功率分配": "C1+C2: 100W Max / C1+A: 100W Max / 三口: 89W Max",
+      "尺寸": "43.5 × 29 × 68.7 mm",
+      "重量": "约 170 g",
+      "快充协议": "PD3.0（PPS）、QC3.0/4+、FCP、SCP、AFC",
+      "特色功能": "第五代氮化镓、折叠插脚、重心前移防松动插脚设计、ActiveShield 2.0 温度监控、PowerIQ 3.0 动态功率分配"
+    },
+    "price": "",
+    "release_date": "2024-09",
+    "notes": "存在多个硬件版本。初版三口总输出仅89W且PPS上限较低，2025年年中改版后三口总输出提升至100W、PPS提升至100W，本条按改版后参数记录。官网标注尺寸43.5×29×67.8mm、重量170g，与实测样机略有差异。国内参考价未核实，留空。",
+    "reviews": [
+      {
+        "title": "329元到底好在哪？安克Prime100W充电器评测",
+        "url": "https://www.bilibili.com/video/BV1582cByEfK/",
+        "platform": "哔哩哔哩",
+        "author": "站长巨帅",
+        "publishedAt": "2025-11-06",
+        "cover": "https://i2.hdslb.com/bfs/archive/91316cefe7f6a399b4b94c6d1a4f2ade30dd0781.jpg"
+      },
+      {
+        "title": "值得购买的安克100W三口充电器，Prime A2688 V3对比智显充 A121B",
+        "url": "https://www.bilibili.com/video/BV15tjt61E9c/",
+        "platform": "哔哩哔哩",
+        "author": "尘意CYi",
+        "publishedAt": "2026-06-21",
+        "cover": "https://i0.hdslb.com/bfs/archive/3be54fdfd86a137c5ee134555f371d21c48ff9f5.jpg"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Anker官网",
+        "url": "https://www.anker.com/products/a2688-anker-prime-charger-100w-3-ports-gan",
+        "checkedAt": "2026-11-20"
+      },
+      {
+        "name": "Anker官网",
+        "url": "https://www.anker.com/au/products/a2688-anker-prime-charger-100w-3-ports-gan",
+        "checkedAt": "2026-11-20"
+      }
+    ]
+  },
+  {
+    "id": "anker-736-a2145-100w",
+    "category": "充电器",
+    "name": "安克 氮化镓三口快充 100W",
+    "brand": "安克 Anker",
+    "tags": [
+      "氮化镓",
+      "100W",
+      "2C1A",
+      "PD3.0",
+      "PPS",
+      "动态分配"
+    ],
+    "specs": {
+      "最大功率": "100W（三口总输出）",
+      "接口配置": "2C1A",
+      "输入电压": "100-240V~ 50/60Hz 2.1A",
+      "单口最大输出": "100W（USB-C口）",
+      "C1/C2输出": "5V/3A、9V/3A、15V/3A、20V/5A（100W Max）",
+      "C口PPS": "3.3-16V/5A（80W Max）",
+      "A口输出": "4.5V/5A、5V/4.5A、5V/3A、9V/2A、12V/1.5A（22.5W Max）",
+      "多口功率分配": "C1+C2: 60W+40W / C1+A: 80W+18W 或 60W+22.5W / 三口: 45W+30W+18W",
+      "尺寸": "67 × 31.5 × 56.97 mm",
+      "重量": "约 206 g",
+      "快充协议": "PD3.0（PPS）、QC3.0/5、FCP、SCP、AFC",
+      "特色功能": "氮化镓、折叠插脚、PowerIQ 3.0 动态功率分配、双C口功率盲插、CCC 认证"
+    },
+    "reviews": [
+      {
+        "title": "支持3.3-16V5A一组PPS电压，ANKER 100W氮化镓超能充充电兼容性测试",
+        "url": "https://www.bilibili.com/video/BV1BZ4y1h7Ur/",
+        "platform": "哔哩哔哩",
+        "author": "充电头网",
+        "publishedAt": "2022-05-07",
+        "cover": "https://i0.hdslb.com/bfs/archive/e0d9d5c2aabc14c7a07aab353275c2f27346090b.jpg"
+      },
+      {
+        "title": "安克 Anker 736 Charger(Nano II 100W) 充电器 A2145 氮化镓二代 GaN2 白色",
+        "url": "https://www.bilibili.com/video/BV1St4y1u7Hn/",
+        "platform": "哔哩哔哩",
+        "author": "点点大馒头",
+        "publishedAt": "2022-10-26",
+        "cover": "https://i0.hdslb.com/bfs/archive/d41544d3a7a76f67b352db3dd06f7a83d2b16207.jpg"
+      }
+    ],
+    "sources": [
+      {
+        "name": "充电头网",
+        "url": "https://www.chongdiantou.com/archives/250767.html",
+        "checkedAt": "2026-11-20"
+      },
+      {
+        "name": "Anker官网",
+        "url": "https://www.anker.com/ca/products/a2145",
+        "checkedAt": "2026-11-20"
+      }
+    ],
+    "model": "A2145",
+    "release_date": "2022-04",
+    "notes": "充电头网国行拆解实测机身高约57.78mm、宽约66.99mm、厚约31.36mm，官网标注67×31.5×56.97mm、206g，本条尺寸重量采用官网值。美规版与国行版内部方案不同（美规版为南芯SC3022D+东科DK065G，国行为意法L6562A+东科DK065G），输出规格一致。国内参考价未核实，留空。"
+  },
+  {
+    "id": "anker-prime-a1902-100w-base",
+    "category": "充电器",
+    "name": "安克Prime 100W充电宝底座",
+    "brand": "安克 Anker",
+    "model": "A1902",
+    "tags": [
+      "氮化镓",
+      "100W",
+      "2C1A",
+      "充电底座",
+      "Pogo Pin",
+      "动态分配"
+    ],
+    "specs": {
+      "最大功率": "100W（四路总输出）",
+      "接口配置": "Pogo Pin×1、USB-C×2、USB-A×1",
+      "输入电压": "100-240V~ 50/60Hz",
+      "单口最大输出": "100W（USB-C1口与Pogo Pin口）",
+      "C1输出": "5V/3A、9V/3A、12V/1.5A、15V/3A、20V/5A（100W Max）",
+      "C2输出": "5V/3A、9V/3A、12V/1.5A、15V/2A、20V/1.5A（30W Max）",
+      "C口PPS": "3.3-16V/5A（80W Max）",
+      "A口输出": "5V/3A、9V/2A、12V/1.5A（22.5W Max）",
+      "PogoPin输出": "100W Max",
+      "多口功率分配": "Pogo Pin+C1: 55W+45W / Pogo Pin+C2: 70W+30W / Pogo Pin+A: 82W+18W / C1+C2: 65W+30W / C1+A: 65W+22.5W / C2+A: 15W / Pogo Pin+C1+C2: 37W+45W+18W / Pogo Pin+C1+A: 37W+45W+18W / Pogo Pin+C2+A: 85W+15W / C1+C2+A: 65W+15W / 四口: 40W+45W+15W",
+      "尺寸": "85 × 78 × 27.4 mm",
+      "重量": "约 324 g",
+      "快充协议": "PD3.0（PPS）、BC1.2、Apple 2.4A、QC3.0、FCP、SCP、AFC",
+      "特色功能": "氮化镓、Pogo Pin 磁吸对充安克Prime充电宝、LED 充电状态指示、桌面底座式设计"
+    },
+    "price": "",
+    "release_date": "2023-07",
+    "notes": "接口含一组 Pogo Pin 磁吸触点，专为安克Prime充电宝设计，可脱离线缆为充电宝补充电量。不同地区版本重量差异较大（日韩渠道标注320g），本条采用85×78×27.4mm、324g的规格。国内参考价未核实，留空。",
+    "reviews": [
+      {
+        "title": "安克 Anker 100W Charging Base for Anker Prime Power Bank移动电源充电底座A1902，2C1A1磁吸大功率快充",
+        "url": "https://www.bilibili.com/video/BV1zM411D755/",
+        "platform": "哔哩哔哩",
+        "author": "点点大馒头",
+        "publishedAt": "2023-10-31",
+        "cover": "https://i0.hdslb.com/bfs/archive/5db88bb414c4de0e0c1f38998927e1ccdcc6ba66.jpg"
+      },
+      {
+        "title": "拆解安克200W大功率磁吸充电宝，还带个100W底座，做工一流用料够狠",
+        "url": "https://www.bilibili.com/video/BV14u4y1c79Y/",
+        "platform": "哔哩哔哩",
+        "author": "避坑拆解",
+        "publishedAt": "2023-11-30",
+        "cover": "https://i1.hdslb.com/bfs/archive/7abf3183e68f423b46425346d21903d25527f1e7.jpg"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Anker官网",
+        "url": "https://www.anker.com/products/a1902-100w-power-bank-charging-station",
+        "checkedAt": "2026-11-20"
+      },
+      {
+        "name": "Anker Japan",
+        "url": "https://www.ankerjapan.com/products/a1902",
+        "checkedAt": "2026-11-20"
+      },
+      {
+        "name": "iOPEN Mall 规格页",
+        "url": "https://mall.iopenmall.tw/015505/index.php?action=product_detail&prod_no=P1550505758940",
+        "checkedAt": "2026-11-20"
+      }
+    ]
+  },
+  {
+    "id": "anker-prime-a2669-67w",
+    "category": "充电器",
+    "name": "安克Prime 67W氮化镓三口快充",
+    "brand": "安克 Anker",
+    "model": "A2669",
+    "tags": [
+      "氮化镓",
+      "67W",
+      "2C1A",
+      "GaNPrime",
+      "PPS",
+      "动态分配"
+    ],
+    "specs": {
+      "最大功率": "67W（三口总输出）",
+      "接口配置": "2C1A",
+      "输入电压": "100-240V~ 50/60Hz 1.8A",
+      "单口最大输出": "67W（USB-C口）",
+      "C1/C2输出": "5V/3A、9V/3A、12V/3A、15V/3A、20V/3.35A（67W Max）",
+      "C口PPS": "3.3-21V/3.25A（67W Max）",
+      "A口输出": "4.5V/5A、5V/4.5A、5V/3A、9V/2A、12V/1.5A、10V/2.25A（22.5W Max）",
+      "多口功率分配": "双口: 65W Max / 三口: 64.5W Max",
+      "尺寸": "38 × 38 × 29.12 mm",
+      "重量": "约 110 g",
+      "快充协议": "PD3.0（PPS）、QC3.0、FCP、SCP、AFC",
+      "特色功能": "GaNPrime 氮化镓、折叠插脚、PowerIQ 4.0 全时动态功率分配、ActiveShield 2.0 温度监控、插拔设备不断连"
+    },
+    "price": "",
+    "release_date": "2023-08",
+    "notes": "官网仅给出多口合计上限（双口65W、三口64.5W），未公布逐口分配明细；实测多口同时输出时总功率低于单口标称。白色款为日本市场独占，国内在售为黑色款。尺寸重量采用ChargeDB样品记录。",
+    "reviews": [
+      {
+        "title": "安克Anker A2669 氮化镓67W充电头——至今用过最好的充电头",
+        "url": "https://www.bilibili.com/video/BV12K4y117QZ/",
+        "platform": "哔哩哔哩",
+        "author": "糖水店不浪漫",
+        "publishedAt": "2024-01-29",
+        "cover": "https://i0.hdslb.com/bfs/archive/1fa886f1700f73c109b142fbd15235e194b5cd36.jpg"
+      },
+      {
+        "title": "各有千秋，安克Prime67W对比Nano70W三口氮化镓充电器，A2669对比A121A",
+        "url": "https://www.bilibili.com/video/BV1Xxnt6DEj8/",
+        "platform": "哔哩哔哩",
+        "author": "尘意CYi",
+        "publishedAt": "2026-10-23",
+        "cover": "https://i0.hdslb.com/bfs/archive/8304ff8dc5dcbcdc98e7e1844231622880b3d88b.jpg"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Anker官网",
+        "url": "https://www.anker.com/products/a2669-3-port-wall-charger",
+        "checkedAt": "2026-11-20"
+      },
+      {
+        "name": "Anker Japan",
+        "url": "https://www.ankerjapan.com/products/a2669",
+        "checkedAt": "2026-11-20"
+      }
+    ]
+  },
+  {
+    "id": "anker-735-a2667-65w",
+    "category": "充电器",
+    "name": "安克 Nanoll 65W三口充电器",
+    "brand": "安克 Anker",
+    "tags": [
+      "氮化镓",
+      "65W",
+      "2C1A",
+      "PD3.0",
+      "PPS",
+      "动态分配"
+    ],
+    "specs": {
+      "最大功率": "65W（三口总输出）",
+      "接口配置": "2C1A",
+      "输入电压": "200-240V~ 50/60Hz 1A",
+      "单口最大输出": "65W（USB-C口）",
+      "C1/C2输出": "5V/3A、9V/3A、15V/3A、20V/3.25A（65W Max）",
+      "C口PPS": "3.3-16V/3.25A（52W Max）",
+      "A口输出": "4.5V/5A、5V/4A、5V/4.5A、5V/3A、9V/2A、12V/1.5A（22.5W Max）",
+      "多口功率分配": "C1+C2: 45W+20W / C1+A: 40W+22.5W / C2+A: 12W+12W / 三口: 40W+12W+12W",
+      "尺寸": "66 × 29 × 38 mm",
+      "重量": "约 108 g",
+      "快充协议": "PD3.0（PPS）、QC2.0/3.0、AFC、FCP、SCP、PE2.0",
+      "特色功能": "氮化镓、柱状造型、折叠国标插脚、双C口功率盲插、MCU 智能功率分配、CCC 认证"
+    },
+    "reviews": [
+      {
+        "title": "一个充电器内部为何要用7块PCB组合焊接？拆解ANKER 65W 2C1A超能充揭秘",
+        "url": "https://www.bilibili.com/video/BV1DP4y1T73o/",
+        "platform": "哔哩哔哩",
+        "author": "充电头网",
+        "publishedAt": "2022-03-25",
+        "cover": "https://i1.hdslb.com/bfs/archive/1219694ac904da26f37e72f0209ca1a99f9e5a25.jpg"
+      },
+      {
+        "title": "依旧能打的安克65W氮化镓充电器对比测试A2663和A2667",
+        "url": "https://www.bilibili.com/video/BV17ghy6AENW/",
+        "platform": "哔哩哔哩",
+        "author": "尘意CYi",
+        "publishedAt": "2026-09-25",
+        "cover": "https://i1.hdslb.com/bfs/archive/690b2e9e4873912571c39149ec1024558c67abdd.jpg"
+      }
+    ],
+    "sources": [
+      {
+        "name": "充电头网",
+        "url": "https://www.chongdiantou.com/archives/120892.html",
+        "checkedAt": "2026-11-20"
+      },
+      {
+        "name": "Anker官网",
+        "url": "https://www.anker.com/uk/products/a2667",
+        "checkedAt": "2026-11-20"
+      }
+    ],
+    "model": "A2667",
+    "release_date": "2022-01",
+    "notes": "输入标注为 200-240V 1A（国行版仅支持 220V 窄电压输入），与同为 A2667 的美规版本规格不同，录入口径为国行版。充电头网实测机身长约66.26mm、宽约29.04mm、厚约38.08mm，净重约108g。高频QR开关电源方案：安森美NCP1342主控搭配英诺赛科INN650DA260A氮化镓开关管，MPS MP6908A同步整流，两路DC-DC采用智融SW3516H与SW3518S。国内参考价未核实，留空。"
+  },
+  {
+    "id": "anker-nano-a2339-35w",
+    "category": "充电器",
+    "name": "安克 安心充Pro 35W",
+    "brand": "安克 Anker",
+    "tags": [
+      "氮化镓",
+      "35W",
+      "1C",
+      "PD3.0",
+      "PPS",
+      "安心充"
+    ],
+    "specs": {
+      "最大功率": "35W（单口输出）",
+      "接口配置": "1C",
+      "输入电压": "100-240V~ 50/60Hz 1A",
+      "单口最大输出": "35W",
+      "C口输出": "5V/3A、9V/3A、15V/2.33A、20V/1.75A（35W Max）",
+      "C口PPS": "3.3-11V/3A（33W Max）",
+      "尺寸": "32 × 32 × 36.9 mm",
+      "重量": "约 60 g",
+      "快充协议": "PD3.0（PPS）、QC3.0、FCP、AFC",
+      "特色功能": "氮化镓、360° 超鳞岛四面散热、可折叠插脚、ActiveShield 控温技术"
+    },
+    "reviews": [
+      {
+        "title": "安克35W氮化镓安心充系列充电器开箱体验",
+        "url": "https://www.bilibili.com/video/BV1QyC9Y9Euq/",
+        "platform": "哔哩哔哩",
+        "author": "新手玩数码",
+        "publishedAt": "2024-10-20",
+        "cover": "https://i0.hdslb.com/bfs/archive/3e5bc109e19380d87ba4f9c6ca82b9d201e81bfb.jpg"
+      }
+    ],
+    "sources": [
+      {
+        "name": "充电头网",
+        "url": "https://www.chongdiantou.com/archives/383020.html",
+        "checkedAt": "2026-11-20"
+      }
+    ],
+    "model": "A2339",
+    "release_date": "2024-09",
+    "notes": "充电头网实测为 iPhone 16 全系握手 15V 档位，输入功率 23-31W。PPS 上限档位依第三方规格页记录，不同市场版本区间可能不同。国内参考价未核实，留空。"
+  },
+  {
+    "id": "anker-323-a2331-33w",
+    "category": "充电器",
+    "name": "安克323 33W双口充电器",
+    "brand": "安克 Anker",
+    "model": "A2331",
+    "tags": [
+      "33W",
+      "1C1A",
+      "UFCS",
+      "PPS",
+      "折叠插脚"
+    ],
+    "specs": {
+      "最大功率": "33W（双口总输出）",
+      "接口配置": "1C1A",
+      "输入电压": "100-240V~ 50/60Hz 1.8A",
+      "单口最大输出": "33W",
+      "C口输出": "5V/3A、9V/3A、11V/3A、15V/2.2A、20V/1.65A（33W Max）",
+      "C口PPS": "3.3-11V/3A、3.3-16V/2A（33W Max）",
+      "C口 UFCS": "3.4-5.5V/3A、5.5-11V/3A（33W Max）",
+      "A口输出": "4.5V/5A、5V/4.5A、5V/3A、9V/3A、11V/3A、12V/2.5A、20V/1.5A（33W Max）",
+      "A口 UFCS": "3.4-5.5V/3A、5.5-11V/3A（33W Max）",
+      "多口功率分配": "C口+A口: 20W+12W（32W Max）",
+      "尺寸": "35 × 35 × 40 mm",
+      "重量": "约 62 g",
+      "快充协议": "PD3.0（PPS）、UFCS 2.0、QC2.0/3.0/4+、FCP、SCP、AFC",
+      "特色功能": "ActiveShield 温度监控、可折叠插脚、PowerIQ 3.0、超小型双口设计"
+    },
+    "price": "",
+    "release_date": "2023-03",
+    "notes": "非氮化镓机型，采用传统方案，体积小于苹果同功率充电器45%。官网标注折叠插脚仅美规/英规版，德规版为固定插脚。国内在售版本为国行折叠插脚。V02 版本起支持 UFCS 融合快充，PPS 上限与 UFCS 档位依实测样机记录。国内参考价未核实，留空。",
+    "reviews": [
+      {
+        "title": "安克33W双口UFCS充电器开箱评测Anker 323 Charger（33W）",
+        "url": "https://www.bilibili.com/video/BV1dPd1YAEYf/",
+        "platform": "哔哩哔哩",
+        "author": "尘意CYi",
+        "publishedAt": "2025-04-11",
+        "cover": "https://i0.hdslb.com/bfs/archive/ad756d030541542f9ba02a247f9befd91446469d.jpg"
+      },
+      {
+        "title": "安克 Anker 323 Charger 33W 充电器A2331，1A1C可折叠双口快充",
+        "url": "https://www.bilibili.com/video/BV1p8411m7G2/",
+        "platform": "哔哩哔哩",
+        "author": "点点大馒头",
+        "publishedAt": "2023-07-20",
+        "cover": "https://i1.hdslb.com/bfs/archive/097ed78f5170e7ecf5db5a894d8daff0df0ef1db.jpg"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Anker官网",
+        "url": "https://service.anker.com/product-description/a085g000004zwCLAAY",
+        "checkedAt": "2026-11-20"
+      },
+      {
+        "name": "Anker官网",
+        "url": "https://www.anker.com/uk/products/a2331",
+        "checkedAt": "2026-11-20"
+      }
+    ]
+  },
+  {
+    "id": "anker-zolo-a2699-20w",
+    "category": "充电器",
+    "name": "安克20W冰点充电器",
+    "brand": "安克 Anker",
+    "tags": [
+      "氮化镓",
+      "20W",
+      "1C",
+      "GaN II",
+      "PD3.0",
+      "低温控温"
+    ],
+    "specs": {
+      "最大功率": "20W（单口输出）",
+      "接口配置": "1C",
+      "输入电压": "100-240V~ 50/60Hz 0.6A",
+      "单口最大输出": "20W",
+      "C口输出": "5V/3A、9V/2.22A、12V/1.66A（20W Max）",
+      "尺寸": "32 × 31.5 × 36 mm",
+      "重量": "约 40 g",
+      "快充协议": "PD3.0、QC3.0、FCP、AFC",
+      "特色功能": "氮化镓、GaN II、可折叠国标插脚、ActiveShield 2.0 温控、3D 透明外壳、25% 体积压缩、双温感散热"
+    },
+    "reviews": [
+      {
+        "title": "安克氮化镓冰点快充，20/30瓦低温护机充电神器！",
+        "url": "https://www.bilibili.com/video/BV16hkvBTEbz/",
+        "platform": "哔哩哔哩",
+        "author": "小诺好物推荐",
+        "publishedAt": "2025-11-11",
+        "cover": "https://i0.hdslb.com/bfs/archive/a17f58dc166d2ab7f8d0f93539f58ea89e2d2e85.jpg"
+      },
+      {
+        "title": "安克冰点充电器体验",
+        "url": "https://www.bilibili.com/video/BV1FfEM66EUC/",
+        "platform": "哔哩哔哩",
+        "author": "吃碗饼子",
+        "publishedAt": "2026-06-08",
+        "cover": "https://i2.hdslb.com/bfs/archive/cce93a8e7dcdef8ace6da02a818a4e93ea08553e.jpg"
+      }
+    ],
+    "sources": [
+      {
+        "name": "充电头网",
+        "url": "https://www.chongdiantou.com/archives/1739757597310.html",
+        "checkedAt": "2026-11-20"
+      },
+      {
+        "name": "Anker官网",
+        "url": "https://service.anker.com/product-description/a08J1000000YeTgIAK",
+        "checkedAt": "2026-11-20"
+      }
+    ],
+    "model": "A2699",
+    "release_date": "2024-10",
+    "notes": "充电头网国行拆解实测机身长约36.11mm、宽约32.1mm、厚约31.62mm，重量约42g；官网标注 32×31.5×36mm，本条尺寸重量采用官网值。充电头网协议实测未记录 PPS，官网亦未标注 PPS 支持，故不写入 PPS 档位。华源智信 HYC3601 氮化镓合封芯片 + HYC9030 同步整流 + HY920B 协议芯片，单板设计。国内参考价未核实，留空。"
+  },
+  {
+    "id": "anker-nano-neo-a120m-65w",
+    "category": "充电器",
+    "name": "安克 安心充Pro+ 65W",
+    "brand": "安克 Anker",
+    "tags": [
+      "氮化镓",
+      "65W",
+      "1C",
+      "AVS",
+      "UFCS",
+      "小米澎湃",
+      "PD3.2"
+    ],
+    "specs": {
+      "最大功率": "65W（单口输出）",
+      "接口配置": "1C",
+      "输入电压": "100-240V~ 50/60Hz 2A",
+      "单口最大输出": "65W",
+      "C口输出": "5V/3A、9V/3A、15V/3A、20V/3.25A（65W Max）",
+      "C口PPS": "5-11V/5A、4.5-21V/3.25A（65W Max）",
+      "C口 AVS": "9-15V/4.3A、15-20V/3.25A（65W Max）",
+      "C口 UFCS": "5-11V/3A（33W Max）",
+      "私有协议": "小米澎湃秒充：5-11V/5A、5-16V/3.65A、4.5-20V/2.75A（55W Max）",
+      "尺寸": "34.0 × 36.5 × 43.2 mm",
+      "重量": "约 80 g",
+      "快充协议": "PD3.2（PPS、AVS）、UFCS 2.0、QC3+/5、FCP、SCP、AFC",
+      "特色功能": "氮化镓（GaN 2.0）、ActiveShield 4.0 控温、180° 专利双折叠插脚、CCC 认证、TÜV 莱茵低温快充认证",
+      "配色": "珠光白、勃艮第红、冰川蓝、玄铁灰"
+    },
+    "reviews": [
+      {
+        "title": "适配iPhone 18 Pro系列18V3A快充，安克65W安心充Pro+充电实测",
+        "url": "https://www.bilibili.com/video/BV11HnJ6HEGe/",
+        "platform": "哔哩哔哩",
+        "author": "充电头网评测室",
+        "publishedAt": "2026-10-19",
+        "cover": "https://i1.hdslb.com/bfs/archive/95ff914f70925176e3374b996b6d7cbb64dba457.jpg"
+      },
+      {
+        "title": "支持iPhone 18 Pro AVS快充了！安克安心充Pro+充电器",
+        "url": "https://www.bilibili.com/video/BV1GXpC6TEXe/",
+        "platform": "哔哩哔哩",
+        "author": "北昇充电站",
+        "publishedAt": "2026-10-14",
+        "cover": "https://i2.hdslb.com/bfs/archive/88ba76242807f2ff631af2a40278dfc8086c1919.jpg"
+      },
+      {
+        "title": "双向插脚+65W动态持续，加量不加价的安克安心充Pro+充电器体验",
+        "url": "https://www.bilibili.com/video/BV1Uytm6REU6/",
+        "platform": "哔哩哔哩",
+        "author": "充电行者",
+        "publishedAt": "2026-09-02",
+        "cover": "https://i1.hdslb.com/bfs/archive/2eeb83b0bc01869e5567e7756a77fd402f9fa945.jpg"
+      }
+    ],
+    "sources": [
+      {
+        "name": "充电头网",
+        "url": "https://www.chongdiantou.com/archives/1791728807588.html",
+        "checkedAt": "2026-11-20"
+      },
+      {
+        "name": "Anker官网",
+        "url": "https://www.anker.com/ca/products/a120m",
+        "checkedAt": "2026-11-20"
+      },
+      {
+        "name": "NotebookCheck",
+        "url": "https://www.notebookcheck-cn.com/Anker-AVS.1385626.0.html",
+        "checkedAt": "2026-11-20"
+      }
+    ],
+    "model": "A120M",
+    "release_date": "2026-08",
+    "notes": "2026年8月30日开售，首发券后99元起。充电头网实测机身宽36.45mm、厚34.14mm、高43.35mm，重量81.3g，与官方标注34.0×36.5×43.2mm、80g略有差异，本条采用官方标注。AVS 实测 iPhone 18 Pro Max 握手 17.74V/2.97A（52.64W）。早期出厂版本与新出厂版本在 AVS 优先级上存在差异。"
+  },
+  {
+    "id": "anker-magstand-a1504",
+    "category": "充电器",
+    "name": "安克MagStand磁吸无线充电站",
+    "brand": "安克 Anker",
+    "model": "A1504",
+    "tags": [
+      "无线充",
+      "Qi2.2",
+      "25W",
+      "60W",
+      "30W",
+      "磁吸",
+      "三合一"
+    ],
+    "specs": {
+      "最大功率": "60W（有线总输出）",
+      "接口配置": "Qi2.2 磁吸无线充位×1、USB-C 伸缩线×1、USB-C 口×1",
+      "输入电压": "100-240V~ 50/60Hz 1A",
+      "单口最大输出": "60W（伸缩线）",
+      "C口输出": "5V/3A、9V/3A、12V/3A、15V/3A、20V/3A（60W Max）",
+      "磁吸无线充": "25W Max（Qi2.2，MPP25）",
+      "多口功率分配": "双口: 60W Max / 三口: 60W Max",
+      "尺寸": "80 × 80 × 102 mm",
+      "重量": "约 476 g",
+      "快充协议": "PD3.2（AVS）、Qi2.2",
+      "特色功能": "Qi2.2 25W 磁吸无线充、60W 伸缩 USB-C 线、30W USB-C 口、内置主动散热风扇、1.54 英寸智能显示屏、Wi-Fi 与蓝牙连接、APP 控制、Overnight Care Mode 夜间养护模式、ActiveShield 5.0"
+    },
+    "price": "",
+    "release_date": "2026-11",
+    "notes": "2026年9月IFA 2026 发布，11月2日在美国开售，售价119.99美元；官网现价89.99美元。官方说明页标注总输出60W、2口与3口均为60W Max，与部分媒体报道的三口同时使用时合计55W存在口径差异，本条采用官方说明页数值。无线充部分经无线电源联盟 Qi 2.2 / MPP25 认证，认证日期2026年11月3日。内置 AC 电源，机身尺寸对应官网标注 3.15×3.15×4.02 in（约80×80×102 mm）、16.8 oz（约476 g）。国内售价与国行上市时间未核实，留空。",
+    "reviews": [
+      {
+        "title": "安克 MagStand 无线充电器开箱：Qi2.2 25w 主动降温、Wi-Fi、伸缩线、AVS 输出，这次细节全做对了吗？",
+        "url": "https://www.bilibili.com/video/BV1KUs46QEPP/",
+        "platform": "哔哩哔哩",
+        "author": "充电仙人Privater",
+        "publishedAt": "2026-11-19",
+        "cover": "https://i2.hdslb.com/bfs/archive/a13fa66f15a723dfb3c86c1ff8701a2e2d3b6d2b.jpg"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Anker官网",
+        "url": "https://www.anker.com/products/a1504-3-in-1-qi2-25w-wireless-charging-station-retractable-cable",
+        "checkedAt": "2026-11-20"
+      },
+      {
+        "name": "Anker官网",
+        "url": "https://service.anker.com/product-description/a08e200000dwS02AAE",
+        "checkedAt": "2026-11-20"
+      },
+      {
+        "name": "无线电源联盟",
+        "url": "https://jpsapi.wirelesspowerconsortium.com/products/qi/27350",
+        "checkedAt": "2026-11-20"
+      },
+      {
+        "name": "NotebookCheck",
+        "url": "https://www.notebookcheck-cn.com/Anker-25W.1441055.0.html",
+        "checkedAt": "2026-11-20"
       }
     ]
   }

@@ -15,7 +15,7 @@ var powerbanks = [
     ],
     "specs": {
       "电池容量": "10000mAh（额定5500mAh / 36Wh）",
-      "最大功率": "150W MAX（C+A同时输出）",
+      "最大功率": "150W MAX",
       "接口配置": "1C1A",
       "C口输出": "5V/3A、9V/3A、12V/3A、15V/3A、20V/5A、20V/6A",
       "C口输入": "5V/3A、9V/3A、12V/3A、15V/3A、20V/4.5A（90W）",
@@ -59,10 +59,6 @@ var powerbanks = [
         "scope": "详细评测"
       }
     ],
-    "model": "PB100P",
-    "price": "参考价 160 元",
-    "release_date": "2023-11",
-    "notes": "柱状造型，支持笔记本+手机同时快充，36Wh可上飞机",
     "purchaseLinks": [
       {
         "platform": "京东",
@@ -70,7 +66,11 @@ var powerbanks = [
         "variant": "PB100P",
         "checkedAt": "2026-11-18"
       }
-    ]
+    ],
+    "model": "PB100P",
+    "price": "参考价 160 元",
+    "release_date": "2023-11",
+    "notes": "柱状造型，支持笔记本+手机同时快充，36Wh可上飞机"
   },
   {
     "id": "cuktech-10-mini-pb1055",
@@ -87,7 +87,6 @@ var powerbanks = [
     "category": "充电宝",
     "name": "酷态科10号超级电能棒Mini",
     "brand": "酷态科 CUKTECH",
-    "model": "PB1055",
     "tags": [
       "10000mAh",
       "55W",
@@ -97,7 +96,7 @@ var powerbanks = [
     ],
     "specs": {
       "电池容量": "10000mAh（额定5600mAh / 35.28Wh）",
-      "最大功率": "55W MAX（C口输出）",
+      "最大功率": "55W MAX",
       "接口配置": "2C1A",
       "C1/C2输出": "5V/3A、9V/3A、12V/3A、15V/3A、20V/2A（55W MAX）",
       "C口输入": "5V/3A、9V/3A、12V/3A、15V/3A、5-11V/5A（55W）",
@@ -113,9 +112,6 @@ var powerbanks = [
       "附赠线材": "16.5cm C to C（支持240W EPR）",
       "配色": "钛灰"
     },
-    "price": "参考价 118 元",
-    "release_date": "2025-03",
-    "notes": "10号电能棒迷你版，体积约为标准版一半；35.28Wh可上飞机",
     "purchaseLinks": [
       {
         "platform": "京东",
@@ -123,7 +119,11 @@ var powerbanks = [
         "variant": "PB1055",
         "checkedAt": "2026-11-18"
       }
-    ]
+    ],
+    "model": "PB1055",
+    "price": "参考价 118 元",
+    "release_date": "2025-03",
+    "notes": "10号电能棒迷你版，体积约为标准版一半；35.28Wh可上飞机"
   },
   {
     "id": "cuktech-6-pb060",
@@ -139,7 +139,7 @@ var powerbanks = [
     ],
     "specs": {
       "电池容量": "6000mAh（额定3300mAh / 21.5Wh）",
-      "最大功率": "55W MAX（C口输出）",
+      "最大功率": "55W MAX",
       "接口配置": "2C",
       "C1/C2输出": "5V/3A、9V/3A、12V/2.5A、15V/2.6A、5-11V/5A、5-20V/2.5A（55W MAX）",
       "C1/C2 PPS": "5-11V/5A、5-20V/2.5A",
@@ -180,10 +180,6 @@ var powerbanks = [
         "publishedAt": "2024-10-27"
       }
     ],
-    "model": "PB060",
-    "price": "参考价 91 元",
-    "release_date": "2024-05",
-    "notes": "耳机盒大小超便携；21.5Wh可上飞机",
     "purchaseLinks": [
       {
         "platform": "京东",
@@ -191,7 +187,11 @@ var powerbanks = [
         "variant": "PB060",
         "checkedAt": "2026-11-18"
       }
-    ]
+    ],
+    "model": "PB060",
+    "price": "参考价 91 元",
+    "release_date": "2024-05",
+    "notes": "耳机盒大小超便携；21.5Wh可上飞机"
   },
   {
     "id": "cuktech-10-fusion-ba652u",
@@ -208,7 +208,6 @@ var powerbanks = [
     "category": "充电宝",
     "name": "酷态科10号超级电能充Fusion",
     "brand": "酷态科 CUKTECH",
-    "model": "BA652U",
     "tags": [
       "9000mAh",
       "120W",
@@ -220,8 +219,8 @@ var powerbanks = [
     ],
     "specs": {
       "电池容量": "9000mAh（额定5150mAh / 32.2Wh）",
-      "最大功率": "120W MAX（Turbo模式单口输出）",
-      "接口配置": "2C（AC插头输入）",
+      "最大功率": "134W MAX",
+      "接口配置": "2C",
       "C1/C2输出（移动电源模式）": "5V/3A、9V/3A、12V/3A、15V/3A、20V/3.25A（65W MAX）",
       "C1/C2输出（充电器Turbo模式）": "5V/3A、9V/3A、12V/3A、15V/3A、20V/5A（120W MAX）",
       "C口输入": "5V/3A、9V/3A、12V/3A、15V/3A（45W MAX）",
@@ -239,9 +238,6 @@ var powerbanks = [
       "附赠线材": "102cm 6A C to C 编织线（支持240W EPR）",
       "配色": "银灰"
     },
-    "price": "参考价 219 元",
-    "release_date": "2025-10",
-    "notes": "充电器+充电宝二合一设计；Turbo模式下小米120W秒充+100W PD；32.2Wh可上飞机；旁路充电可长期作为充电器使用",
     "purchaseLinks": [
       {
         "platform": "京东",
@@ -249,7 +245,11 @@ var powerbanks = [
         "variant": "BA652U",
         "checkedAt": "2026-11-18"
       }
-    ]
+    ],
+    "model": "BA652U",
+    "price": "参考价 219 元",
+    "release_date": "2025-10",
+    "notes": "充电器+充电宝二合一设计；Turbo模式下小米120W秒充+100W PD；32.2Wh可上飞机；旁路充电可长期作为充电器使用"
   },
   {
     "id": "cuktech-25-se-lpb252n",
@@ -284,8 +284,8 @@ var powerbanks = [
     ],
     "specs": {
       "电池容量": "25000mAh（额定容量15866mAh 5V / 79.33Wh）",
-      "最大功率": "120W MAX（单口输出）",
-      "接口配置": "1C（自带线）",
+      "最大功率": "120W MAX",
+      "接口配置": "1C",
       "C口输出": "5V/3A、9V/3A、12V/3A、15V/3A、20V/5A、20V/6A（120W MAX）",
       "C口输入": "5V/3A、9V/3A、12V/3A、15V/3A、20V/5A（100W）",
       "C口PPS": "5-11V/5A",
@@ -298,10 +298,6 @@ var powerbanks = [
       "附赠线材": "自带Type-C线",
       "配色": "黑色、珠白"
     },
-    "model": "LPB252N",
-    "price": "参考价 179 元",
-    "release_date": "2025-11",
-    "notes": "大容量性价比之选；25000mAh+120W澎湃秒充+100W PD自充；自带Type-C线；79.33Wh可上飞机",
     "purchaseLinks": [
       {
         "platform": "京东",
@@ -309,14 +305,17 @@ var powerbanks = [
         "variant": "LPB252N",
         "checkedAt": "2026-11-18"
       }
-    ]
+    ],
+    "model": "LPB252N",
+    "price": "参考价 149 元",
+    "release_date": "2025-11",
+    "notes": "大容量性价比之选；25000mAh+120W澎湃秒充+100W PD自充；自带Type-C线；79.33Wh可上飞机"
   },
   {
     "id": "cuktech-15-pb200ps",
     "category": "充电宝",
     "name": "酷态科15号电能柱（力神）",
     "brand": "酷态科 CUKTECH",
-    "model": "PB200PS",
     "tags": [
       "20000mAh",
       "150W",
@@ -326,7 +325,7 @@ var powerbanks = [
     ],
     "specs": {
       "电池容量": "20000mAh（额定11000mAh / 约74Wh）",
-      "最大功率": "150W MAX（C+A同时输出）",
+      "最大功率": "150W MAX",
       "接口配置": "2C1A",
       "C1输出": "5V/3A、9V/3A、12V/3A、15V/3A、20V/5A、20V/6A（120W MAX）",
       "C2输出": "5V/3A、9V/3A、12V/2.5A、15V/2A（30W MAX）",
@@ -342,9 +341,6 @@ var powerbanks = [
       "电池类型": "锂离子电池（力神）",
       "配色": "黑色"
     },
-    "price": "参考价 249 元",
-    "release_date": "2025-06",
-    "notes": "力神电芯版15号电能柱；2C1A三口输出最大150W；C1支持120W澎湃秒充；74Wh可上飞机",
     "reviews": [
       {
         "title": "换芯后有变化吗？酷态科15号电能柱力神版体验评测，2026年了还值得买吗？",
@@ -363,14 +359,17 @@ var powerbanks = [
         "variant": "PB200PS",
         "checkedAt": "2026-11-18"
       }
-    ]
+    ],
+    "model": "PB200PS",
+    "price": "参考价 249 元",
+    "release_date": "2025-06",
+    "notes": "力神电芯版15号电能柱；2C1A三口输出最大150W；C1支持120W澎湃秒充；74Wh可上飞机"
   },
   {
     "id": "cuktech-cp12-wpb100l",
     "category": "充电宝",
     "name": "酷态科CP12磁吸电能块",
     "brand": "酷态科 CUKTECH",
-    "model": "WPB100L",
     "tags": [
       "10000mAh",
       "22.5W",
@@ -380,8 +379,8 @@ var powerbanks = [
     ],
     "specs": {
       "电池容量": "10000mAh（额定5800mAh / 36.5Wh）",
-      "最大功率": "22.5W MAX（有线输出）",
-      "接口配置": "1C（自带线）",
+      "最大功率": "22.5W MAX",
+      "接口配置": "1C",
       "C口输出": "5V/3A、9V/2.22A、10V/2.25A（22.5W MAX）",
       "C口输入": "5V/3A、9V/2.22A（20W）",
       "磁吸无线充": "7.5W MAX",
@@ -393,9 +392,6 @@ var powerbanks = [
       "电池类型": "锂聚合物电池",
       "配色": "沙漠金、云水蓝"
     },
-    "price": "参考价 99 元",
-    "release_date": "2024-12",
-    "notes": "CP系列磁吸款；适配iPhone 12-16全系列磁吸；36.5Wh可上飞机",
     "purchaseLinks": [
       {
         "platform": "京东",
@@ -403,14 +399,17 @@ var powerbanks = [
         "variant": "WPB100L",
         "checkedAt": "2026-11-18"
       }
-    ]
+    ],
+    "model": "WPB100L",
+    "price": "参考价 99 元",
+    "release_date": "2024-12",
+    "notes": "CP系列磁吸款；适配iPhone 12-16全系列磁吸；36.5Wh可上飞机"
   },
   {
     "id": "cuktech-cp13-lpb100",
     "category": "充电宝",
     "name": "酷态科CP13电能块自带线",
     "brand": "酷态科 CUKTECH",
-    "model": "LPB100",
     "tags": [
       "10000mAh",
       "33W",
@@ -420,8 +419,8 @@ var powerbanks = [
     ],
     "specs": {
       "电池容量": "10000mAh（额定5700mAh / 35.28Wh）",
-      "最大功率": "33W MAX（单口输出）",
-      "接口配置": "2C1A（自带线）",
+      "最大功率": "33W MAX",
+      "接口配置": "2C1A",
       "C1/C2输出": "5V/3A、9V/3A、12V/2.5A、5-11V/3A（33W MAX）",
       "C口输入": "5V/3A、9V/3A（27W）",
       "C口PPS": "5-11V/3A",
@@ -435,9 +434,6 @@ var powerbanks = [
       "电池类型": "锂离子电池",
       "配色": "星云灰、亚钛灰"
     },
-    "price": "参考价 89 元",
-    "release_date": "2024-10",
-    "notes": "CP系列自带线款；2C1A三口输出；支持小米33W秒充；35.28Wh可上飞机",
     "purchaseLinks": [
       {
         "platform": "京东",
@@ -445,7 +441,11 @@ var powerbanks = [
         "variant": "LPB100",
         "checkedAt": "2026-11-18"
       }
-    ]
+    ],
+    "model": "LPB100",
+    "price": "参考价 89 元",
+    "release_date": "2024-10",
+    "notes": "CP系列自带线款；2C1A三口输出；支持小米33W秒充；35.28Wh可上飞机"
   },
   {
     "id": "cuktech-cp25-pb200n",
@@ -461,8 +461,8 @@ var powerbanks = [
     ],
     "specs": {
       "电池容量": "20000mAh（额定11000mAh / 74Wh）",
-      "最大功率": "55W MAX（单口输出）",
-      "接口配置": "2C1A（自带线）",
+      "最大功率": "55W MAX",
+      "接口配置": "2C1A",
       "C1/C2输出": "5V/3A、9V/3A、12V/3A、15V/3A、20V/2.25A、5-11V/5A（55W MAX）",
       "C口输入": "5V/3A、9V/3A、12V/3A、15V/2.6A、20V/2A（40W）",
       "C口PPS": "5-11V/5A",
@@ -511,10 +511,6 @@ var powerbanks = [
         "publishedAt": "2026-08-08"
       }
     ],
-    "model": "PB200N",
-    "price": "参考价 99 元",
-    "release_date": "2024-05",
-    "notes": "CP系列大容量款；自带线+2C1A三口输出最大55W；74Wh可上飞机",
     "purchaseLinks": [
       {
         "platform": "京东",
@@ -522,7 +518,11 @@ var powerbanks = [
         "variant": "PB200N",
         "checkedAt": "2026-11-18"
       }
-    ]
+    ],
+    "model": "PB200N",
+    "price": "参考价 99 元",
+    "release_date": "2024-05",
+    "notes": "CP系列大容量款；自带线+2C1A三口输出最大55W；74Wh可上飞机"
   },
   {
     "id": "anker-prime-a110a",
@@ -541,7 +541,7 @@ var powerbanks = [
     ],
     "specs": {
       "电池容量": "26250mAh（额定15200mAh / 99.75Wh）",
-      "最大功率": "300W MAX（总输出）",
+      "最大功率": "300W MAX",
       "接口配置": "2C1A",
       "C口输出": "5V/3A、9V/3A、12V/3A、15V/3A、20V/5A、28V/5A（140W Max）",
       "C口最大输出": "140W",
@@ -578,7 +578,7 @@ var powerbanks = [
       }
     ],
     "model": "A110A",
-    "price": "1099 元（京东百亿补贴 859 元）",
+    "price": "参考价 859 元",
     "release_date": "2026-03",
     "notes": "中国大陆金标定制版；支持小米120W+华为66W私有协议；双口自充250W；可上飞机"
   },
@@ -587,7 +587,6 @@ var powerbanks = [
     "category": "充电宝",
     "name": "安克自带线充电宝 10000mAh 30W",
     "brand": "安克 Anker",
-    "model": "A1259",
     "tags": [
       "10000mAh",
       "30W",
@@ -598,7 +597,7 @@ var powerbanks = [
     "specs": {
       "电池容量": "10000mAh（2×5000mAh / 36Wh）",
       "最大功率": "30W MAX",
-      "接口配置": "1C1A + 自带C线",
+      "接口配置": "2C1A",
       "C口输出": "5V/3A、9V/3A、10V/2.25A、12V/2.5A、15V/2A、20V/1.5A（30W Max）",
       "C口输入": "5V/3A、9V/3A、15V/2A、20V/1.5A（30W Max）",
       "C口PPS": "3.3-11V/2.75A",
@@ -612,9 +611,6 @@ var powerbanks = [
       "电池类型": "2串锂离子电池（长虹三杰 INR21700-5000）",
       "配色": "黑色、蓝色、白色、粉色"
     },
-    "price": "参考价 228 元",
-    "release_date": "2024-03",
-    "notes": "自带C线可收纳当提绳；36Wh可上飞机",
     "reviews": [
       {
         "title": "129元值不值得买？评测拆解安克30W自带线充电宝",
@@ -625,7 +621,11 @@ var powerbanks = [
         "publishedAt": "2024-05-28",
         "checkedAt": "2026-11-07"
       }
-    ]
+    ],
+    "model": "A1259",
+    "price": "参考价 228 元",
+    "release_date": "2024-03",
+    "notes": "自带C线可收纳当提绳；36Wh可上飞机"
   },
   {
     "id": "anker-a1289",
@@ -685,7 +685,7 @@ var powerbanks = [
     ],
     "specs": {
       "电池容量": "12000mAh（额定6600mAh / 43.2Wh）",
-      "最大功率": "130W MAX（双C口同时输出）",
+      "最大功率": "130W MAX",
       "接口配置": "2C",
       "C1/C2输出": "5V/3A、9V/3A、10V/2.25A、15V/3A、20V/3.25A（65W Max）",
       "C1/C2输入": "5V/3A、9V/3A、15V/3A、20V/3.25A（65W Max）",
@@ -731,7 +731,7 @@ var powerbanks = [
     "specs": {
       "电池容量": "9600mAh（额定5900mAh / 34.56Wh）",
       "最大功率": "65W MAX",
-      "接口配置": "2C + AC插头",
+      "接口配置": "2C",
       "C口输出": "5V/3A、9V/3A、12V/3A、15V/3A、20V/3.25A（65W Max）",
       "C口输入": "5V/3A、9V/3A、12V/2.5A、15V/2A、20V/1.5A（30W Max）",
       "AC输入": "100-240V~ 50/60Hz 2.0A",
@@ -780,7 +780,6 @@ var powerbanks = [
     "category": "充电宝",
     "name": "酷态科10号超级电能棒Plus",
     "brand": "酷态科 CUKTECH",
-    "model": "PB150P",
     "tags": [
       "15000mAh",
       "120W",
@@ -804,6 +803,7 @@ var powerbanks = [
       "电池类型": "锂离子电池",
       "配色": "金属灰"
     },
+    "model": "PB150P",
     "price": "参考价 229 元",
     "release_date": "2024-08",
     "notes": "10号电能棒升级版；54Wh可上飞机"
@@ -1047,8 +1047,8 @@ var powerbanks = [
     ],
     "specs": {
       "电池容量": "10000mAh（额定6300mAh / 36Wh）",
-      "最大功率": "33W MAX（单口输出）",
-      "接口配置": "1C + Power Pin磁吸接口",
+      "最大功率": "33W MAX",
+      "接口配置": "1C1PowerPin",
       "C口输出": "5V/3A、9V/3A、12V/2.5A、5-11V/3A（33W MAX）",
       "C口输入": "5V/3A、9V/3A（27W MAX）",
       "C口PPS": "5-11V/3A",
@@ -1090,7 +1090,7 @@ var powerbanks = [
     ],
     "specs": {
       "电池容量": "20100mAh（72.36Wh）",
-      "最大功率": "220W MAX（总输出）",
+      "最大功率": "220W MAX",
       "接口配置": "2C1A",
       "C1/C2输出": "5V/3A、9V/3A、10V/2.25A、12V/3A、15V/3A、20V/5A、28V/5A（单口140W Max）",
       "C口最大输出": "140W",
@@ -1145,8 +1145,8 @@ var powerbanks = [
     ],
     "specs": {
       "电池容量": "5000mAh（额定2800mAh / 18Wh TYP、17.64Wh MIN，3.6V）",
-      "最大功率": "67W MAX（充电器模式C1）/ 22.5W（充电宝模式A口）",
-      "接口配置": "2C1A（AC插头输入，充电器/充电宝二合一）",
+      "最大功率": "67W MAX",
+      "接口配置": "2C1A",
       "C1输出": "充电器模式：5V/3A、9V/3A、11V/6.1A、12V/3A、15V/3A、20V/3.25A（67W Max）；充电宝模式：5V/3A、9V/2A、11V/2A（22W Max）",
       "C2输出": "充电器模式：5V/3A、9V/2A、11V/2A、12V/1.5A（22W Max）；充电宝模式：5V/3A、9V/2A、11V/2A（22W Max）",
       "A口输出": "充电器模式：5V/3A、9V/2A、10V/2.25A、12V/1.5A（22.5W Max）；充电宝模式：5V/3A、9V/2A、10V/2.25A（22.5W Max）",
@@ -1166,6 +1166,7 @@ var powerbanks = [
       "powerConditions": "充电器模式 C1 单口最大输出",
       "sourceUrl": "https://cuktech.com.cn/products/ba651.html"
     },
+    "release_date": "2025-01",
     "notes": "充电器/充电宝二合一，既可由AC插头供电也可作为5000mAh移动电源；官网规格表未列重量，配色按官网商品图记录为灰色。与10号充电器二合一Fusion（BA652U）为不同型号。",
     "sources": [
       {
@@ -1232,6 +1233,7 @@ var powerbanks = [
       }
     ],
     "model": "A1665",
+    "release_date": "2025-05",
     "notes": "海外官网规格为磁吸 5W/7.5W/15W、122g，国行口径为磁吸 7.5W、118g，尺寸一致；国行磁吸功率与重量差异待复核。"
   },
   {
@@ -1250,7 +1252,7 @@ var powerbanks = [
     "specs": {
       "电池容量": "10000mAh（36Wh）",
       "最大功率": "30W MAX",
-      "接口配置": "1C + 内置C线 1 条",
+      "接口配置": "2C",
       "C口输出": "5V/3A、9V/3A、10V/2.25A、15V/2A、20V/1.5A（30W Max）",
       "C口最大输出": "30W",
       "C口输入": "5V/3A、9V/3A、15V/2A（30W Max）",
@@ -1262,7 +1264,7 @@ var powerbanks = [
       "附赠线材": "内置 USB-C 自带线"
     },
     "price": "",
-    "release_date": "",
+    "release_date": "2024-01",
     "notes": "官网同时标注 AC 输入与 DC 输入，充电宝模式下总输出 5V/3.6A；内置线与 C 口同时输出电压按官网 FAQ 口径为 5V。",
     "reviews": [
       {
@@ -1306,7 +1308,7 @@ var powerbanks = [
     "specs": {
       "电池容量": "10000mAh（36Wh）",
       "最大功率": "45W MAX",
-      "接口配置": "1C1A + 内置伸缩C线 1 条",
+      "接口配置": "2C1A",
       "C口输出": "5V/3A、9V/3A、10V/2.25A、15V/3A、20V/2.25A（45W Max）",
       "C口最大输出": "45W",
       "C口输入": "5V/3A、9V/3A、12V/2.5A、15V/2A（30W Max）",
@@ -1319,7 +1321,7 @@ var powerbanks = [
       "附赠线材": "内置伸缩 USB-C 线（约 41cm）"
     },
     "price": "",
-    "release_date": "",
+    "release_date": "2025-06",
     "notes": "官网标注尺寸 3.21×1.99×1.42 英寸、重量 0.51 磅（换算约 81.5×50.5×36mm、231g），与国行口径 235g 略有差异。",
     "reviews": [
       {
@@ -1547,7 +1549,7 @@ var powerbanks = [
     "specs": {
       "电池容量": "10000mAh（37.5Wh）",
       "最大功率": "45W MAX",
-      "接口配置": "1C + 内置C线 1 条",
+      "接口配置": "2C",
       "C口输出": "5V/3A、9V/3A、12V/3A、15V/3A、20V/2.25A（45W Max）",
       "C口最大输出": "45W",
       "C口PPS": "5-11V/3A、5-21V/2.25A（45W Max）",
@@ -1605,8 +1607,8 @@ var powerbanks = [
     ],
     "specs": {
       "电池容量": "5000mAh（18Wh）",
-      "最大功率": "30W MAX（充电器模式）",
-      "接口配置": "1C + 内置C线 1 条",
+      "最大功率": "30W MAX",
+      "接口配置": "2C",
       "C口输出": "充电器模式 5V/3A、9V/3A、10V/2.25A、15V/2A、20V/1.5A（30W Max）；充电宝模式 5V/3A、9V/2.22A、10V/2.25A（22.5W Max）",
       "C口最大输出": "30W",
       "C口输入": "5V/3A、9V/2.22A、10V/2.25A（22.5W Max）",
@@ -1664,7 +1666,7 @@ var powerbanks = [
     "specs": {
       "电池容量": "20000mAh（72Wh，额定容量 12000mAh）",
       "最大功率": "87W MAX",
-      "接口配置": "1C1A + 内置C线 1 条",
+      "接口配置": "2C1A",
       "C口输出": "5V/3A、9V/3A、10V/2.25A、12V/3A、15V/3A、20V/3.25A（65W Max）",
       "C口最大输出": "65W",
       "C口PPS": "3.3-11V/5A（55W Max）",
@@ -1745,6 +1747,7 @@ var powerbanks = [
       }
     ],
     "model": "A1664",
+    "release_date": "2024-11",
     "notes": "官网规格区块未列重量，本条重量取自充电头网《超20款充电宝汇总》口径；官网标注尺寸 4.09×2.78×0.58 英寸。"
   },
   {
@@ -1763,7 +1766,7 @@ var powerbanks = [
     "specs": {
       "电池容量": "10000mAh（37Wh，额定容量 5000mAh）",
       "最大功率": "35W MAX",
-      "接口配置": "2C1A + 内置C线 2 条",
+      "接口配置": "4C1A",
       "C口输出": "5V/3A、9V/3A、12V/3A、15V/3A、20V/1.75A（35W Max）",
       "C口最大输出": "35W",
       "C口输入": "5V/3A、9V/3A、15V/2A（30W Max）",
@@ -1803,7 +1806,7 @@ var powerbanks = [
     "specs": {
       "电池容量": "20000mAh（额定容量 12000mAh/5V3A）",
       "最大功率": "45W MAX",
-      "接口配置": "1C1A + 内置C线 2 条",
+      "接口配置": "3C1A",
       "C口输出": "5V/3A、9V/3A、10V/2.25A、12V/3A、15V/3A、20V/2.25A（45W Max）",
       "C口最大输出": "45W",
       "C口输入": "5V/3A、9V/3A、12V/2.5A、15V/2A（30W Max）",
@@ -1926,7 +1929,7 @@ var powerbanks = [
     "specs": {
       "电池容量": "20000mAh（74Wh，额定容量 12000mAh/5V3A）",
       "最大功率": "30W MAX",
-      "接口配置": "1C1A + 内置C线 1 条 + 内置Lightning线 1 条",
+      "接口配置": "2C1A1Lightning",
       "C口输出": "5V/3A、9V/3A、10V/2.25A、12V/2.5A、15V/2A、20V/1.5A（30W Max）",
       "C口最大输出": "30W",
       "C口PPS": "5-11V/2.75A（30W Max）",
@@ -1988,7 +1991,7 @@ var powerbanks = [
     "specs": {
       "电池容量": "25000mAh（90Wh，额定容量 15000mAh）",
       "最大功率": "165W MAX",
-      "接口配置": "1C1A + 内置C线 2 条",
+      "接口配置": "3C1A",
       "C口输出": "5V/3A、9V/3A、10V/2.25A、12V/3A、15V/3A、20V/5A（100W Max）",
       "C口最大输出": "100W",
       "C口PPS": "5-11V/5A、4.5-21V/5A（100W Max）",

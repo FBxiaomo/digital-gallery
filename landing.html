@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="light" data-page="landing">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>数码图鉴 | 探索每一件设备</title>
 <meta name="description" content="数码图鉴收录手机、耳机、充电宝、充电器与处理器，支持参数搜索、筛选、对比和跑分速查。">
 <link rel="icon" type="image/x-icon" href="logo/favicon.ico">
@@ -719,7 +719,98 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   .section-shell::before { opacity: 1; transform: translateX(-50%) scale(1); }
 }
 
+/* 「末」主题 Apple Liquid Glass 引导页同步（不影响「琳」主题） */
+html[data-page="landing"]:not([data-theme-preset="ocean"]) {
+  --primary: #007aff;
+  --accent-text: #0066d6;
+  --accent-soft: rgba(0, 122, 255, .10);
+  --accent-border: rgba(0, 122, 255, .22);
+  --topbar-bg: rgba(255, 255, 255, .72);
+  --glass-border: rgba(255, 255, 255, .76);
+  --nav-shadow: inset 0 1px 1px rgba(255, 255, 255, .94), inset 0 -1px 1px rgba(255, 255, 255, .36), 0 0 0 0.5px rgba(60, 60, 67, .09), 0 10px 30px rgba(0, 0, 0, .09), 0 2px 6px rgba(0, 0, 0, .04);
+  --lg-spot-alpha: .54;
+  --lg-edge-bg: rgba(255, 255, 255, .78);
+  --lg-prominent-bg: linear-gradient(180deg, rgba(16, 134, 255, .95), rgba(0, 112, 240, .95));
+  --lg-prominent-hover: linear-gradient(180deg, rgba(30, 144, 255, 1), rgba(0, 122, 255, 1));
+  --lg-prominent-shadow: inset 0 1px 0.5px rgba(255, 255, 255, .44), 0 8px 22px rgba(0, 122, 255, .28);
+}
+html[data-page="landing"][data-theme="dark"]:not([data-theme-preset="ocean"]) {
+  --bg: #000000;
+  --surface: #1c1c1e;
+  --text: #f5f5f7;
+  --text2: rgba(235, 235, 245, .66);
+  --text3: rgba(235, 235, 245, .38);
+  --border: rgba(255, 255, 255, .11);
+  --primary: #0a84ff;
+  --accent-text: #64b5ff;
+  --accent-soft: rgba(10, 132, 255, .16);
+  --accent-border: rgba(100, 181, 255, .28);
+  --topbar-bg: rgba(44, 44, 48, .68);
+  --glass-border: rgba(255, 255, 255, .15);
+  --nav-shadow: inset 0 1px 1px rgba(255, 255, 255, .24), inset 0 -1px 1px rgba(255, 255, 255, .06), 0 0 0 0.5px rgba(255, 255, 255, .10), 0 12px 34px rgba(0, 0, 0, .55);
+  --lg-spot-alpha: .22;
+  --lg-edge-bg: rgba(0, 0, 0, .82);
+  --lg-prominent-bg: linear-gradient(180deg, rgba(28, 146, 255, .96), rgba(10, 122, 245, .96));
+  --lg-prominent-hover: linear-gradient(180deg, rgba(50, 158, 255, 1), rgba(18, 136, 255, 1));
+  --lg-prominent-shadow: inset 0 1px 0.5px rgba(255, 255, 255, .36), 0 8px 24px rgba(10, 132, 255, .36);
+}
+html[data-page="landing"]:not([data-theme-preset="ocean"]) .site-header {
+  overflow: hidden;
+  backdrop-filter: blur(22px) saturate(190%);
+  -webkit-backdrop-filter: blur(22px) saturate(190%);
+}
+html[data-page="landing"]:not([data-theme-preset="ocean"]) .site-header::after,
+html[data-page="landing"]:not([data-theme-preset="ocean"]) .motion-toggle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(160px circle at var(--lg-mx, 50%) var(--lg-my, 0%), rgba(255, 255, 255, calc(var(--lg-spot, 0) * var(--lg-spot-alpha, .5))), transparent 70%);
+}
+html[data-page="landing"]:not([data-theme-preset="ocean"]) .site-header > * { position: relative; z-index: 2; }
+html[data-page="landing"]:not([data-theme-preset="ocean"]) .site-nav a:hover { color: var(--primary); }
+html[data-page="landing"]:not([data-theme-preset="ocean"]) .nav-cta,
+html[data-page="landing"]:not([data-theme-preset="ocean"]) .landing-cta {
+  border: 1px solid rgba(255, 255, 255, .28);
+  background: var(--lg-prominent-bg);
+  color: #ffffff;
+  box-shadow: var(--lg-prominent-shadow);
+}
+html[data-page="landing"]:not([data-theme-preset="ocean"]) .nav-cta:hover,
+html[data-page="landing"]:not([data-theme-preset="ocean"]) .landing-cta:hover {
+  background: var(--lg-prominent-hover);
+  opacity: 1;
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, .52), 0 12px 28px rgba(0, 122, 255, .36);
+}
+html[data-page="landing"]:not([data-theme-preset="ocean"]) .motion-toggle {
+  overflow: hidden;
+  border-color: var(--glass-border);
+  box-shadow: var(--nav-shadow);
+  color: var(--text2);
+}
+html[data-page="landing"]:not([data-theme-preset="ocean"]) .motion-toggle:hover { color: var(--primary); }
+html[data-page="landing"]:not([data-theme-preset="ocean"]) .landing-footer { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.lg-scroll-edge-top { display: none; position: fixed; top: 0; left: 0; right: 0; height: 82px; z-index: 110; pointer-events: none; opacity: 0; transition: opacity .28s var(--ease); }
+html[data-page="landing"]:not([data-theme-preset="ocean"]) .lg-scroll-edge-top {
+  display: block;
+  background: linear-gradient(to bottom, var(--lg-edge-bg) 0%, transparent 100%);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, .62) 56%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, .62) 56%, transparent 100%);
+}
+html[data-page="landing"]:not([data-theme-preset="ocean"]) .lg-scroll-edge-top[data-active="true"] { opacity: 1; }
+.lg-svg-defs { position: fixed; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+@media (prefers-reduced-transparency: reduce) {
+  html[data-page="landing"]:not([data-theme-preset="ocean"]) .site-header,
+  html[data-page="landing"]:not([data-theme-preset="ocean"]) .motion-toggle { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--surface); }
+  html[data-page="landing"]:not([data-theme-preset="ocean"]) .lg-scroll-edge-top,
+  html[data-page="landing"]:not([data-theme-preset="ocean"]) .site-header::after,
+  html[data-page="landing"]:not([data-theme-preset="ocean"]) .motion-toggle::after { display: none; }
+}
 </style>
+<script src="themes/apple-glass.js" defer></script>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden"><defs><filter id="edge-smear" x="-60%" y="-20%" width="220%" height="140%"><feGaussianBlur stdDeviation="8 0.35"/></filter><filter id="edge-blur-soft" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur stdDeviation="1.8 0.1"/></filter><filter id="edge-blur-strong" x="-40%" y="-10%" width="180%" height="120%"><feGaussianBlur stdDeviation="5 0.2"/></filter></defs></svg>

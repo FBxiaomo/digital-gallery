@@ -1,0 +1,1533 @@
+/* ============================================================================
+ * 「末」主题（default）— Apple Liquid Glass & iOS Human Interface Guidelines 控件系统
+ *
+ * 参考文档：
+ * - Adopting Liquid Glass (Apple Developer Documentation)
+ * - Designing for iOS / Human Interface Guidelines
+ *
+ * 核心设计原则：
+ * 1. 功能层与内容层分离（Functional Layer vs. Content Layer）：
+ *    导航栏、侧栏、底部浮动搜索、分段控件、按钮、下拉/右键菜单等控制层采用
+ *    Liquid Glass 光学材质；设备卡片与数据容器采用清爽的 iOS 分组平面，避免玻璃叠玻璃。
+ * 2. 光学层次与镜面高光（Optical Depth & Specular Highlight）：
+ *    高饱和度背景模糊 + 顶部 1px 镜面高光边 + 细腻多层环境阴影。
+ * 3. 胶囊形态与同心圆角（Capsule & Concentric Geometry）：
+ *    控件优先采用胶囊（height / 2），嵌套容器严格遵循 内圆角 = 外圆角 - 内边距。
+ * 4. 交互弹性与无障碍降级（Interactive Glass & Accessibility）：
+ *    按压微缩反馈、内容层内滑块/开关的液态玻璃质感，以及完整的
+ *    prefers-reduced-transparency 与 prefers-reduced-motion 降级支持。
+ *
+ * 作用域说明：
+ * 仅匹配 :not([data-theme-preset="ocean"])，确保对「琳」（ocean）浅色与深色零影响。
+ * ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+ * 1. 语义色与材质变量（浅色模式：iOS System Grouped + Liquid Glass）
+ * ---------------------------------------------------------------------------- */
+html[data-theme]:not([data-theme-preset="ocean"]) {
+  /* iOS 分组画布与文本层级 */
+  --bg: #f2f2f7;
+  --text: #1c1c1e;
+  --text2: rgba(60, 60, 67, 0.72);
+  --text3: rgba(60, 60, 67, 0.42);
+  --border: rgba(60, 60, 67, 0.12);
+
+  /* Apple System Blue 语义强调色 */
+  --primary: #007aff;
+  --primary-bg: rgba(0, 122, 255, 0.12);
+  --accent-text: #0066d6;
+  --accent-soft: rgba(0, 122, 255, 0.10);
+  --accent-border: rgba(0, 122, 255, 0.22);
+
+  /* 内容卡片层（Grouped Secondary Surface） */
+  --card-bg: #ffffff;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 20px rgba(0, 0, 0, 0.045), 0 0 0 0.5px rgba(60, 60, 67, 0.08);
+  --card-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.06), 0 14px 32px rgba(0, 0, 0, 0.08), 0 0 0 0.5px rgba(0, 122, 255, 0.16);
+  --card-mask-from: rgba(255, 255, 255, 0.94);
+  --card-mask-mid: rgba(255, 255, 255, 0.80);
+  --card-mask-to: rgba(255, 255, 255, 0.28);
+  --card-glow: rgba(0, 122, 255, 0.12);
+
+  /* iOS 语义标签色 */
+  --badge-bg: rgba(120, 120, 128, 0.10);
+  --badge-border: rgba(60, 60, 67, 0.08);
+  --badge-color: #1c1c1e;
+  --badge-port-bg: rgba(0, 122, 255, 0.10);
+  --badge-port-border: rgba(0, 122, 255, 0.20);
+  --badge-port-color: #0066d6;
+  --badge-proto-bg: rgba(120, 120, 128, 0.08);
+  --badge-proto-border: rgba(60, 60, 67, 0.08);
+  --badge-proto-color: rgba(60, 60, 67, 0.72);
+  --badge-purple-bg: rgba(175, 82, 222, 0.11);
+  --badge-purple-border: rgba(175, 82, 222, 0.22);
+  --badge-purple-color: #8944ab;
+  --badge-bat-bg: rgba(255, 59, 48, 0.10);
+  --badge-bat-border: rgba(255, 59, 48, 0.20);
+  --badge-bat-color: #d70015;
+  --badge-cap-bg: rgba(255, 149, 0, 0.11);
+  --badge-cap-border: rgba(255, 149, 0, 0.22);
+  --badge-cap-color: #c25e00;
+  --badge-cyan-bg: rgba(50, 173, 230, 0.11);
+  --badge-cyan-border: rgba(50, 173, 230, 0.22);
+  --badge-cyan-color: #0071a4;
+  --badge-proc-perf-bg: rgba(52, 199, 89, 0.12);
+  --badge-proc-perf-border: rgba(52, 199, 89, 0.22);
+  --badge-proc-perf-color: #1f8a3c;
+
+  /* 面板、分隔线与轨道 */
+  --panel-bg: #ffffff;
+  --panel-border: rgba(60, 60, 67, 0.10);
+  --detail-label: rgba(60, 60, 67, 0.56);
+  --detail-border: rgba(60, 60, 67, 0.09);
+  --detail-note-color: rgba(60, 60, 67, 0.54);
+  --surface-subtle: rgba(118, 118, 128, 0.10);
+  --perf-bar-track-bg: rgba(120, 120, 128, 0.14);
+  --perf-bar-label: rgba(60, 60, 67, 0.62);
+  --perf-bar-name: rgba(60, 60, 67, 0.44);
+  --slider-track: rgba(120, 120, 128, 0.18);
+  --slider-thumb-border: rgba(255, 255, 255, 0.92);
+  --proc-phone-item-bg: rgba(0, 122, 255, 0.10);
+  --proc-phone-item-color: #0066d6;
+  --proc-link-color: #0066d6;
+  --modal-mask: rgba(0, 0, 0, 0.26);
+  --modal-bg: rgba(255, 255, 255, 0.92);
+  --modal-solid: #ffffff;
+  --modal-shadow: 0 24px 64px rgba(0, 0, 0, 0.16), 0 4px 16px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  --modal-border: rgba(255, 255, 255, 0.72);
+  --topbar-bg: rgba(246, 246, 250, 0.72);
+  --drawer-bg: rgba(248, 248, 252, 0.68);
+  --drawer-border: rgba(60, 60, 67, 0.10);
+  --perf-high: #248a3d;
+  --perf-mid: #007aff;
+  --perf-low: #c25e00;
+  --changelog-devices-bg: rgba(118, 118, 128, 0.08);
+
+  /* 分段控制与主题双层滑块变量 */
+  --theme-pill-bg: rgba(255, 255, 255, 0.94);
+  --theme-pill-shadow: 0 2px 8px rgba(0, 0, 0, 0.09), 0 0.5px 1px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --theme-group-bg: rgba(0, 122, 255, 0.12);
+  --theme-group-border: rgba(0, 122, 255, 0.20);
+
+  /* Liquid Glass 光学令牌（浅色） */
+  --lg-blur: blur(20px) saturate(185%);
+  --lg-surface-bg: rgba(255, 255, 255, 0.62);
+  --lg-surface-hover: rgba(255, 255, 255, 0.80);
+  --lg-surface-active: rgba(255, 255, 255, 0.90);
+  --lg-border: rgba(255, 255, 255, 0.72);
+  --lg-sheen: linear-gradient(168deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.12) 34%, transparent 58%, rgba(255, 255, 255, 0.26) 100%);
+  --lg-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.90), inset 0 -1px 1px rgba(255, 255, 255, 0.36), 0 0 0 0.5px rgba(60, 60, 67, 0.08), 0 6px 20px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.04);
+  --lg-control-bg: rgba(255, 255, 255, 0.68);
+  --lg-control-hover: rgba(255, 255, 255, 0.88);
+  --lg-control-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.92), inset 0 -0.5px 0 rgba(60, 60, 67, 0.05), 0 0 0 0.5px rgba(60, 60, 67, 0.10), 0 2px 8px rgba(0, 0, 0, 0.055);
+  --lg-control-shadow-hover: inset 0 1px 0.5px rgba(255, 255, 255, 0.98), 0 0 0 0.5px rgba(0, 122, 255, 0.24), 0 4px 14px rgba(0, 0, 0, 0.08);
+  --lg-float-bg: rgba(255, 255, 255, 0.72);
+  --lg-float-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.94), inset 0 -1px 1px rgba(255, 255, 255, 0.40), 0 0 0 0.5px rgba(60, 60, 67, 0.10), 0 10px 30px rgba(0, 0, 0, 0.11), 0 2px 6px rgba(0, 0, 0, 0.06);
+  --lg-menu-bg: rgba(252, 252, 254, 0.88);
+  --lg-menu-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.92), 0 0 0 0.5px rgba(60, 60, 67, 0.10), 0 16px 42px rgba(0, 0, 0, 0.14), 0 4px 12px rgba(0, 0, 0, 0.06);
+  --lg-topbar-shadow: inset 0 -0.5px 0 rgba(60, 60, 67, 0.10), 0 8px 24px rgba(0, 0, 0, 0.035);
+  --lg-sidebar-shadow: inset -0.5px 0 0 rgba(60, 60, 67, 0.09);
+  --lg-track-bg: rgba(118, 118, 128, 0.12);
+  --lg-track-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06), inset 0 0 0 0.5px rgba(60, 60, 67, 0.06);
+  --lg-tinted-bg: linear-gradient(180deg, rgba(0, 122, 255, 0.16), rgba(0, 122, 255, 0.11));
+  --lg-tinted-hover: linear-gradient(180deg, rgba(0, 122, 255, 0.22), rgba(0, 122, 255, 0.16));
+  --lg-tinted-border: rgba(0, 122, 255, 0.28);
+  --lg-prominent-bg: linear-gradient(180deg, rgba(16, 134, 255, 0.94), rgba(0, 112, 240, 0.94));
+  --lg-prominent-hover: linear-gradient(180deg, rgba(30, 144, 255, 0.98), rgba(0, 122, 255, 0.98));
+  --lg-prominent-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.45), 0 4px 14px rgba(0, 122, 255, 0.30);
+  --lg-jd-bg: linear-gradient(180deg, rgba(255, 59, 48, 0.16), rgba(255, 59, 48, 0.10));
+  --lg-jd-hover: linear-gradient(180deg, rgba(255, 59, 48, 0.23), rgba(255, 59, 48, 0.16));
+  --lg-jd-border: rgba(255, 59, 48, 0.26);
+  --lg-jd-color: #c81e14;
+  --lg-danger-border: rgba(255, 59, 48, 0.65);
+  --lg-danger-ring: 0 0 0 3px rgba(255, 59, 48, 0.18);
+  --lg-switch-off: rgba(120, 120, 128, 0.24);
+  --lg-switch-on: #34c759;
+  --lg-focus-ring: 0 0 0 3px rgba(0, 122, 255, 0.24);
+  --lg-spot-alpha: 0.58;
+  --lg-edge-bg: rgba(242, 242, 247, 0.78);
+  --lg-destructive-bg: linear-gradient(180deg, rgba(255, 59, 48, 0.16), rgba(255, 59, 48, 0.10));
+  --lg-destructive-border: rgba(255, 59, 48, 0.30);
+  --lg-destructive-color: #d70015;
+  --lg-grabber: rgba(60, 60, 67, 0.28);
+  --lg-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ----------------------------------------------------------------------------
+ * 2. 语义色与材质变量（深色模式：iOS Dark Grouped + Liquid Glass）
+ * ---------------------------------------------------------------------------- */
+html[data-theme="dark"]:not([data-theme-preset="ocean"]) {
+  --bg: #000000;
+  --text: #f5f5f7;
+  --text2: rgba(235, 235, 245, 0.68);
+  --text3: rgba(235, 235, 245, 0.38);
+  --border: rgba(255, 255, 255, 0.11);
+
+  /* Apple System Blue (Dark) */
+  --primary: #0a84ff;
+  --primary-bg: rgba(10, 132, 255, 0.20);
+  --accent-text: #64b5ff;
+  --accent-soft: rgba(10, 132, 255, 0.16);
+  --accent-border: rgba(100, 181, 255, 0.28);
+
+  /* 内容卡片层（iOS Dark Secondary / Tertiary Grouped） */
+  --card-bg: #1c1c1e;
+  --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.42), 0 0 0 0.5px rgba(255, 255, 255, 0.09);
+  --card-shadow-hover: 0 8px 26px rgba(0, 0, 0, 0.58), 0 0 0 0.5px rgba(100, 181, 255, 0.26);
+  --card-mask-from: rgba(28, 28, 30, 0.94);
+  --card-mask-mid: rgba(28, 28, 30, 0.78);
+  --card-mask-to: rgba(28, 28, 30, 0.30);
+  --card-glow: rgba(10, 132, 255, 0.18);
+
+  /* iOS Dark 语义标签色 */
+  --badge-bg: rgba(255, 255, 255, 0.09);
+  --badge-border: rgba(255, 255, 255, 0.11);
+  --badge-color: #f5f5f7;
+  --badge-port-bg: rgba(10, 132, 255, 0.16);
+  --badge-port-border: rgba(100, 181, 255, 0.24);
+  --badge-port-color: #64b5ff;
+  --badge-proto-bg: rgba(255, 255, 255, 0.07);
+  --badge-proto-border: rgba(255, 255, 255, 0.10);
+  --badge-proto-color: rgba(235, 235, 245, 0.72);
+  --badge-purple-bg: rgba(191, 90, 242, 0.18);
+  --badge-purple-border: rgba(191, 90, 242, 0.30);
+  --badge-purple-color: #da8fff;
+  --badge-bat-bg: rgba(255, 69, 58, 0.18);
+  --badge-bat-border: rgba(255, 69, 58, 0.30);
+  --badge-bat-color: #ff6961;
+  --badge-cap-bg: rgba(255, 159, 10, 0.18);
+  --badge-cap-border: rgba(255, 159, 10, 0.30);
+  --badge-cap-color: #ffb340;
+  --badge-cyan-bg: rgba(100, 210, 255, 0.16);
+  --badge-cyan-border: rgba(100, 210, 255, 0.28);
+  --badge-cyan-color: #70d7ff;
+  --badge-proc-perf-bg: rgba(48, 209, 88, 0.16);
+  --badge-proc-perf-border: rgba(48, 209, 88, 0.28);
+  --badge-proc-perf-color: #30d158;
+
+  /* 面板、分隔线与轨道 */
+  --panel-bg: #242426;
+  --panel-border: rgba(255, 255, 255, 0.10);
+  --detail-label: rgba(235, 235, 245, 0.52);
+  --detail-border: rgba(255, 255, 255, 0.08);
+  --detail-note-color: rgba(235, 235, 245, 0.50);
+  --surface-subtle: rgba(118, 118, 128, 0.22);
+  --perf-bar-track-bg: rgba(255, 255, 255, 0.11);
+  --perf-bar-label: rgba(235, 235, 245, 0.62);
+  --perf-bar-name: rgba(235, 235, 245, 0.44);
+  --slider-track: rgba(255, 255, 255, 0.16);
+  --slider-thumb-border: rgba(255, 255, 255, 0.45);
+  --proc-phone-item-bg: rgba(10, 132, 255, 0.16);
+  --proc-phone-item-color: #64b5ff;
+  --proc-link-color: #64b5ff;
+  --modal-mask: rgba(0, 0, 0, 0.56);
+  --modal-bg: rgba(34, 34, 38, 0.90);
+  --modal-solid: #222226;
+  --modal-shadow: 0 28px 72px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --modal-border: rgba(255, 255, 255, 0.14);
+  --topbar-bg: rgba(22, 22, 24, 0.72);
+  --drawer-bg: rgba(24, 24, 27, 0.72);
+  --drawer-border: rgba(255, 255, 255, 0.09);
+  --perf-high: #30d158;
+  --perf-mid: #0a84ff;
+  --perf-low: #ff9f0a;
+  --changelog-devices-bg: rgba(255, 255, 255, 0.06);
+
+  /* 分段控制与主题双层滑块变量（深色） */
+  --theme-pill-bg: rgba(99, 99, 102, 0.56);
+  --theme-pill-shadow: 0 2px 10px rgba(0, 0, 0, 0.42), inset 0 1px 0.5px rgba(255, 255, 255, 0.24);
+  --theme-group-bg: rgba(10, 132, 255, 0.20);
+  --theme-group-border: rgba(100, 181, 255, 0.28);
+
+  /* Liquid Glass 光学令牌（深色） */
+  --lg-blur: blur(20px) saturate(180%);
+  --lg-surface-bg: rgba(44, 44, 46, 0.58);
+  --lg-surface-hover: rgba(58, 58, 62, 0.72);
+  --lg-surface-active: rgba(72, 72, 76, 0.82);
+  --lg-border: rgba(255, 255, 255, 0.15);
+  --lg-sheen: linear-gradient(168deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.03) 34%, transparent 60%, rgba(255, 255, 255, 0.07) 100%);
+  --lg-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.24), inset 0 -1px 1px rgba(255, 255, 255, 0.06), 0 0 0 0.5px rgba(255, 255, 255, 0.08), 0 8px 26px rgba(0, 0, 0, 0.46), 0 2px 6px rgba(0, 0, 0, 0.30);
+  --lg-control-bg: rgba(54, 54, 58, 0.56);
+  --lg-control-hover: rgba(68, 68, 74, 0.74);
+  --lg-control-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.22), inset 0 -0.5px 0 rgba(0, 0, 0, 0.30), 0 0 0 0.5px rgba(255, 255, 255, 0.10), 0 3px 12px rgba(0, 0, 0, 0.34);
+  --lg-control-shadow-hover: inset 0 1px 0.5px rgba(255, 255, 255, 0.30), 0 0 0 0.5px rgba(100, 181, 255, 0.34), 0 6px 18px rgba(0, 0, 0, 0.44);
+  --lg-float-bg: rgba(44, 44, 48, 0.68);
+  --lg-float-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.26), inset 0 -1px 1px rgba(255, 255, 255, 0.06), 0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 14px 36px rgba(0, 0, 0, 0.56), 0 3px 8px rgba(0, 0, 0, 0.36);
+  --lg-menu-bg: rgba(40, 40, 44, 0.88);
+  --lg-menu-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.20), 0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 20px 52px rgba(0, 0, 0, 0.64), 0 4px 14px rgba(0, 0, 0, 0.36);
+  --lg-topbar-shadow: inset 0 -0.5px 0 rgba(255, 255, 255, 0.10), 0 8px 24px rgba(0, 0, 0, 0.34);
+  --lg-sidebar-shadow: inset -0.5px 0 0 rgba(255, 255, 255, 0.08);
+  --lg-track-bg: rgba(118, 118, 128, 0.26);
+  --lg-track-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.34), inset 0 0 0 0.5px rgba(255, 255, 255, 0.06);
+  --lg-tinted-bg: linear-gradient(180deg, rgba(10, 132, 255, 0.28), rgba(10, 132, 255, 0.18));
+  --lg-tinted-hover: linear-gradient(180deg, rgba(10, 132, 255, 0.36), rgba(10, 132, 255, 0.25));
+  --lg-tinted-border: rgba(100, 181, 255, 0.38);
+  --lg-prominent-bg: linear-gradient(180deg, rgba(28, 146, 255, 0.96), rgba(10, 122, 245, 0.96));
+  --lg-prominent-hover: linear-gradient(180deg, rgba(50, 158, 255, 1), rgba(18, 136, 255, 1));
+  --lg-prominent-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.38), 0 4px 16px rgba(10, 132, 255, 0.38);
+  --lg-jd-bg: linear-gradient(180deg, rgba(255, 69, 58, 0.26), rgba(255, 69, 58, 0.17));
+  --lg-jd-hover: linear-gradient(180deg, rgba(255, 69, 58, 0.34), rgba(255, 69, 58, 0.24));
+  --lg-jd-border: rgba(255, 105, 97, 0.36);
+  --lg-jd-color: #ff9a94;
+  --lg-danger-border: rgba(255, 69, 58, 0.72);
+  --lg-danger-ring: 0 0 0 3px rgba(255, 69, 58, 0.24);
+  --lg-switch-off: rgba(120, 120, 128, 0.36);
+  --lg-switch-on: #30d158;
+  --lg-focus-ring: 0 0 0 3px rgba(10, 132, 255, 0.32);
+  --lg-spot-alpha: 0.24;
+  --lg-edge-bg: rgba(0, 0, 0, 0.80);
+  --lg-destructive-bg: linear-gradient(180deg, rgba(255, 69, 58, 0.26), rgba(255, 69, 58, 0.17));
+  --lg-destructive-border: rgba(255, 105, 97, 0.38);
+  --lg-destructive-color: #ff6961;
+  --lg-grabber: rgba(235, 235, 245, 0.30);
+}
+
+/* ----------------------------------------------------------------------------
+ * 3. 基础排版与 Apple Liquid Glass 核心光学层（.glass）
+ * ---------------------------------------------------------------------------- */
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 主题色标：苹果系统蓝液态渐变 */
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) .theme-preset-option[data-preset="default"] {
+  --preset-swatch: linear-gradient(135deg, #5ac8fa, #007aff);
+}
+
+/* 重构 .glass：移除发灰的 ::before 模糊暗框，代之以清晰的镜面高光与光学投影
+ * 注意：不覆盖 .search-bar-bottom / .ex-fab / .ex-context / .pill-select 的几何或弹簧过渡 */
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) .glass {
+  background: var(--lg-surface-bg);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  border: 1px solid var(--lg-border);
+  box-shadow: var(--lg-shadow);
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) .glass::before {
+  display: none;
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) .glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  filter: none;
+  background:
+    radial-gradient(150px circle at var(--lg-mx, 50%) var(--lg-my, 0%), rgba(255, 255, 255, calc(var(--lg-spot, 0) * var(--lg-spot-alpha, 0.5))), transparent 70%),
+    var(--lg-sheen);
+  pointer-events: none;
+}
+
+/* Scroll Edge Effects（滚动边缘渐进柔焦遮罩：仅在末主题滚动时柔和显出） */
+.lg-scroll-edge-top,
+.lg-scroll-edge-bottom {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s var(--lg-ease);
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) .lg-scroll-edge-top {
+  display: block;
+  top: 0;
+  height: 76px;
+  z-index: 95;
+  background: linear-gradient(to bottom, var(--lg-edge-bg) 0%, transparent 100%);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.65) 56%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.65) 56%, transparent 100%);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .lg-scroll-edge-bottom {
+  display: block;
+  bottom: 0;
+  height: calc(78px + env(safe-area-inset-bottom, 0px));
+  z-index: 85;
+  background: linear-gradient(to top, var(--lg-edge-bg) 0%, transparent 100%);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.65) 56%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.65) 56%, transparent 100%);
+}
+
+/* 桌面端有 180px 常驻侧栏：滚动柔焦边缘仅覆盖右侧主内容区，避免遮雾侧栏顶部与底部主题控件 */
+@media (min-width: 769px) {
+  html[data-page]:not([data-page="landing"])[data-theme]:not([data-theme-preset="ocean"]) :is(.lg-scroll-edge-top, .lg-scroll-edge-bottom) {
+    left: 180px;
+  }
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) :is(.lg-scroll-edge-top, .lg-scroll-edge-bottom)[data-active="true"] {
+  opacity: 1;
+}
+
+.lg-svg-defs {
+  position: fixed;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ----------------------------------------------------------------------------
+ * 4. 顶栏与侧边导航栏（Floating Navigation + Scroll Edge Effect）
+ *    保持 index / analysis / device 三页完全一致的计算样式
+ * ---------------------------------------------------------------------------- */
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) .topbar.glass {
+  background: var(--topbar-bg);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--lg-topbar-shadow);
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) .topbar.glass::after {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, transparent 45%);
+}
+
+html[data-page][data-theme="dark"]:not([data-theme-preset="ocean"]) .topbar.glass::after {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, transparent 45%);
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) :is(.drawer, .sidebar).glass {
+  background: var(--drawer-bg);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  border: 0;
+  border-right: 1px solid var(--border);
+  box-shadow: var(--lg-sidebar-shadow);
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) :is(.drawer, .sidebar).glass::after {
+  display: none;
+}
+
+/* 侧栏分组列表：同心圆角（外 18px - 内边距 4px = 内 14px）与悬浮玻璃选中块 */
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) :is(.drawer-list, .page-links) {
+  padding: 4px;
+  border: 0.5px solid var(--border);
+  border-radius: 18px;
+  background: var(--lg-track-bg);
+  box-shadow: var(--lg-track-shadow);
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) .drawer-list::before {
+  border-radius: 14px;
+  background: var(--theme-pill-bg);
+  box-shadow: var(--theme-pill-shadow);
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) .drawer-item,
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) .page-links a {
+  border-radius: 14px;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s var(--lg-ease);
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) .drawer-item:active,
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) .page-links a:active {
+  transform: scale(0.98);
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) .page-links [aria-current="page"] {
+  background: var(--theme-pill-bg);
+  box-shadow: var(--theme-pill-shadow);
+  color: var(--text);
+  font-weight: 600;
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) .drawer-page-links {
+  border-top: 0.5px solid var(--border);
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) .drawer-page-links .drawer-item:hover {
+  background: var(--lg-track-bg);
+}
+
+/* ----------------------------------------------------------------------------
+ * 5. 分段控制器与双层胶囊切换器（Segmented Controls & Nested Pill Toggle）
+ * ---------------------------------------------------------------------------- */
+
+/* 顶栏排序分段控件：iOS 26 胶囊 Segmented Control（含 ::before 平滑滑动玻璃块） */
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) #sort-buttons {
+  position: relative;
+  gap: 2px;
+  padding: 3px;
+  border: 0.5px solid var(--border);
+  border-radius: 999px;
+  background: var(--lg-track-bg);
+  box-shadow: var(--lg-track-shadow);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) #sort-buttons[data-lg-seg="ready"]::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--seg-w, 0px);
+  height: var(--seg-h, 0px);
+  border-radius: 999px;
+  background: var(--theme-pill-bg);
+  box-shadow: var(--theme-pill-shadow);
+  transform: translate3d(var(--seg-x, 0px), var(--seg-y, 0px), 0);
+  pointer-events: none;
+  z-index: 1;
+  transition: transform 0.34s var(--lg-ease), width 0.34s var(--lg-ease), height 0.34s var(--lg-ease), background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) #sort-buttons[data-lg-seg-init="true"]::before {
+  transition: none;
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .sort-btn {
+  position: relative;
+  z-index: 2;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-weight: 500;
+  transition: background-color 0.22s var(--lg-ease), color 0.2s ease, box-shadow 0.22s var(--lg-ease), transform 0.18s var(--lg-ease);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .sort-btn:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.42);
+  color: var(--text);
+}
+
+html[data-page="index"][data-theme="dark"]:not([data-theme-preset="ocean"]) .sort-btn:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .sort-btn.active {
+  background: var(--theme-pill-bg);
+  box-shadow: var(--theme-pill-shadow);
+  color: var(--text);
+  font-weight: 600;
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) #sort-buttons[data-lg-seg="ready"] .sort-btn.active {
+  background: transparent;
+  box-shadow: none;
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .sort-btn:active {
+  transform: scale(0.96);
+}
+
+/* 主题预设「末 / 琳」分段控件：外 18px，padding 3px，内 15px 同心圆角（含平滑滑动玻璃块） */
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) .theme-presets {
+  position: relative;
+  padding: 3px;
+  border: 0.5px solid var(--border);
+  border-radius: 18px;
+  background: var(--lg-track-bg);
+  box-shadow: var(--lg-track-shadow);
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) .theme-presets[data-lg-seg="ready"]::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--seg-w, 0px);
+  height: var(--seg-h, 0px);
+  border-radius: 15px;
+  background: var(--theme-pill-bg);
+  box-shadow: var(--theme-pill-shadow);
+  transform: translate3d(var(--seg-x, 0px), var(--seg-y, 0px), 0);
+  pointer-events: none;
+  z-index: 1;
+  transition: transform 0.34s var(--lg-ease), width 0.34s var(--lg-ease), height 0.34s var(--lg-ease), background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) .theme-presets[data-lg-seg-init="true"]::before {
+  transition: none;
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) .theme-preset-option {
+  position: relative;
+  z-index: 2;
+  border-radius: 15px;
+  font-weight: 500;
+  transition: background-color 0.22s var(--lg-ease), color 0.2s ease, box-shadow 0.22s var(--lg-ease), transform 0.18s var(--lg-ease);
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) .theme-preset-option:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.36);
+  color: var(--text);
+}
+
+html[data-page][data-theme="dark"]:not([data-theme-preset="ocean"]) .theme-preset-option:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) .theme-presets[data-lg-seg="ready"] .theme-preset-option.active {
+  background: transparent;
+  box-shadow: none;
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) .theme-preset-option:active {
+  transform: scale(0.96);
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) .theme-preset-swatch {
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+}
+
+/* 双层嵌套明暗模式胶囊（36px 高 / 18px 圆角）：Liquid Glass 底座与悬浮双层玻璃滑块 */
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) .theme-selector.glass {
+  border-radius: 18px;
+  background: var(--lg-control-bg);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  border: 1px solid var(--lg-border);
+  box-shadow: var(--lg-control-shadow);
+  color: var(--text);
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) .theme-switch-pill {
+  transition: left 0.36s var(--lg-ease), width 0.36s var(--lg-ease), background-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) .theme-switch-sub-pill {
+  transition: transform 0.36s var(--lg-ease), opacity 0.22s ease, background-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) .theme-option:active {
+  transform: scale(0.96);
+}
+
+/* 处理器评分方案切换器：紧凑型 iOS 胶囊分段按钮组（含平滑滑动玻璃块） */
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .perf-scheme-options {
+  position: relative;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--lg-track-bg);
+  box-shadow: var(--lg-track-shadow);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .perf-scheme-options[data-lg-seg="ready"]::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--seg-w, 0px);
+  height: var(--seg-h, 0px);
+  border-radius: 999px;
+  background: var(--theme-pill-bg);
+  box-shadow: var(--theme-pill-shadow);
+  transform: translate3d(var(--seg-x, 0px), var(--seg-y, 0px), 0);
+  pointer-events: none;
+  z-index: 1;
+  transition: transform 0.34s var(--lg-ease), width 0.34s var(--lg-ease), height 0.34s var(--lg-ease), background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .perf-scheme-options[data-lg-seg-init="true"]::before {
+  transition: none;
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .perf-scheme-button {
+  position: relative;
+  z-index: 2;
+  min-width: 30px;
+  min-height: 28px;
+  padding: 3px 11px;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.18s var(--lg-ease);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .perf-scheme-button:hover:not(.active) {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.38);
+}
+
+html[data-page="index"][data-theme="dark"]:not([data-theme-preset="ocean"]) .perf-scheme-button:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .perf-scheme-button.active {
+  background: var(--theme-pill-bg);
+  color: var(--primary);
+  box-shadow: var(--theme-pill-shadow);
+  font-weight: 600;
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .perf-scheme-options[data-lg-seg="ready"] .perf-scheme-button.active {
+  background: transparent;
+  box-shadow: none;
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .perf-scheme-button:active {
+  transform: scale(0.94);
+}
+
+/* ----------------------------------------------------------------------------
+ * 6. 底部浮动液态玻璃搜索栏与悬浮控制球（iOS 26 Floating Search & Orbs）
+ * ---------------------------------------------------------------------------- */
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .search-bar-bottom.glass {
+  bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  background: var(--lg-float-bg);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  border: 1px solid var(--lg-border);
+  box-shadow: var(--lg-float-shadow);
+  transition: none;
+}
+
+/* Chromium 渐进增强：底部浮动搜索舱与悬浮控制球叠加轻量 SVG 边缘透镜微折射 */
+html.lg-lens-ready[data-page][data-theme]:not([data-theme-preset="ocean"]) :is(.search-bar-bottom, .fab-toggle, .nav-toggle, .ex-fab).glass {
+  -webkit-backdrop-filter: url(#lg-refract) var(--lg-blur);
+  backdrop-filter: url(#lg-refract) var(--lg-blur);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .search-bar-bottom.glass:focus-within {
+  border-color: var(--lg-tinted-border);
+  box-shadow: var(--lg-float-shadow), var(--lg-focus-ring);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .search-inner {
+  padding: 5px;
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .search-inner #search-input {
+  position: relative;
+  z-index: 2;
+  background: transparent;
+  border-color: transparent;
+  padding: 10px 68px 10px 16px;
+  font-size: 14px;
+  caret-color: var(--primary);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .search-inner .search-clear {
+  z-index: 3;
+  width: 22px;
+  height: 22px;
+  right: 52px;
+  background: rgba(120, 120, 128, 0.22);
+  color: var(--text2);
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s var(--lg-ease);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .search-inner .search-clear:hover {
+  background: rgba(120, 120, 128, 0.34);
+  color: var(--text);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .search-inner .search-clear:active {
+  transform: translateY(-50%) scale(0.90);
+}
+
+/* 搜索按钮：Prominent Tinted Liquid Glass 圆形主操作球 */
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .search-inner .search-btn {
+  z-index: 3;
+  right: 5px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: var(--lg-prominent-bg);
+  color: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: var(--lg-prominent-shadow);
+  transition: background 0.2s ease, box-shadow 0.22s var(--lg-ease), transform 0.2s var(--lg-ease);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .search-inner .search-btn:hover {
+  background: var(--lg-prominent-hover);
+  border-color: rgba(255, 255, 255, 0.44);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.52), 0 6px 18px rgba(0, 122, 255, 0.38);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .search-inner .search-btn:active {
+  transform: translateY(-50%) scale(0.93);
+}
+
+/* 悬浮圆形玻璃球：移动端抽屉按钮 & 对比清单悬浮球（含全面屏安全区留白） */
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) :is(.fab-toggle, .nav-toggle, .ex-fab).glass {
+  bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  background: var(--lg-float-bg);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  border: 1px solid var(--lg-border);
+  box-shadow: var(--lg-float-shadow);
+  color: var(--text);
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) :is(.fab-toggle, .nav-toggle, .ex-fab).glass:hover {
+  background: var(--lg-control-hover);
+  color: var(--primary);
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) :is(.fab-toggle, .nav-toggle).glass:active {
+  transform: scale(0.93);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .ex-fab-count {
+  background: var(--primary);
+  box-shadow: 0 2px 6px rgba(0, 122, 255, 0.38), 0 0 0 2px var(--card-bg);
+}
+
+/* ----------------------------------------------------------------------------
+ * 7. 胶囊按钮、输入框、下拉选择器与内嵌步进器（Controls）
+ *    注：analysis 页 #category/#metric/#brand/#reset 与 .input-shell 严格共享
+ *    相同的 --lg-control-shadow 以维持跨控件视觉一致性
+ * ---------------------------------------------------------------------------- */
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) :is(.ex-control, .action-pill, .input-shell, .pill-select).glass {
+  background: var(--lg-control-bg);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  border: 1px solid var(--lg-border);
+  box-shadow: var(--lg-control-shadow);
+  color: var(--text);
+}
+
+/* 嵌在纯色分组卡片（.controls / .ex-filter-surface）内的静息控件不背后叠模糊，
+ * 既遵循 Apple HIG 避免无效玻璃层，又保证主题扩散切换与滚动流畅；下拉展开时再启用磨砂 */
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) :is(.controls, .ex-filter-surface) :is(.ex-control, .action-pill, .input-shell, .pill-select:not(.open, .is-closing)).glass {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) :is(.controls, .ex-filter-surface) .pill-select:is(.open, .is-closing).glass {
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) :is(.ex-control:is(button, .pill-select):not(:disabled):not(.open, .is-closing), .pill-select:not(:disabled):not(.open, .is-closing), .action-pill:not(:disabled)):hover {
+  background: var(--lg-control-hover);
+  box-shadow: var(--lg-control-shadow-hover);
+  color: var(--primary);
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) :is(.ex-control:is(button), .action-pill):not(:disabled) {
+  transition: background-color 0.22s var(--lg-ease), border-color 0.22s var(--lg-ease), box-shadow 0.22s var(--lg-ease), transform 0.18s var(--lg-ease), color 0.2s ease;
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) :is(.ex-control:is(button):not(:disabled), .action-pill:not(:disabled)):active {
+  transform: scale(0.965);
+}
+
+/* 强调 / 激活态：Apple Tinted Glass Button */
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .ex-btn.ex-filter-toggle.has-filters,
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .ex-filter-done.glass,
+html[data-page="device"][data-theme]:not([data-theme-preset="ocean"]) .action-pill.glass[aria-pressed="true"] {
+  background: var(--lg-tinted-bg);
+  border-color: var(--lg-tinted-border);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .ex-btn.ex-filter-toggle.has-filters:hover,
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .ex-filter-done.glass:hover,
+html[data-page="device"][data-theme]:not([data-theme-preset="ocean"]) .action-pill.glass[aria-pressed="true"]:hover {
+  background: var(--lg-tinted-hover);
+  color: var(--primary);
+}
+
+/* 破坏性操作语义色（Apple HIG Destructive Action：悬停/按压呈柔和系统红玻璃，静息态保持统一阴影） */
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) #ex-reset.glass:not(:disabled):hover,
+html[data-page="analysis"][data-theme]:not([data-theme-preset="ocean"]) #reset.glass:not(:disabled):hover,
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) #ex-tray button:last-child:hover {
+  background: var(--lg-destructive-bg);
+  border-color: var(--lg-destructive-border);
+  color: var(--lg-destructive-color);
+}
+
+/* 详情页京东购买链接：Apple System Red Tinted Glass */
+html[data-page="device"][data-theme]:not([data-theme-preset="ocean"]) .purchase-link.action-pill.glass.is-jd {
+  background: var(--lg-jd-bg);
+  border-color: var(--lg-jd-border);
+  color: var(--lg-jd-color);
+  font-weight: 600;
+}
+
+html[data-page="device"][data-theme]:not([data-theme-preset="ocean"]) .purchase-link.action-pill.glass.is-jd:hover {
+  background: var(--lg-jd-hover);
+  color: var(--lg-jd-color);
+}
+
+/* 已选筛选条件小胶囊 */
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .ex-filter-chip.ex-control.glass {
+  background: var(--lg-tinted-bg);
+  border-color: var(--lg-tinted-border);
+  color: var(--accent-text);
+  font-weight: 500;
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .ex-filter-chip.ex-control.glass:hover {
+  background: var(--lg-tinted-hover);
+}
+
+/* 卡片详情内“查看完整参数”胶囊与作者按钮 */
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .detail-full-link {
+  background: var(--lg-tinted-bg);
+  border: 1px solid var(--lg-tinted-border);
+  color: var(--accent-text);
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: background 0.2s ease, transform 0.2s var(--lg-ease), color 0.2s ease;
+}
+
+html[data-page="index"][data-theme="dark"]:not([data-theme-preset="ocean"]) .detail-full-link {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .detail-full-link:hover {
+  background: var(--lg-tinted-hover);
+  color: var(--primary);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .detail-full-link:active {
+  transform: scale(0.97);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .footer-author {
+  border-radius: 999px;
+  padding: 9px 15px;
+  background: var(--lg-tinted-bg);
+  border-color: var(--lg-tinted-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.50);
+  transition: background 0.2s ease, transform 0.2s var(--lg-ease);
+}
+
+html[data-page="index"][data-theme="dark"]:not([data-theme-preset="ocean"]) .footer-author {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .footer-author:hover {
+  background: var(--lg-tinted-hover);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .footer-author:active {
+  transform: scale(0.97);
+}
+
+/* 输入框聚焦状态、无效范围警告与内嵌步进器 */
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) .input-shell.glass:focus-within {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: var(--lg-control-shadow), var(--lg-focus-ring);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .ex-panel .input-shell.glass:has(input[aria-invalid="true"]) {
+  border-color: var(--lg-danger-border);
+  box-shadow: var(--lg-control-shadow), var(--lg-danger-ring);
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) .input-shell input {
+  caret-color: var(--primary);
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) :is(.number-stepper, .ex-number-stepper) {
+  border-left: 0.5px solid var(--border);
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) :is(.number-stepper, .ex-number-stepper) button:last-child {
+  border-top: 0.5px solid var(--border);
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) :is(.number-stepper, .ex-number-stepper) button:not(:disabled):hover {
+  background: var(--accent-soft);
+  color: var(--primary);
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) :is(.number-stepper, .ex-number-stepper) button:not(:disabled):active {
+  background: var(--primary-bg);
+  color: var(--primary);
+}
+
+/* ----------------------------------------------------------------------------
+ * 8. 下拉弹出菜单与上下文菜单（iOS Popovers & Context Menus）
+ * ---------------------------------------------------------------------------- */
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) :is(.controls .field, .ex-panel) .pill-select:is(.open, .is-closing) {
+  background: var(--lg-menu-bg);
+  border-color: var(--lg-border);
+  box-shadow: var(--lg-menu-shadow);
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) .pill-option {
+  margin: 0 4px;
+  padding: 0 12px;
+  border-radius: 14px;
+  color: var(--text2);
+}
+
+html[data-page="analysis"][data-theme]:not([data-theme-preset="ocean"]) .controls .pill-option {
+  padding-right: 30px;
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .ex-panel .pill-option {
+  padding-right: 36px;
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) .pill-option.active {
+  color: var(--text);
+  font-weight: 600;
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) .pill-select.open .pill-option.active {
+  color: var(--primary);
+}
+
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) .pill-option:hover,
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) .pill-select.open .pill-option.is-highlighted {
+  background: var(--accent-soft);
+  color: var(--primary);
+}
+
+/* 卡片右键/长按操作菜单：正宗 iOS Context Menu（外 20px / padding 6px / 内 14px） */
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .ex-context.glass {
+  min-width: 164px;
+  padding: 6px;
+  border-radius: 20px;
+  background: var(--lg-menu-bg);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  border: 1px solid var(--lg-border);
+  box-shadow: var(--lg-menu-shadow);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .ex-context button {
+  border-radius: 14px;
+  padding: 9px 12px;
+  font-weight: 500;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s var(--lg-ease);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .ex-context button:hover {
+  background: var(--accent-soft);
+  color: var(--primary);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .ex-context button:active {
+  transform: scale(0.97);
+}
+
+/* ----------------------------------------------------------------------------
+ * 9. 内容层面板（避免 Glass-on-Glass，采用 iOS Grouped Surface）
+ * ---------------------------------------------------------------------------- */
+html[data-page="analysis"][data-theme]:not([data-theme-preset="ocean"]) .surface.glass,
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .ex-filter-surface.glass {
+  background: var(--card-bg);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 0.5px solid var(--panel-border);
+  box-shadow: var(--card-shadow);
+}
+
+html[data-page="analysis"][data-theme]:not([data-theme-preset="ocean"]) .surface.glass::after,
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .ex-filter-surface.glass::after {
+  display: none;
+}
+
+/* 图鉴设备卡片、展开指示条（Grabber）与详情展开面板 */
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .card-expand-bar {
+  height: 3px;
+  border-radius: 999px;
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .card.expanded .card-expand-bar,
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .card-expand-bar.expanding {
+  border-radius: 999px;
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .card-detail-panel {
+  border: 0.5px solid var(--panel-border);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.10), 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+html[data-page="index"][data-theme="dark"]:not([data-theme-preset="ocean"]) .card-detail-panel {
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.52), 0 0 0 0.5px rgba(255, 255, 255, 0.09);
+}
+
+/* 卡片标签胶囊化（iOS Chips：短标签全胶囊，可能换行的多词特性标签使用 10px 柔圆角） */
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) :is(.meta-badge, .proc-phone-item) {
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .power-feature {
+  border-radius: 10px;
+  padding: 3px 8px;
+}
+
+html[data-page="device"][data-theme]:not([data-theme-preset="ocean"]) .tag {
+  border-radius: 999px;
+  padding: 5px 12px;
+  border: 0.5px solid var(--badge-border);
+}
+
+html[data-page="device"][data-theme]:not([data-theme-preset="ocean"]) .detail-surface {
+  border: 0.5px solid var(--panel-border);
+}
+
+html[data-page="device"][data-theme]:not([data-theme-preset="ocean"]) .photo-button {
+  border-radius: 18px;
+  border: 0.5px solid var(--border);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+html[data-page="device"][data-theme]:not([data-theme-preset="ocean"]) .photo-button:not(:disabled):hover {
+  border-color: var(--accent-border);
+}
+
+html[data-page="device"][data-theme]:not([data-theme-preset="ocean"]) .thumbs {
+  padding: 3px;
+  margin: 9px -3px -3px;
+}
+
+html[data-page="device"][data-theme]:not([data-theme-preset="ocean"]) .thumbs button {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  transition: border-color 0.2s ease, transform 0.2s var(--lg-ease), box-shadow 0.2s ease;
+}
+
+html[data-page="device"][data-theme]:not([data-theme-preset="ocean"]) .thumbs button[aria-pressed="true"] {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.20);
+}
+
+/* 详情页视频评测卡片与液态玻璃播放球 */
+html[data-page="device"][data-theme]:not([data-theme-preset="ocean"]) .review {
+  border-radius: 18px;
+  border: 0.5px solid var(--border);
+}
+
+html[data-page="device"][data-theme]:not([data-theme-preset="ocean"]) .review-play {
+  width: 42px;
+  height: 42px;
+  background: rgba(255, 255, 255, 0.28);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+html[data-page="device"][data-theme]:not([data-theme-preset="ocean"]) .review:hover .review-play {
+  background: rgba(255, 255, 255, 0.38);
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+/* 分析页柱状图条：苹果圆角胶囊进度条 */
+html[data-page="analysis"][data-theme]:not([data-theme-preset="ocean"]) .chart-track {
+  height: 7px;
+  border-radius: 999px;
+}
+
+html[data-page="analysis"][data-theme]:not([data-theme-preset="ocean"]) .chart-fill {
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), #5ac8fa);
+}
+
+/* ----------------------------------------------------------------------------
+ * 10. 内容层内的液态玻璃交互特例（Apple HIG: Slider & Toggle）
+ * ---------------------------------------------------------------------------- */
+
+/* 处理器相对性能滑块：iOS 26 胶囊液态玻璃旋钮，操作时镜面展开 */
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .perf-slider {
+  height: 6px;
+  border-radius: 999px;
+  box-shadow: inset 0 1px 1.5px rgba(0, 0, 0, 0.08);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .card[data-cat-type="processor"] .perf-slider {
+  height: 5px;
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .perf-slider::-webkit-slider-thumb {
+  width: 24px;
+  height: 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 0.5px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.20), 0 0.5px 1.5px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 1);
+  transition: transform 0.22s var(--lg-ease), background-color 0.2s ease, box-shadow 0.22s var(--lg-ease), border-color 0.2s ease;
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .card[data-cat-type="processor"] .perf-slider::-webkit-slider-thumb {
+  width: 18px;
+  height: 12px;
+  box-shadow: 0 1.5px 5px rgba(0, 0, 0, 0.22), 0 0 0 0.5px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .perf-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.16, 1.12);
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 0 0 1px rgba(0, 122, 255, 0.24);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .perf-slider:active::-webkit-slider-thumb {
+  transform: scale(1.28, 1.18);
+  background: radial-gradient(circle at 38% 30%, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.24) 68%, rgba(255, 255, 255, 0.48));
+  border-color: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 5px 16px rgba(0, 122, 255, 0.28), inset 0 1.5px 1.5px rgba(255, 255, 255, 1), inset 0 -1px 1.5px rgba(0, 122, 255, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.55);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .perf-slider::-moz-range-thumb {
+  width: 24px;
+  height: 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 0.5px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.20), inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .card[data-cat-type="processor"] .perf-slider::-moz-range-thumb {
+  width: 18px;
+  height: 12px;
+}
+
+/* 对比弹窗「只看差异」：iOS 26 Liquid Glass Switch Toggle */
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) #ex-dialog label:has(#ex-differences) {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) #ex-differences {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  width: 44px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--lg-switch-off);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.26s var(--lg-ease), box-shadow 0.26s var(--lg-ease);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) #ex-differences::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22), 0 0.5px 1px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition: transform 0.28s var(--lg-ease), width 0.2s var(--lg-ease), background-color 0.2s ease;
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) #ex-differences:checked {
+  background: var(--lg-switch-on);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) #ex-differences:checked::after {
+  transform: translateX(18px);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) #ex-differences:active::after {
+  width: 27px;
+  background: radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.46) 65%, rgba(255, 255, 255, 0.72));
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24), inset 0 1.5px 1.5px rgba(255, 255, 255, 1), inset 0 -1px 1px rgba(0, 0, 0, 0.08), 0 0 0 0.5px rgba(255, 255, 255, 0.85);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) #ex-differences:checked:active::after {
+  transform: translateX(13px);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) #ex-differences:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ----------------------------------------------------------------------------
+ * 11. 弹窗 Sheets、对话框与胶囊提示条（iOS Sheets & Floating HUD Toast）
+ * ---------------------------------------------------------------------------- */
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .about-mask,
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .changelog-mask {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .about-panel.glass,
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .changelog-panel.glass {
+  border-radius: 26px;
+  background: var(--modal-bg);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  border: 1px solid var(--modal-border);
+  box-shadow: var(--modal-shadow);
+}
+
+/* 弹窗圆形磨砂关闭按钮（iOS Sheet Dismiss Button） */
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .about-close,
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .changelog-close {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--lg-track-bg);
+  color: var(--text2);
+  font-size: 18px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.18s var(--lg-ease);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .about-close:hover,
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .changelog-close:hover {
+  background: var(--accent-soft);
+  color: var(--primary);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .about-close:active,
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .changelog-close:active {
+  transform: scale(0.92);
+}
+
+/* 对比/复制对话框与图片查看器（iOS Sheet / Modal，::backdrop 已含遮罩模糊，避免全屏双重高半径模糊） */
+html[data-page][data-theme]:not([data-theme-preset="ocean"]) :is(.ex-dialog, .viewer, .manual-copy) {
+  border-radius: 26px;
+  background: var(--modal-solid);
+  border: 1px solid var(--modal-border);
+  box-shadow: var(--modal-shadow);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .ex-dialog .ex-btn:not(.ex-filter-toggle) {
+  border-radius: 999px;
+  padding: 7px 14px;
+  background: var(--lg-control-bg);
+  border: 1px solid var(--lg-border);
+  box-shadow: var(--lg-control-shadow);
+  color: var(--text);
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.18s var(--lg-ease);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .ex-dialog .ex-btn:not(.ex-filter-toggle):hover {
+  background: var(--lg-control-hover);
+  color: var(--primary);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .ex-dialog .ex-btn:not(.ex-filter-toggle):active {
+  transform: scale(0.96);
+}
+
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .ex-table thead th {
+  background: var(--modal-solid);
+}
+
+/* 浮动胶囊提示条（iOS Floating HUD Pill，含全面屏安全区） */
+html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .ex-toast {
+  bottom: calc(var(--searchbar-clearance, 72px) + 16px + env(safe-area-inset-bottom, 0px));
+  border-radius: 999px;
+  padding: 9px 18px;
+  background: var(--lg-menu-bg);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  border: 1px solid var(--lg-border);
+  box-shadow: var(--lg-float-shadow);
+  color: var(--text);
+  font-weight: 500;
+}
+
+@keyframes lgSheetUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ----------------------------------------------------------------------------
+ * 12. 响应式（390px 移动端抽屉、Bottom Sheet 弹窗与全面屏安全区适配）
+ * ---------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .meta-badge,
+  html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .power-feature {
+    padding: 2px 7px;
+  }
+
+  html[data-page][data-theme]:not([data-theme-preset="ocean"]) :is(.drawer, .sidebar).glass {
+    background: var(--lg-menu-bg);
+    border-right: 1px solid var(--lg-border);
+    box-shadow: var(--lg-menu-shadow);
+  }
+
+  html[data-page][data-theme]:not([data-theme-preset="ocean"]) :is(.drawer-theme-wrap, .sidebar-theme) {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  /* 移动端 iOS Bottom Sheet：底部滑出 + 顶部居中 Grabber 指示条 + 安全区留白 */
+  html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .about-mask,
+  html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .changelog-mask {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .about-panel.glass,
+  html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .changelog-panel.glass {
+    max-width: 100%;
+    max-height: 86dvh;
+    border-radius: 28px 28px 0 0;
+    border-bottom: 0;
+    padding-top: 12px;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    animation: lgSheetUp 0.34s var(--lg-ease) both;
+  }
+
+  html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .about-panel.glass::before,
+  html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .changelog-panel.glass::before {
+    display: block;
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 36px;
+    height: 5px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--lg-grabber);
+    filter: none;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  html[data-page][data-theme]:not([data-theme-preset="ocean"]) :is(.ex-dialog, .manual-copy) {
+    margin: auto 0 0 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: 88dvh;
+    border-radius: 28px 28px 0 0;
+    border-bottom: 0;
+    padding-top: 22px;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+
+  html[data-page][data-theme]:not([data-theme-preset="ocean"]) :is(.ex-dialog, .manual-copy)[open] {
+    animation: lgSheetUp 0.34s var(--lg-ease) both;
+  }
+
+  html[data-page][data-theme]:not([data-theme-preset="ocean"]) :is(.ex-dialog, .manual-copy)::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 36px;
+    height: 5px;
+    border-radius: 999px;
+    background: var(--lg-grabber);
+    pointer-events: none;
+  }
+
+  html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .search-inner {
+    padding: 4px;
+  }
+
+  html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .search-inner #search-input {
+    padding: 9px 58px 9px 14px;
+  }
+
+  html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .search-inner .search-clear {
+    right: 46px;
+  }
+
+  html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .search-inner .search-btn {
+    right: 4px;
+    width: 36px;
+    height: 36px;
+  }
+
+  html[data-page="device"][data-theme]:not([data-theme-preset="ocean"]) .viewer {
+    border-radius: 0;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+ * 13. 无障碍适配（Apple HIG: Reduce Transparency & Reduce Motion）
+ * ---------------------------------------------------------------------------- */
+@media (prefers-reduced-transparency: reduce) {
+  html[data-page][data-theme]:not([data-theme-preset="ocean"]) {
+    --topbar-bg: #f8f8fa;
+    --drawer-bg: #f6f6f9;
+    --modal-bg: #ffffff;
+    --lg-surface-bg: #ffffff;
+    --lg-control-bg: #ffffff;
+    --lg-control-hover: #f2f2f7;
+    --lg-float-bg: #ffffff;
+    --lg-menu-bg: #ffffff;
+  }
+
+  html[data-page][data-theme="dark"]:not([data-theme-preset="ocean"]) {
+    --topbar-bg: #1c1c1e;
+    --drawer-bg: #1c1c1e;
+    --modal-bg: #1c1c1e;
+    --lg-surface-bg: #242426;
+    --lg-control-bg: #2c2c2e;
+    --lg-control-hover: #3a3a3c;
+    --lg-float-bg: #2c2c2e;
+    --lg-menu-bg: #2c2c2e;
+  }
+
+  html[data-page][data-theme]:not([data-theme-preset="ocean"]) .glass,
+  html.lg-lens-ready[data-page][data-theme]:not([data-theme-preset="ocean"]) :is(.search-bar-bottom, .fab-toggle, .nav-toggle, .ex-fab).glass,
+  html[data-page][data-theme]:not([data-theme-preset="ocean"]) :is(.ex-dialog, .viewer, .manual-copy, .ex-toast, .review-play) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  html[data-page][data-theme]:not([data-theme-preset="ocean"]) .glass::after,
+  html[data-page][data-theme]:not([data-theme-preset="ocean"]) .lg-scroll-edge-top,
+  html[data-page][data-theme]:not([data-theme-preset="ocean"]) .lg-scroll-edge-bottom {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-page][data-theme]:not([data-theme-preset="ocean"]) :is(
+    .glass, .drawer-item, .page-links a, .sort-btn, .theme-preset-option,
+    .theme-switch-pill, .theme-switch-sub-pill, .theme-option,
+    .perf-scheme-button, .search-bar-bottom, .search-clear, .search-btn,
+    .detail-full-link, .footer-author, .ex-context button,
+    .about-close, .changelog-close, .ex-dialog .ex-btn,
+    #ex-differences, #ex-differences::after, .thumbs button,
+    .lg-scroll-edge-top, .lg-scroll-edge-bottom
+  ),
+  html[data-page][data-theme]:not([data-theme-preset="ocean"]) :is(#sort-buttons, .theme-presets, .perf-scheme-options)::before {
+    transition: none;
+  }
+
+  html[data-page][data-theme]:not([data-theme-preset="ocean"]) :is(.about-panel.glass, .changelog-panel.glass, .ex-dialog, .manual-copy) {
+    animation: none;
+  }
+
+  html[data-page][data-theme]:not([data-theme-preset="ocean"]) :is(
+    .drawer-item, .page-links a, .sort-btn, .theme-preset-option, .theme-option,
+    .perf-scheme-button, .ex-control, .action-pill, .detail-full-link,
+    .footer-author, .ex-context button, .about-close, .changelog-close,
+    .ex-dialog .ex-btn, .fab-toggle, .nav-toggle
+  ):active {
+    transform: none;
+  }
+
+  html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .perf-slider::-webkit-slider-thumb,
+  html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .perf-slider::-webkit-slider-thumb:hover,
+  html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .perf-slider:active::-webkit-slider-thumb {
+    transition: none;
+    transform: none;
+  }
+}

@@ -2120,5 +2120,50 @@ var powerbanks = [
         "checkedAt": "2026-11-20"
       }
     ]
+  },
+  {
+    "id": "vivo-powerbank-20000-33w",
+    "category": "充电宝",
+    "name": "vivo 自带线数显充电宝 20000mAh 33W",
+    "brand": "vivo",
+    "model": "PB2653B",
+    "tags": [
+      "20000mAh",
+      "33W",
+      "2C1A",
+      "自带线",
+      "数显"
+    ],
+    "specs": {
+      "电池容量": "20000mAh（2×10000mAh 电芯，74Wh）",
+      "最大功率": "33W MAX",
+      "接口配置": "2C1A",
+      "C口输出": "C1 自带线 / C2：5V/3A、9V/3A、11V/3A、12V/2.5A（33W Max）",
+      "C口输入": "5V/3A、9V/3A、11V/3A、12V/2.5A（33W Max）",
+      "A口输出": "5V/3A、9V/2A、11V/3A（33W Max）",
+      "多口同时输出": "5V/3A Max",
+      "快充协议": "33W FlashCharge、33W PPS、33W PD3.0、18W QC2.0",
+      "特色功能": "彩色数显屏（电量/自充状态/高温提示/报错代码）、2026 版新国标 3C 认证、19 项整机安全保护、自带线通过 1 万次摇摆弯折测试并可抽拉作手提挂绳"
+    },
+    "sources": [
+      {
+        "name": "IT之家：vivo 自带线数显充电宝开售",
+        "url": "https://www.ithome.com/1/035/079.htm",
+        "checkedAt": "2026-12-06"
+      },
+      {
+        "name": "同花顺：PB2653B 认证与输出档位",
+        "url": "https://yuanchuang.10jqka.com.cn/20260920/c680086687.shtml",
+        "checkedAt": "2026-12-06"
+      },
+      {
+        "name": "vivo 官方商城：33W 20000mAh 自带线数显充电宝",
+        "url": "https://shop.vivo.com.cn/product/list-572",
+        "checkedAt": "2026-12-06"
+      }
+    ],
+    "price": "189 元（零售 199 元）",
+    "release_date": "2026-12",
+    "notes": "型号 PB2653B；尺寸与重量未收录。"
   }
 ];

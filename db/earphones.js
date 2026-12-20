@@ -6039,26 +6039,44 @@ var earphones = [
     ],
     "specs": {
       "耳机形态": "头戴式",
-      "连接方式": "无线蓝牙",
+      "连接方式": "蓝牙、USB 有线音频",
       "--- 声音与降噪 ---": "",
-      "发声单元": "40mm 大动态低失真动圈 + 原木球顶复合振膜（同羽翼 Edge 2）",
-      "音频编码": "LDAC / LHDC 5.0（同羽翼 Edge 2）",
-      "主动降噪": "支持自适应深感降噪",
+      "发声单元": "木振膜",
+      "音频编码": "SBC、AAC、LHDC-V、LDAC",
+      "主动降噪": "自适应深感降噪",
       "--- 续航与充电 ---": "",
-      "连续续航": "约 50 小时（同羽翼 Edge 2）",
-      "快充": "充电 5 分钟约 5 小时（同羽翼 Edge 2）",
+      "充电接口": "USB-C，5V/0.5A",
+      "充电时间": "约 1.2 小时",
+      "电池容量": "500mAh，3.7V，1.85Wh",
       "--- 连接与使用 ---": "",
-      "蓝牙版本": "蓝牙 6.0（同羽翼 Edge 2）"
+      "蓝牙版本": "蓝牙 6.0",
+      "传输协议": "A2DP、AVRCP、HFP、USB UAC",
+      "使用距离": "空旷无遮挡时大于 15m",
+      "尺寸": "展开约 200 × 180 × 78 mm，耳罩约 115 × 71 × 25 mm",
+      "特色功能": "昔涟定制语音包、磁吸外壳"
     },
     "sources": [
       {
-        "name": "网易（转 IT之家）：昔涟联名耳机上架",
-        "url": "https://www.163.com/dy/article/LDD7OB0O0511B8LM.html",
-        "checkedAt": "2026-12-06"
+        "name": "昔涟耳机礼盒发布信息",
+        "url": "https://news.17173.com/content/12052026/173259633.shtml",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "往昔的涟漪产品参数",
+        "url": "https://i.17173cdn.com/2fhnvk/YWxqaGBf/cms3/VBXnbmbujcyzmjr.jpg",
+        "checkedAt": "2026-12-20"
       }
     ],
-    "price": "售价 688 元（礼盒）",
+    "price": "688 元",
     "release_date": "2026-12",
-    "notes": "《崩坏：星穹铁道》昔涟定制语音包，礼盒附仿珐琅金属徽章；未单独公布的参数沿用母型水月雨羽翼 Edge 2。"
+    "referencePrice": {
+      "amount": 688,
+      "currency": "CNY",
+      "variant": "礼盒",
+      "kind": "首发价",
+      "observedAt": "2026-12-05",
+      "sourceUrl": "https://news.17173.com/content/12052026/173259633.shtml"
+    },
+    "image": "db/images/earphones/mihoyo-moondrop-xilian-ripple.webp"
   }
 ];

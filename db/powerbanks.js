@@ -2135,35 +2135,1247 @@ var powerbanks = [
       "数显"
     ],
     "specs": {
-      "电池容量": "20000mAh（2×10000mAh 电芯，74Wh）",
+      "电池容量": "20000mAh，2×10000mAh，74Wh",
+      "额定容量": "12000mAh，5V/3A",
       "最大功率": "33W MAX",
       "接口配置": "2C1A",
-      "C口输出": "C1 自带线 / C2：5V/3A、9V/3A、11V/3A、12V/2.5A（33W Max）",
-      "C口输入": "5V/3A、9V/3A、11V/3A、12V/2.5A（33W Max）",
-      "A口输出": "5V/3A、9V/2A、11V/3A（33W Max）",
-      "多口同时输出": "5V/3A Max",
-      "快充协议": "33W FlashCharge、33W PPS、33W PD3.0、18W QC2.0",
-      "特色功能": "彩色数显屏（电量/自充状态/高温提示/报错代码）、2026 版新国标 3C 认证、19 项整机安全保护、自带线通过 1 万次摇摆弯折测试并可抽拉作手提挂绳"
+      "C口输出": "C1 自带线与 C2 均支持 5V/3A、9V/3A、11V/3A、12V/2.5A，最高 33W",
+      "C口输入": "自带线或 USB-C，5V/3A、9V/3A、11V/3A、12V/2.5A，最高 33W",
+      "A口输出": "5V/3A、9V/2A、11V/3A，最高 33W",
+      "多口同时输出": "5V/3A，合计 15W",
+      "尺寸": "123 × 71 × 30 mm",
+      "重量": "约 361g",
+      "快充协议": "FlashCharge 33W、PPS 33W、PD 3.0 33W、QC 2.0 18W",
+      "特色功能": "编织提绳线，彩色数显，小电流模式，电池健康查询",
+      "配色": "云峰白、晴空蓝"
     },
     "sources": [
       {
-        "name": "IT之家：vivo 自带线数显充电宝开售",
+        "name": "PB2653B 规格与尺寸",
+        "url": "https://www.chongdiantou.com/archives/1797325948196.html",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "双向输入输出档位",
+        "url": "https://www.chongdiantou.com/archives/1789635683020.html",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "上市信息与价格",
         "url": "https://www.ithome.com/1/035/079.htm",
-        "checkedAt": "2026-12-06"
-      },
-      {
-        "name": "同花顺：PB2653B 认证与输出档位",
-        "url": "https://yuanchuang.10jqka.com.cn/20260920/c680086687.shtml",
-        "checkedAt": "2026-12-06"
-      },
-      {
-        "name": "vivo 官方商城：33W 20000mAh 自带线数显充电宝",
-        "url": "https://shop.vivo.com.cn/product/list-572",
-        "checkedAt": "2026-12-06"
+        "checkedAt": "2026-12-20"
       }
     ],
-    "price": "189 元（零售 199 元）",
+    "price": "189 元 首销",
     "release_date": "2026-12",
-    "notes": "型号 PB2653B；尺寸与重量未收录。"
+    "referencePrice": {
+      "amount": 189,
+      "currency": "CNY",
+      "kind": "首销价",
+      "observedAt": "2026-12-01",
+      "sourceUrl": "https://www.ithome.com/1/035/079.htm"
+    },
+    "image": "db/images/powerbanks/PB2653B.webp",
+    "valueInputs": {
+      "singlePortPowerW": 33,
+      "powerConditions": "自带线、USB-C 或 USB-A 单口",
+      "sourceUrl": "https://www.chongdiantou.com/archives/1789635683020.html",
+      "ratedEnergyWh": 74,
+      "energyBasis": "电芯额定能量"
+    }
+  },
+  {
+    "id": "ugreen-p8-pb793",
+    "category": "充电宝",
+    "name": "绿联 P8 液冷磁吸充电宝 10000mAh 45W",
+    "brand": "绿联 UGREEN",
+    "model": "PB793",
+    "release_date": "2026-11",
+    "tags": [
+      "10000mAh",
+      "45W",
+      "15W 磁吸",
+      "主动液冷",
+      "自带线"
+    ],
+    "price": "459 元",
+    "referencePrice": {
+      "amount": 459,
+      "currency": "CNY",
+      "kind": "首发价",
+      "observedAt": "2026-11-26",
+      "sourceUrl": "https://www.ithome.com/1/033/048.htm"
+    },
+    "specs": {
+      "电池容量": "10000mAh，2×5000mAh 串联，39.2Wh",
+      "最大功率": "45W MAX",
+      "接口配置": "2C1无线",
+      "C口输出": "自带线或独立接口，5V/3A、9V/3A、10V/2.25A、12V/3A、15V/3A、20V/2.25A，最高 45W",
+      "C口输入": "5V/3A、9V/3A、12V/2.5A、15V/2A，最高 30W",
+      "无线充": "磁吸无线充电 15W",
+      "多口同时输出": "5V/2.5A，合计 12.5W",
+      "充电时间": "约 1.9 小时",
+      "尺寸": "108.4 × 70.5 × 16.2 mm",
+      "重量": "237g",
+      "快充协议": "PD 3.2、AVS、PPS、QC、AFC、SCP、FCP",
+      "自带线": "18.5cm USB-C 编织提绳线",
+      "特色功能": "微泵循环液冷，TFT 数显屏，17 颗 N52 磁铁",
+      "电池类型": "ATL 钴酸锂聚合物电芯",
+      "材质": "铝合金、PC、ABS",
+      "配色": "银白色"
+    },
+    "valueInputs": {
+      "singlePortPowerW": 45,
+      "powerConditions": "自带线或独立 USB-C 单口，20V/2.25A",
+      "sourceUrl": "https://www.lulian.cn/product/2152.html",
+      "ratedEnergyWh": 39.2,
+      "energyBasis": "电芯额定能量"
+    },
+    "sources": [
+      {
+        "name": "绿联产品规格",
+        "url": "https://www.lulian.cn/product/2152.html",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "电芯与额定能量",
+        "url": "https://images.lulian.cn/upload/202612/PB793/PB793-53.webp",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "输入输出与尺寸",
+        "url": "https://images.lulian.cn/upload/202612/PB793/PB793-54.webp",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "发布信息与价格",
+        "url": "https://www.ithome.com/1/033/048.htm",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "充电协议与线长",
+        "url": "https://www.chongdiantou.com/archives/1796721148679.html",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "reviews": [
+      {
+        "title": "459元！绿联45W液冷充电宝首发评测拆解",
+        "url": "https://www.bilibili.com/video/BV1NNkfzAExN/",
+        "platform": "哔哩哔哩",
+        "author": "阿甘体验",
+        "publishedAt": "2026-12-08",
+        "cover": "https://i1.hdslb.com/bfs/archive/d987e840a65e9f1c5a4d4cbb39a342fdf773a55e.jpg",
+        "scope": "液冷版评测与拆解",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "title": "液冷版VS标准版，绿联P8液冷磁吸屏显充电宝，深度体验拆解",
+        "url": "https://www.bilibili.com/video/BV1dUCFzQEEU/",
+        "platform": "哔哩哔哩",
+        "author": "究物研社",
+        "publishedAt": "2026-12-08",
+        "cover": "https://i2.hdslb.com/bfs/archive/2729d7c823123feca4a4e04827e4580689262341.jpg",
+        "scope": "液冷版和标准版对比",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/powerbanks/PB793.webp"
+  },
+  {
+    "id": "huawei-p0026-40w",
+    "category": "充电宝",
+    "name": "华为自带线全能充移动电源 10000mAh 40W",
+    "brand": "华为 HUAWEI",
+    "model": "P0026",
+    "release_date": "2026-11",
+    "tags": [
+      "10000mAh",
+      "40W",
+      "2C",
+      "自带线",
+      "UFCS"
+    ],
+    "price": "249 元",
+    "referencePrice": {
+      "amount": 249,
+      "currency": "CNY",
+      "kind": "建议零售价",
+      "observedAt": "2026-11-24",
+      "sourceUrl": "https://www.ithome.com/1/031/619.htm"
+    },
+    "specs": {
+      "电池容量": "10000mAh，电芯额定容量 9800mAh，36.26Wh",
+      "额定容量": "6000mAh，5V/2A",
+      "最大功率": "40W MAX",
+      "接口配置": "2C",
+      "C口输出": "自带线或独立接口，5V/4.5A、9V/3A、10V/4A、12V/3A，最高 40W",
+      "C口输入": "5–10V/3A、11V/2.75A、12V/2.5A，最高 30W",
+      "多口同时输出": "5V/4A，合计 20W",
+      "充电时间": "搭配 40W 及以上充电器与 5A 及以上数据线，约 3 小时",
+      "尺寸": "112 × 67.75 × 15.60 mm",
+      "重量": "约 190g",
+      "快充协议": "SCP 2.0、UFCS、PD 3.0、PPS、QC 2.0",
+      "特色功能": "隐藏式 USB-C 线，4 颗 LED 指示灯，智慧生活 App 查询温度与电池健康度",
+      "电池类型": "锂离子电芯",
+      "工作温度": "充电 5–35℃，放电 −10–45℃",
+      "配色": "仲夏紫、晴空蓝、晨曦黄、栖霞粉、零度白"
+    },
+    "valueInputs": {
+      "singlePortPowerW": 40,
+      "powerConditions": "自带线或 5A 及以上线材，SCP 或 UFCS 单口 10V/4A",
+      "sourceUrl": "https://consumer.huawei.com/cn/accessories/superpower-10000mah-power-bank-max-40w/specs/",
+      "ratedEnergyWh": 36.26,
+      "energyBasis": "电芯额定能量"
+    },
+    "sources": [
+      {
+        "name": "华为规格参数",
+        "url": "https://consumer.huawei.com/cn/accessories/superpower-10000mah-power-bank-max-40w/specs/",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "华为产品介绍",
+        "url": "https://consumer.huawei.com/cn/accessories/superpower-10000mah-power-bank-max-40w/",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "P0026 型号与认证",
+        "url": "https://www.chongdiantou.com/archives/1795661661985.html",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "发布信息与价格",
+        "url": "https://www.ithome.com/1/031/619.htm",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "上市信息与电池管理",
+        "url": "https://www.ithome.com/1/037/822.htm",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "reviews": [
+      {
+        "title": "粉色华为40W 10000mAh新国标充电宝开箱",
+        "url": "https://www.bilibili.com/video/BV1dHkozkEPc/",
+        "platform": "哔哩哔哩",
+        "author": "韩军明",
+        "publishedAt": "2026-12-08",
+        "cover": "https://i2.hdslb.com/bfs/archive/7026cd0d2d0b929430a5eb6b0f5df769dac2dbe5.jpg",
+        "scope": "栖霞粉开箱",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/powerbanks/P0026.webp"
+  },
+  {
+    "id": "vivo-powerbank-20000-66w",
+    "category": "充电宝",
+    "name": "vivo 自带线数显充电宝 20000mAh 66W",
+    "brand": "vivo",
+    "model": "PB2655A",
+    "release_date": "2026-12",
+    "tags": [
+      "20000mAh",
+      "66W",
+      "2C1A",
+      "自带线",
+      "PD 3.2",
+      "数显"
+    ],
+    "price": "229 元 首销",
+    "referencePrice": {
+      "amount": 229,
+      "currency": "CNY",
+      "kind": "首销价",
+      "observedAt": "2026-12-01",
+      "sourceUrl": "https://www.ithome.com/1/035/079.htm"
+    },
+    "specs": {
+      "电池容量": "20000mAh，2×10000mAh，74Wh",
+      "额定容量": "12000mAh，5V/3A",
+      "最大功率": "66W MAX",
+      "接口配置": "2C1A",
+      "C口输出": "自带线或独立接口，5V/3A、9V/3A、11V/6A、12V/3A、15V/3A、20V/3.3A，最高 66W",
+      "C口输入": "5V/3A、9V/3A、11V/4A、12V/3A、15V/3A、20V/2.25A，最高 45W",
+      "A口输出": "5V/3A、9V/2A、11V/6A、20V/3.3A，最高 66W",
+      "多口同时输出": "5V/3A，合计 15W",
+      "尺寸": "123 × 71 × 30 mm",
+      "重量": "约 372g",
+      "快充协议": "FlashCharge 66W、PD 3.2、SPR AVS、PPS、QC 2.0 18W",
+      "特色功能": "USB-C 编织提绳线，彩色数显，小电流模式，过温提醒，电池健康与循环次数查询",
+      "电池类型": "锂离子聚合物电芯",
+      "材质": "PC、ABS",
+      "配色": "云峰白、晴空蓝"
+    },
+    "valueInputs": {
+      "singlePortPowerW": 66,
+      "powerConditions": "自带线、USB-C 或 USB-A 单口，11V/6A 或 20V/3.3A",
+      "sourceUrl": "https://static.chongdiantou.com/uploads/2026/12/15/dnl6tyijg45scjelpi",
+      "ratedEnergyWh": 74,
+      "energyBasis": "电芯额定能量"
+    },
+    "sources": [
+      {
+        "name": "发布信息与首销价格",
+        "url": "https://www.ithome.com/1/035/079.htm",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "单口档位与机身参数",
+        "url": "https://static.chongdiantou.com/uploads/2026/12/15/dnl6tx77lcrdlirubp",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "产品型号与认证参数",
+        "url": "https://static.chongdiantou.com/uploads/2026/12/15/dnl6tyijg45scjelpi",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "充电协议与电池管理",
+        "url": "https://www.chongdiantou.com/archives/1797325948196.html",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/powerbanks/PB2655A.webp"
+  },
+  {
+    "id": "iqoo-powerbank-20000-66w",
+    "category": "充电宝",
+    "name": "iQOO 自带线数显充电宝 20000mAh 66W",
+    "brand": "iQOO",
+    "model": "iPB2655A",
+    "release_date": "2026-10",
+    "tags": [
+      "20000mAh",
+      "66W",
+      "2C1A",
+      "自带线",
+      "PD 3.2",
+      "数显"
+    ],
+    "price": "229 元 首销",
+    "referencePrice": {
+      "amount": 229,
+      "currency": "CNY",
+      "kind": "首销价",
+      "observedAt": "2026-10-28",
+      "sourceUrl": "https://www.ithome.com/1/019/166.htm"
+    },
+    "specs": {
+      "电池容量": "20000mAh，2×10000mAh，74Wh",
+      "额定容量": "12000mAh，5V/3A",
+      "最大功率": "66W MAX",
+      "接口配置": "2C1A",
+      "C口输出": "自带线或独立接口，5V/3A、9V/3A、11V/6A、12V/3A、15V/3A、20V/3.3A，最高 66W",
+      "C口输入": "5V/3A、9V/3A、11V/4A、12V/3A、15V/3A、20V/2.25A，最高 45W",
+      "A口输出": "5V/3A、9V/2A、11V/6A、20V/3.3A，最高 66W",
+      "多口同时输出": "5V/3A，合计 15W",
+      "尺寸": "123 × 71 × 30 mm",
+      "重量": "约 372g",
+      "快充协议": "VFCP 66W、PD 3.2、AVS、PPS、UFCS 1.0、QC 2.0、QC 3.0",
+      "特色功能": "USB-C 编织提绳线，彩色数显，小电流模式，过温提醒",
+      "电池类型": "锂离子聚合物电芯",
+      "材质": "PC、ABS",
+      "配色": "极速黄"
+    },
+    "valueInputs": {
+      "singlePortPowerW": 66,
+      "powerConditions": "自带线、USB-C 或 USB-A 单口，11V/6A 或 20V/3.3A",
+      "sourceUrl": "https://static.chongdiantou.com/uploads/2026/12/15/dnl6tyijg45scjelpi",
+      "ratedEnergyWh": 74,
+      "energyBasis": "电芯额定能量"
+    },
+    "sources": [
+      {
+        "name": "发布信息与首销价格",
+        "url": "https://www.ithome.com/1/019/166.htm",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "单口档位与机身参数",
+        "url": "https://img.ithome.com/newsuploadfiles/2026/11/4f2ab80c-be0d-42d7-bddd-c286166f9138.png",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "产品型号与认证参数",
+        "url": "https://static.chongdiantou.com/uploads/2026/12/15/dnl6tyijg45scjelpi",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "充电协议与配色",
+        "url": "https://www.ithome.com/1/027/708.htm",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "充电头网 iPB2655A 拆解",
+        "url": "https://www.eefocus.com/article/2138724.html",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "reviews": [
+      {
+        "title": "还是差点意思？iQOO 66W 20000mAh新国标首发评测拆解",
+        "url": "https://www.bilibili.com/video/BV11CWj6nE5B/",
+        "platform": "哔哩哔哩",
+        "author": "阿甘体验",
+        "publishedAt": "2026-11-11",
+        "cover": "https://i2.hdslb.com/bfs/archive/b11b35961580c9a74f411f3961c9abc3aaea1742.jpg",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "title": "协议通吃？iQOO 20000mAh 66W新国标充电宝拆解",
+        "url": "https://www.bilibili.com/video/BV1hmWi6JEJP/",
+        "platform": "哔哩哔哩",
+        "author": "解构-Part",
+        "publishedAt": "2026-11-13",
+        "cover": "https://i2.hdslb.com/bfs/archive/8e4a32a2db83ee66c59012d1077e3c24f0a59603.jpg",
+        "scope": "芯片与充电协议拆解",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/powerbanks/iPB2655A.webp"
+  },
+  {
+    "id": "iqoo-powerbank-20000-33w",
+    "category": "充电宝",
+    "name": "iQOO 自带线数显充电宝 20000mAh 33W",
+    "brand": "iQOO",
+    "model": "iPB2653B",
+    "release_date": "2026-10",
+    "tags": [
+      "20000mAh",
+      "33W",
+      "2C1A",
+      "双向快充",
+      "自带线"
+    ],
+    "price": "189 元 首销",
+    "referencePrice": {
+      "amount": 189,
+      "currency": "CNY",
+      "kind": "首销价",
+      "observedAt": "2026-10-28",
+      "sourceUrl": "https://www.ithome.com/1/019/166.htm"
+    },
+    "specs": {
+      "电池容量": "20000mAh，2×10000mAh，74Wh",
+      "额定容量": "12000mAh，5V/3A",
+      "最大功率": "33W MAX",
+      "接口配置": "2C1A",
+      "C口输出": "自带线或独立接口，5V/3A、9V/3A、11V/3A、12V/2.5A，最高 33W",
+      "C口输入": "5V/3A、9V/3A、11V/3A、12V/2.5A，最高 33W",
+      "A口输出": "5V/3A、9V/2A、11V/3A，最高 33W",
+      "多口同时输出": "5V/3A，合计 15W",
+      "尺寸": "123 × 71 × 30 mm",
+      "重量": "约 361g",
+      "快充协议": "VFCP、PD 3.0 33W、PPS 33W、QC 2.0 18W",
+      "特色功能": "编织提绳线，彩色数显，小电流模式，过温提醒",
+      "电池类型": "锂离子聚合物电芯",
+      "材质": "PC、ABS",
+      "配色": "极速黄"
+    },
+    "valueInputs": {
+      "singlePortPowerW": 33,
+      "powerConditions": "自带线、USB-C 或 USB-A 单口，11V/3A",
+      "sourceUrl": "https://www.chongdiantou.com/archives/1789635683020.html",
+      "ratedEnergyWh": 74,
+      "energyBasis": "电芯额定能量"
+    },
+    "sources": [
+      {
+        "name": "发布信息与价格",
+        "url": "https://www.ithome.com/1/019/166.htm",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "33W 版机身与充电规格",
+        "url": "https://www.ithome.com/1/021/924.htm",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "产品型号与认证档位",
+        "url": "https://www.chongdiantou.com/archives/1789635683020.html",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/powerbanks/iPB2653B.webp"
+  },
+  {
+    "id": "ugreen-p5-pb514",
+    "category": "充电宝",
+    "name": "绿联 P5 充电宝 20000mAh 22.5W",
+    "brand": "绿联 UGREEN",
+    "model": "PB514",
+    "release_date": "2026-12",
+    "tags": [
+      "20000mAh",
+      "22.5W",
+      "2C1A",
+      "数显屏"
+    ],
+    "price": "139 元",
+    "referencePrice": {
+      "amount": 139,
+      "currency": "CNY",
+      "kind": "首发价",
+      "observedAt": "2026-12-01",
+      "sourceUrl": "https://www.ithome.com/1/035/051.htm"
+    },
+    "specs": {
+      "电池容量": "20000mAh，3.7V，74Wh",
+      "最大功率": "22.5W MAX",
+      "接口配置": "2C1A",
+      "C1/C2输出": "5V/3A、9V/2.22A、10V/2.25A、12V/1.67A，最高 22.5W",
+      "C1/C2输入": "5V/3A、9V/2.22A、12V/1.67A",
+      "A口输出": "5V/3A、9V/2A、10V/2.25A、12V/1.5A，最高 22.5W",
+      "多口同时输出": "5V/3A，合计 15W",
+      "尺寸": "116.5 × 72 × 30.5 mm",
+      "重量": "363.6g",
+      "快充协议": "PD、SCP、QC、AFC",
+      "特色功能": "双面防滑纹理，侧面 LED 数显屏，支持手机查看电池信息",
+      "电池类型": "亿纬锂能锂离子电芯",
+      "保修期": "2 年"
+    },
+    "valueInputs": {
+      "singlePortPowerW": 22.5,
+      "powerConditions": "任一单口，10V/2.25A",
+      "sourceUrl": "https://www.lulian.cn/product/2137.html",
+      "ratedEnergyWh": 74,
+      "energyBasis": "电芯额定能量"
+    },
+    "sources": [
+      {
+        "name": "绿联产品规格",
+        "url": "https://www.lulian.cn/product/2137.html",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "PB514 上市信息与价格",
+        "url": "https://www.ithome.com/1/035/051.htm",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "充电档位与机身规格",
+        "url": "https://img.ithome.com/newsuploadfiles/2026/12/9d46bb11-b4fe-44f5-97f5-ed5e2b7d17bc.png",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/powerbanks/PB514.webp",
+    "purchaseLinks": [
+      {
+        "platform": "京东",
+        "url": "https://item.jd.com/100432959970.html",
+        "checkedAt": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "ugreen-p5-pb518",
+    "category": "充电宝",
+    "name": "绿联 P5 自带线充电宝 20000mAh 22.5W",
+    "brand": "绿联 UGREEN",
+    "model": "PB518",
+    "release_date": "2026-12",
+    "tags": [
+      "20000mAh",
+      "22.5W",
+      "2C1A",
+      "自带线"
+    ],
+    "price": "169 元",
+    "referencePrice": {
+      "amount": 169,
+      "currency": "CNY",
+      "variant": "自带线版",
+      "kind": "京东活动价",
+      "observedAt": "2026-12-14",
+      "sourceUrl": "https://m.smzdm.com/p/187824368/"
+    },
+    "specs": {
+      "电池容量": "20000mAh，3.7V，74Wh",
+      "最大功率": "22.5W MAX",
+      "接口配置": "2C1A",
+      "C1/C2输出": "5V/3A、9V/2.22A、10V/2.25A、12V/1.67A，最高 22.5W",
+      "C1/C2输入": "5V/3A、9V/2.22A、12V/1.67A",
+      "A口输出": "5V/3A、9V/2A、10V/2.25A、12V/1.5A，最高 22.5W",
+      "多口同时输出": "5V/3A，合计 15W",
+      "尺寸": "116.5 × 72 × 30.5 mm",
+      "重量": "368g",
+      "快充协议": "PD、SCP、QC、AFC",
+      "特色功能": "自带 USB-C 线，支持手机与电脑查看电池健康度和温度",
+      "电池类型": "亿纬锂能聚合物锂离子电芯",
+      "保修期": "2 年"
+    },
+    "valueInputs": {
+      "singlePortPowerW": 22.5,
+      "powerConditions": "任一单口，10V/2.25A",
+      "sourceUrl": "https://images.lulian.cn/upload/202612/PB518/PB518-25.webp",
+      "ratedEnergyWh": 74,
+      "energyBasis": "电芯额定能量"
+    },
+    "sources": [
+      {
+        "name": "绿联 PB518 产品介绍",
+        "url": "https://www.lulian.cn/product/2153.html",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "输入输出与尺寸",
+        "url": "https://images.lulian.cn/upload/202612/PB518/PB518-25.webp",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "京东自营活动价格",
+        "url": "https://m.smzdm.com/p/187824368/",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "reviews": [
+      {
+        "title": "旧充电宝要变电子垃圾？充电宝也有健康度？新国标 绿联P5自带线20000mAh充电宝深度实测！",
+        "url": "https://www.bilibili.com/video/BV1qkCXziEPY/",
+        "platform": "哔哩哔哩",
+        "author": "埋汰测评",
+        "publishedAt": "2026-12-16",
+        "cover": "https://i1.hdslb.com/bfs/archive/8cc5ca5e7eea80ca755d9332cee20fdb3df2c128.jpg",
+        "scope": "20000mAh 自带线版",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/powerbanks/PB518.webp"
+  },
+  {
+    "id": "torras-pebble-pro-pb40",
+    "category": "充电宝",
+    "name": "图拉斯鹅卵石 Pro 10000mAh 45W",
+    "brand": "图拉斯 TORRAS",
+    "model": "PB40",
+    "release_date": "2026-12",
+    "tags": [
+      "10000mAh",
+      "45W",
+      "2C",
+      "1m 伸缩线",
+      "AVS",
+      "照明"
+    ],
+    "price": "498 元",
+    "referencePrice": {
+      "amount": 498,
+      "currency": "CNY",
+      "kind": "建议零售价",
+      "observedAt": "2026-12-07",
+      "sourceUrl": "https://www.ithome.com/1/037/998.htm"
+    },
+    "specs": {
+      "电池容量": "10000mAh，2×5000mAh 串联，37.5Wh",
+      "最大功率": "45W MAX",
+      "接口配置": "2C",
+      "C口输出": "自带线或独立接口，5V/2A、9V/3A、10V/2.25A、12V/3A、15V/3A，最高 45W",
+      "C口输入": "5V/3A、9V/2.22A、12V/1.67A",
+      "C口AVS": "9–15V/3A，最高 45W",
+      "C口PPS": "5–11V/3A，最高 33W",
+      "多口同时输出": "5V/3A，合计 15W",
+      "尺寸": "约 97.62 × 73.66 × 46.83 mm",
+      "重量": "约 267.8g",
+      "快充协议": "PD 3.2、AVS、PPS、QC 3+、QC 4+、FCP、SCP、AFC，独立接口支持 UFCS 1.0",
+      "自带线": "1m USB-C 伸缩线",
+      "特色功能": "金属挂扣，暖光照明，SOS 闪烁，手机查询健康度、温度和循环次数",
+      "电池类型": "ATL 软包锂离子电芯",
+      "主控芯片": "智融 SW6308"
+    },
+    "valueInputs": {
+      "singlePortPowerW": 45,
+      "powerConditions": "自带伸缩线或 USB-C 单口，15V/3A",
+      "sourceUrl": "https://www.chongdiantou.com/archives/1796381876501.html",
+      "ratedEnergyWh": 37.5,
+      "energyBasis": "电芯额定能量"
+    },
+    "sources": [
+      {
+        "name": "上市信息与定价",
+        "url": "https://www.ithome.com/1/037/998.htm",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "充电头网拆解与协议测试",
+        "url": "https://www.chongdiantou.com/archives/1796381876501.html",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "reviews": [
+      {
+        "title": "图拉斯鹅卵石Pro：挂扣、伸缩线、暖光灯带都塞进了鹅卵石里",
+        "url": "https://www.bilibili.com/video/BV1W1CJzxEqr/",
+        "platform": "哔哩哔哩",
+        "author": "充电头网",
+        "publishedAt": "2026-12-11",
+        "cover": "https://i1.hdslb.com/bfs/archive/901d050399aba4608d8542309659b3fa2b5038a1.jpg",
+        "scope": "伸缩结构与电路拆解",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/powerbanks/PB40.webp"
+  },
+  {
+    "id": "baseus-picogo-air-am72",
+    "category": "充电宝",
+    "name": "倍思 PicoGo Air AM72 磁吸充电宝 5000mAh",
+    "brand": "倍思 Baseus",
+    "model": "E00365",
+    "release_date": "2026-10",
+    "tags": [
+      "5000mAh",
+      "25W",
+      "磁吸无线充",
+      "iPhone Duo",
+      "NFC"
+    ],
+    "price": "374 元",
+    "referencePrice": {
+      "amount": 374,
+      "currency": "CNY",
+      "kind": "上市价",
+      "observedAt": "2026-10-24",
+      "sourceUrl": "https://www.ithome.com/1/017/492.htm"
+    },
+    "specs": {
+      "电池容量": "5000mAh，19.55Wh",
+      "额定容量": "2800mAh，5V/2.4A",
+      "最大功率": "25W MAX",
+      "接口配置": "1C1无线",
+      "C口输出": "5V/2.4A、9V/2.77A、10V/2.25A、12V/1.5A，最高 25W",
+      "C口输入": "5V/3A、9V/2A，最高 18W",
+      "C口PPS": "5–11V/2.25A，最高约 24.75W",
+      "无线充": "5W、7.5W、10W、15W，iPhone Duo 最高 7.5W",
+      "多口同时输出": "5V/2.4A，合计 12W",
+      "尺寸": "85 × 81 × 7.9 mm，含磁吸凸环厚约 9.12 mm",
+      "重量": "约 120g",
+      "快充协议": "PD 3.0、PPS、QC 3.0、QC 4+、FCP、SCP、AFC、DCP、Apple 2.4A",
+      "特色功能": "适配 iPhone Duo，NFC 读取电量、健康度、温度和循环次数",
+      "电池类型": "软包聚合物锂离子电芯",
+      "材质": "铝合金",
+      "附赠线材": "约 24cm USB-C 转 USB-C",
+      "配色": "星钛银、深海蓝"
+    },
+    "valueInputs": {
+      "singlePortPowerW": 25,
+      "powerConditions": "USB-C 单口，PD 9V/2.77A",
+      "sourceUrl": "https://www.chongdiantou.com/archives/1797389876263.html",
+      "ratedEnergyWh": 19.55,
+      "energyBasis": "电芯额定能量"
+    },
+    "sources": [
+      {
+        "name": "国行上市与定价",
+        "url": "https://www.ithome.com/1/017/492.htm",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "E00365 产品规格",
+        "url": "https://img.ithome.com/newsuploadfiles/2026/10/cd9cd643-b2b3-47ac-a728-95c40496e711.png?x-bce-process=image/format,f_auto",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "充电头网协议测试与拆解",
+        "url": "https://www.chongdiantou.com/archives/1797389876263.html",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "reviews": [
+      {
+        "title": "倍思PicoGo Air磁吸充电宝评测：8mm超薄机身，适配iPhone Duo阔折叠形态",
+        "url": "https://www.bilibili.com/video/BV1at1azVEYs/",
+        "platform": "哔哩哔哩",
+        "author": "充电头网评测室",
+        "publishedAt": "2026-12-01",
+        "cover": "https://i1.hdslb.com/bfs/archive/8a42d5591c53ff2f86cd9d73e74360b8c51cfb0d.jpg",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "title": "倍思PicoGo Air拆解：为折叠屏iPhone Duo做的磁吸电源",
+        "url": "https://www.bilibili.com/video/BV1DLmmzWEWz/",
+        "platform": "哔哩哔哩",
+        "author": "充电头网",
+        "publishedAt": "2026-12-17",
+        "cover": "https://i1.hdslb.com/bfs/archive/5705024352a0ea8d620f2eb8e1e5149e87dc22cf.jpg",
+        "scope": "拆解与电芯分析",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/powerbanks/E00365.webp"
+  },
+  {
+    "id": "belkin-boostcharge-bpz005",
+    "category": "充电宝",
+    "name": "贝尔金 BoostCharge 多合一移动电源 10000mAh",
+    "brand": "贝尔金 Belkin",
+    "model": "BPZ005",
+    "release_date": "2026-12",
+    "tags": [
+      "10000mAh",
+      "移动电源 30W",
+      "墙充 65W",
+      "2C",
+      "AVS",
+      "折叠插脚"
+    ],
+    "price": "374 元",
+    "referencePrice": {
+      "amount": 374,
+      "currency": "CNY",
+      "kind": "上市价",
+      "observedAt": "2026-12-12",
+      "sourceUrl": "https://www.ithome.com/1/040/884.htm"
+    },
+    "specs": {
+      "电池容量": "10000mAh，2×5000mAh 串联，36Wh",
+      "最大功率": "30W MAX",
+      "接口配置": "2C",
+      "C1/C2输出": "电池供电 5V/3A、9V/3A、15V/2A、20V/1.5A，最高 30W",
+      "C口输入": "5V/3A、9V/3A、15V/2A、20V/1.5A，最高 30W",
+      "C1/C2 PPS": "5–11V/2.7A、5–16V/1.85A，最高 29.7W",
+      "C1/C2 AVS": "9–15V/2A，最高 30W",
+      "多口同时输出": "电池供电双口合计 24W，墙充双口共享 65W",
+      "交流输入": "100–240V~ 50–60Hz 1.6A",
+      "墙充单口输出": "5V/3A、9V/3A、12V/3A、15V/3A、20V/3.25A，最高 65W",
+      "墙充PPS": "5–21V/3.05A，最高约 64W",
+      "墙充AVS": "9–15V/3A、15–20V/3.25A，最高 65W",
+      "尺寸": "113.05 × 71.39 × 33.2 mm",
+      "重量": "约 370.5g",
+      "快充协议": "PPS、AVS",
+      "特色功能": "可折叠包胶插脚，LED 点阵屏",
+      "电池类型": "锂离子电池",
+      "附赠线材": "25cm 可拆卸 USB-C 编织挂绳线，65W"
+    },
+    "valueInputs": {
+      "singlePortPowerW": 30,
+      "powerConditions": "电池供电时任一 USB-C 单口最高 30W，接入交流电时单口最高 65W",
+      "sourceUrl": "https://img.ithome.com/newsuploadfiles/2026/12/7fcfc37e-1a02-4277-8e0a-d66a9f094514.png",
+      "ratedEnergyWh": 36,
+      "energyBasis": "电芯额定能量"
+    },
+    "sources": [
+      {
+        "name": "国行上市信息与价格",
+        "url": "https://www.ithome.com/1/040/884.htm",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "BPZ005 两种模式参数",
+        "url": "https://img.ithome.com/newsuploadfiles/2026/12/7fcfc37e-1a02-4277-8e0a-d66a9f094514.png",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "充电头网电芯与协议规格",
+        "url": "https://www.chongdiantou.com/archives/1797500233883.html",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/powerbanks/BPZ005.webp"
+  },
+  {
+    "id": "miiiw-neoseek-ipb1022cn",
+    "category": "充电宝",
+    "name": "米物 Neoseek 自带线移动电源 10000mAh 22.5W",
+    "brand": "米物 MIIIW",
+    "model": "iPB1022CN",
+    "release_date": "2026-11",
+    "tags": [
+      "10000mAh",
+      "22.5W",
+      "2C1A",
+      "自带线",
+      "LED 数显"
+    ],
+    "price": "139 元",
+    "referencePrice": {
+      "amount": 139,
+      "currency": "CNY",
+      "kind": "首发价",
+      "observedAt": "2026-11-26",
+      "sourceUrl": "https://www.ithome.com/1/032/824.htm"
+    },
+    "specs": {
+      "电池容量": "10000mAh，3.7V，37Wh",
+      "额定容量": "5500mAh，5V/3A",
+      "最大功率": "22.5W MAX",
+      "接口配置": "2C1A",
+      "C口输出": "自带线或独立接口，5V/3A、9V/2.22A、10V/2.25A、12V/1.67A，最高 22.5W",
+      "C口输入": "5V/3A、9V/2.5A，最高 22.5W",
+      "A口输出": "5V/3A、9V/2.22A、10V/2.25A、12V/1.67A，最高 22.5W",
+      "多口同时输出": "5V/3A，合计 15W",
+      "尺寸": "124 × 70 × 15.1 mm",
+      "重量": "213g",
+      "特色功能": "USB-C 提绳线，防滑纹理，LED 数显屏",
+      "电池类型": "锂离子电池",
+      "配色": "萝卜橙、青松绿"
+    },
+    "valueInputs": {
+      "singlePortPowerW": 22.5,
+      "powerConditions": "自带线、USB-C 或 USB-A 单口，10V/2.25A",
+      "sourceUrl": "https://img.ithome.com/newsuploadfiles/2026/11/8f5ebe23-2fb8-4cae-8b82-b8de84eb29fe.png",
+      "ratedEnergyWh": 37,
+      "energyBasis": "电芯额定能量"
+    },
+    "sources": [
+      {
+        "name": "小米有品上架信息",
+        "url": "https://www.ithome.com/1/032/824.htm",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "iPB1022CN 电气与尺寸参数",
+        "url": "https://img.ithome.com/newsuploadfiles/2026/11/8f5ebe23-2fb8-4cae-8b82-b8de84eb29fe.png",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/powerbanks/iPB1022CN.webp"
+  },
+  {
+    "id": "honor-life-boost-ppc2045r",
+    "category": "充电宝",
+    "name": "荣耀 Life Boost 自带线移动电源 20000mAh 45W",
+    "brand": "荣耀 HONOR",
+    "model": "PPC2045R",
+    "release_date": "2026-11",
+    "tags": [
+      "20000mAh",
+      "45W",
+      "2C1A",
+      "双向快充",
+      "自带线"
+    ],
+    "price": "229 元",
+    "referencePrice": {
+      "amount": 229,
+      "currency": "CNY",
+      "kind": "上市价",
+      "observedAt": "2026-11-30",
+      "sourceUrl": "https://www.sina.cn/news/detail/5369902462404117.html"
+    },
+    "specs": {
+      "电池容量": "20000mAh，7.4V 10000mAh，74Wh",
+      "额定容量": "12000mAh，5V/3A",
+      "最大功率": "45W MAX",
+      "接口配置": "2C1A",
+      "C口输出": "自带线或独立接口，5V/3A、9V/3A、12V/3A、15V/3A、20V/2.25A，最高 45W",
+      "C口输入": "5V/3A、9V/3A、12V/3A、15V/3A，最高 45W",
+      "A口输出": "5V/3A、9V/2.23A、10V/2.25A、12V/1.67A，最高 22.5W",
+      "多口同时输出": "5V/3A，合计 15W",
+      "尺寸": "156.7 × 73 × 21.9 mm",
+      "快充协议": "PD 3.0、PPS、QC 3.0",
+      "特色功能": "USB-C 编织提绳线，智能数显，边充边放，小电流模式，电脑查询电池信息和充电记录",
+      "电池类型": "锂离子电池",
+      "配色": "星光白、幻夜黑"
+    },
+    "valueInputs": {
+      "singlePortPowerW": 45,
+      "powerConditions": "USB-C 或自带线单口，15V/3A 或 20V/2.25A",
+      "sourceUrl": "https://img.ithome.com/newsuploadfiles/2026/11/611285df-7d92-41ba-b877-a3c5fa698141.jpg",
+      "ratedEnergyWh": 74,
+      "energyBasis": "电芯额定能量"
+    },
+    "sources": [
+      {
+        "name": "发布信息与配色",
+        "url": "https://www.ithome.com/1/032/620.htm",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "PPC2045R 产品规格",
+        "url": "https://img.ithome.com/newsuploadfiles/2026/11/611285df-7d92-41ba-b877-a3c5fa698141.jpg",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "上市售价",
+        "url": "https://www.sina.cn/news/detail/5369902462404117.html",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/powerbanks/PPC2045R.webp"
+  },
+  {
+    "id": "momax-passport-ip188q2s",
+    "category": "充电宝",
+    "name": "摩米士 Passport 磁吸充电宝 5000mAh 20W",
+    "brand": "摩米士 MOMAX",
+    "model": "IP188Q2S",
+    "release_date": "2026-12",
+    "tags": [
+      "5000mAh",
+      "20W",
+      "15W 磁吸",
+      "半固态电芯",
+      "边充边放"
+    ],
+    "price": "373 元",
+    "referencePrice": {
+      "amount": 373,
+      "currency": "CNY",
+      "kind": "首发价",
+      "observedAt": "2026-12-19",
+      "sourceUrl": "https://www.ithome.com/1/044/504.htm"
+    },
+    "specs": {
+      "电池容量": "5000mAh，19.55Wh",
+      "额定容量": "2800mAh",
+      "最大功率": "20W MAX",
+      "接口配置": "1C1无线",
+      "C口输出": "5V/2.4A、9V/2.22A，最高 20W",
+      "C口输入": "5V/3A、9V/2A，最高 18W",
+      "无线充": "5W、7.5W、10W、15W，苹果设备最高 7.5W",
+      "多口同时输出": "USB-C 与无线合计 15W",
+      "尺寸": "86 × 80 × 10 mm",
+      "重量": "约 131g",
+      "快充协议": "PD 3.0、PPS、SCP、AFC",
+      "特色功能": "18 颗 N52 磁铁，LED 电量指示灯，边充边放，Recharge Hub 可查电池健康度、温度和循环次数",
+      "电池类型": "半固态软包电芯，钴酸锂正极、硅碳负极",
+      "电路架构": "非升降压",
+      "散热": "石墨烯、铝合金背板、NTC 温控",
+      "材质": "铝合金、玻璃、阻燃 PC 和 ABS",
+      "配色": "星光银、夜空蓝"
+    },
+    "valueInputs": {
+      "singlePortPowerW": 20,
+      "powerConditions": "USB-C 单口，9V/2.22A",
+      "sourceUrl": "https://static.chongdiantou.com/uploads/2026/12/16/dnlz3jdgj9hrxe1kqg",
+      "ratedEnergyWh": 19.55,
+      "energyBasis": "电芯额定能量"
+    },
+    "sources": [
+      {
+        "name": "国内上市信息与价格",
+        "url": "https://www.ithome.com/1/044/504.htm",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "两个容量版本对照",
+        "url": "https://www.chongdiantou.com/archives/1797405629659.html",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "IP188Q2S 电池与充电规格",
+        "url": "https://static.chongdiantou.com/uploads/2026/12/16/dnlz3jdgj9hrxe1kqg",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/powerbanks/IP188Q2S.webp"
+  },
+  {
+    "id": "momax-passport-ip189q22s",
+    "category": "充电宝",
+    "name": "摩米士 Passport 磁吸充电宝 10000mAh 45W",
+    "brand": "摩米士 MOMAX",
+    "model": "IP189Q22S",
+    "release_date": "2026-12",
+    "tags": [
+      "10000mAh",
+      "45W",
+      "15W 磁吸",
+      "半固态电芯",
+      "边充边放"
+    ],
+    "price": "438 元",
+    "referencePrice": {
+      "amount": 438,
+      "currency": "CNY",
+      "kind": "首发价",
+      "observedAt": "2026-12-19",
+      "sourceUrl": "https://www.ithome.com/1/044/504.htm"
+    },
+    "specs": {
+      "电池容量": "10000mAh，39.1Wh",
+      "额定容量": "5800mAh",
+      "最大功率": "45W MAX",
+      "接口配置": "1C1无线",
+      "C口输出": "5V/3A、9V/3A、12V/3A、15V/3A、20V/2.25A，最高 45W",
+      "C口输入": "5V/3A、9V/3A、12V/2.5A、15V/2A、20V/1.5A，最高 30W",
+      "无线充": "5W、7.5W、10W、15W，苹果设备最高 7.5W",
+      "多口同时输出": "USB-C 与无线合计 15W",
+      "尺寸": "86 × 80 × 16 mm",
+      "重量": "约 209g",
+      "快充协议": "PD 3.0、PPS、AVS、SCP、AFC",
+      "特色功能": "18 颗 N52 磁铁，LED 电量指示灯，边充边放，Recharge Hub 可查电池健康度、温度和循环次数",
+      "电池类型": "半固态软包电芯，钴酸锂正极、硅碳负极",
+      "电路架构": "升降压",
+      "散热": "石墨烯、铝合金背板、NTC 温控",
+      "材质": "铝合金、玻璃、阻燃 PC 和 ABS",
+      "配色": "星光银、夜空蓝"
+    },
+    "valueInputs": {
+      "singlePortPowerW": 45,
+      "powerConditions": "USB-C 单口，20V/2.25A",
+      "sourceUrl": "https://static.chongdiantou.com/uploads/2026/12/16/dnlz3pfck7scife4tj",
+      "ratedEnergyWh": 39.1,
+      "energyBasis": "电芯额定能量"
+    },
+    "sources": [
+      {
+        "name": "国内上市信息与价格",
+        "url": "https://www.ithome.com/1/044/504.htm",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "两个容量版本对照",
+        "url": "https://www.chongdiantou.com/archives/1797405629659.html",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "IP189Q22S 电池与充电规格",
+        "url": "https://static.chongdiantou.com/uploads/2026/12/16/dnlz3pfck7scife4tj",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/powerbanks/IP189Q22S.webp"
+  },
+  {
+    "id": "ugreen-p6-pb602",
+    "category": "充电宝",
+    "name": "绿联 P6 自带线充电宝 20000mAh 55W",
+    "brand": "绿联 UGREEN",
+    "model": "PB602",
+    "release_date": "2026-11",
+    "tags": [
+      "20000mAh",
+      "55W",
+      "2C1A",
+      "自带线",
+      "TFT 彩屏"
+    ],
+    "price": "199 元",
+    "referencePrice": {
+      "amount": 199,
+      "currency": "CNY",
+      "kind": "活动价",
+      "observedAt": "2026-11-07",
+      "sourceUrl": "https://www.smzdm.com/p/185617826/"
+    },
+    "specs": {
+      "电池容量": "20000mAh，2×10000mAh 串联，74Wh",
+      "最大功率": "55W MAX",
+      "接口配置": "2C1A",
+      "C口输出": "自带线或独立接口，5V/3A、9V/3A、10V/2.25A、11V/5A、12V/3A、15V/3A、20V/2.25A，最高 55W",
+      "C口输入": "5V/3A、9V/3A、12V/3A、15V/3A，最高 45W",
+      "A口输出": "5V/3A、9V/2A、10V/2.25A、12V/1.5A，最高 22.5W",
+      "多口同时输出": "5V/3A，合计 15W",
+      "多口功率分配": "双口各 7.5W，三口各 5W",
+      "尺寸": "116.5 × 71 × 30.06 mm",
+      "重量": "380g",
+      "快充协议": "PD、PPS、小米澎湃有线秒充、SCP、QC",
+      "特色功能": "USB-C 编织提绳线，TFT 彩屏，小电流模式",
+      "电池类型": "比亚迪聚合物锂离子电芯",
+      "材质": "PC、ABS",
+      "保修期": "2 年"
+    },
+    "valueInputs": {
+      "singlePortPowerW": 55,
+      "powerConditions": "自带线或独立 USB-C 单口，11V/5A",
+      "sourceUrl": "https://www.lulian.cn/product/2073.html",
+      "ratedEnergyWh": 74,
+      "energyBasis": "电芯额定能量"
+    },
+    "sources": [
+      {
+        "name": "绿联产品规格",
+        "url": "https://www.lulian.cn/product/2073.html",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "绿联产品发布日期",
+        "url": "https://www.lulian.cn/search/index.php?lang=cn&page=1&search=search&searchword=%E5%85%85%E7%94%B5%E5%AE%9D",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "单口功率",
+        "url": "https://images.lulian.cn/upload/202611/PB602/PB602-42.webp",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "多口功率分配",
+        "url": "https://images.lulian.cn/upload/202611/PB602/PB602-43.webp",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "京东活动价格",
+        "url": "https://www.smzdm.com/p/185617826/",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "purchaseLinks": [
+      {
+        "platform": "京东",
+        "url": "https://item.jd.com/100350381914.html",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/powerbanks/PB602.webp"
+  },
+  {
+    "id": "cuktech-5-air-wpb050s",
+    "category": "充电宝",
+    "name": "酷态科5号磁吸电能卡Air",
+    "brand": "酷态科 CUKTECH",
+    "model": "WPB050S",
+    "tags": [
+      "5000mAh",
+      "25W",
+      "15W磁吸无线",
+      "1C",
+      "新国标"
+    ],
+    "specs": {
+      "电池容量": "5000mAh，19.6Wh，额定输出容量 3000mAh / 5V 2A",
+      "最大功率": "25W MAX",
+      "接口配置": "1C1无线",
+      "C口输出": "25W MAX，5V/3A、9V/2.78A，PPS 5–11V/2.25A",
+      "C口输入": "20W MAX",
+      "无线输出": "5W、7.5W、15W MAX，iPhone 12–18 系列最高 7.5W",
+      "多口功率分配": "有线与无线同时输出共 15W MAX",
+      "快充协议": "PD 3.0、PPS、QC4、DCP",
+      "尺寸": "102.5 × 70.5 × 7.75 mm",
+      "重量": "约 115 g",
+      "电池类型": "锂聚合物电池（ATL）",
+      "磁吸吸力": "约 13N",
+      "特色功能": "OPC放心充2.1、流光灯带、网页查询电芯状态",
+      "外壳材质": "6系铝合金"
+    },
+    "valueInputs": {
+      "ratedEnergyWh": 19.6,
+      "energyBasis": "电芯额定能量",
+      "singlePortPowerW": 25,
+      "powerConditions": "USB-C 单口最大输出",
+      "sourceUrl": "https://www.chongdiantou.com/archives/1797418093627.html"
+    },
+    "image": "db/images/powerbanks/WPB050S.webp",
+    "price": "参考价 299 元",
+    "referencePrice": {
+      "amount": 299,
+      "currency": "CNY",
+      "variant": "酷态科5号磁吸电能卡Air",
+      "kind": "日常价",
+      "observedAt": "2026-12-20",
+      "sourceUrl": "https://www.ithome.com/1/033/194.htm"
+    },
+    "release_date": "2026-11",
+    "sources": [
+      {
+        "name": "酷态科5号Air发布与开售",
+        "url": "https://www.ithome.com/1/033/194.htm",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "WPB050S新国标认证参数",
+        "url": "https://www.chongdiantou.com/archives/1793701095857.html",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "酷态科5号Air实测评测",
+        "url": "https://www.chongdiantou.com/archives/1797418093627.html",
+        "checkedAt": "2026-12-20"
+      }
+    ]
   }
 ];

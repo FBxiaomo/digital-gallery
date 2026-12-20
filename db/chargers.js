@@ -2397,25 +2397,25 @@ var chargers = [
       "输入电压": "100-240V~ 50/60Hz 0.8A",
       "单口最大输出": "30W",
       "C口输出": "5V/3A、9V/3A、12V/2.5A、15V/2A、20V/1.5A",
-      "C口PPS": "3.1-11V/3A（实物评测标称）",
+      "C口PPS": "3.1–11V/3A，最高 30W",
       "尺寸": "30 × 30 × 30 mm",
-      "快充协议": "USB PD 3.0、PPS、QC3.0（实物评测）",
-      "特色功能": "爱范儿糖纸×TEGIC早期联名、单USB-C、固定插脚"
+      "快充协议": "PD 2.0、PD 3.0、PPS、QC 3.0",
+      "特色功能": "糖纸 × TEGIC 联名，固定插脚"
     },
     "release_date": "2021-10",
-    "notes": "2021年的硬糖计划早期联名款，品牌成立前推出；官网归档仍列有30W充电器。型号、输出档位与尺寸取自实物评测，不将后续35W PA502的折叠插脚或三态呼吸灯套用到本款。",
     "sources": [
       {
-        "name": "新浪众测 K30 实物评测",
+        "name": "硬糖 K30 实物与协议测试",
         "url": "https://zhongce.sina.com.cn/interface/report/view/10129/",
-        "checkedAt": "2026-11-09"
-      },
-      {
-        "name": "CANDYSIGN 官网归档",
-        "url": "https://thecandysign.com/",
-        "checkedAt": "2026-11-09"
+        "checkedAt": "2026-12-20"
       }
-    ]
+    ],
+    "image": "db/images/chargers/K30.webp",
+    "valueInputs": {
+      "singlePortPowerW": 30,
+      "powerConditions": "USB-C 单口",
+      "sourceUrl": "https://zhongce.sina.com.cn/interface/report/view/10129/"
+    }
   },
   {
     "id": "candysign-pa502-35w",
@@ -2434,22 +2434,27 @@ var chargers = [
       "输入电压": "100-240V~ 50/60Hz 0.8A",
       "单口最大输出": "35W",
       "C口输出": "5V/3A、9V/3A、12V/2.5A、15V/2.33A、20V/1.75A",
-      "C口PPS": "3.3-11V/3A、3.3-16V/2A（充电头网实测）",
-      "尺寸": "约 33.0 × 31.7 × 31.6 mm（实测）",
-      "重量": "约 43g（实测）",
-      "快充协议": "USB PD3.0、PPS、QC3.0/QC4+、FCP、SCP、AFC（实测）",
-      "特色功能": "折叠插脚、按充电状态变化亮度的红色呼吸灯"
+      "C口PPS": "3.3–11V/3A、3.3–16V/2A，最高 33W",
+      "尺寸": "约 32.99 × 31.73 × 31.58 mm",
+      "重量": "约 43g",
+      "快充协议": "PD 3.0、PPS、QC 3.0、QC 4+、FCP、SCP、AFC、Apple 2.4A",
+      "特色功能": "折叠插脚，红色充电呼吸灯"
     },
     "sources": [
       {
-        "name": "充电头网 PA502 拆解与铭牌",
+        "name": "充电头网 PA502 拆解与测试",
         "url": "https://www.chongdiantou.com/archives/180720.html",
-        "checkedAt": "2026-11-09"
+        "checkedAt": "2026-12-20"
       }
     ],
     "model": "PA502",
     "release_date": "2022-09",
-    "notes": "铭牌与协议档位依据充电头网PA502实物拆解；尺寸重量为样品实测值。"
+    "image": "db/images/chargers/PA502.webp",
+    "valueInputs": {
+      "singlePortPowerW": 35,
+      "powerConditions": "USB-C 单口，20V/1.75A",
+      "sourceUrl": "https://www.chongdiantou.com/archives/180720.html"
+    }
   },
   {
     "id": "candysign-hardcandy-67w-2c1a",
@@ -2592,26 +2597,61 @@ var chargers = [
     "specs": {
       "最大功率": "68W MAX",
       "接口配置": "3C",
-      "单口最大输出": "任意C口最高68W",
-      "C1/C2/C3输出": "各C口单用最高68W；完整PDO档位待实物核实",
-      "多口功率分配": "双口45W+20W或30W+30W；三口30W+18W+18W或20W+20W+20W（示例）",
-      "快充协议": "USB PD3.2、PPS；C2原生支持AVS及UFCS",
-      "特色功能": "TimiC 2.0时序调度（每60秒优化策略）、折叠插脚、C2支持OTW云配置"
+      "单口最大输出": "68W",
+      "C1/C2/C3输出": "任一口单用 68W",
+      "多口功率分配": "双口 45W+20W 或 30W+30W，三口 30W+18W+18W 或 20W+20W+20W",
+      "快充协议": "PD 3.2、PPS，C2 支持 AVS、UFCS",
+      "特色功能": "三路独立输出，TimiC 2.0 动态分配，C2 支持 OTW 配置，折叠插脚"
     },
     "release_date": "2025-12",
-    "notes": "2025年12月23日发布的“2026款”，与库内2025年PA768样品不同：新增AVS、OTW和TimiC 2.0。新款机身型号资料互有冲突，暂不填model；首发价199元仅作历史价格。",
     "sources": [
       {
-        "name": "爱范儿2026款硬糖C³发布稿",
+        "name": "2026 款 C³ 发布资料",
         "url": "https://www.ifanr.com/1649710",
-        "checkedAt": "2026-11-09"
+        "checkedAt": "2026-12-20"
       },
       {
-        "name": "爱范儿C³标准版与Pro选购说明",
+        "name": "C³ 与 C³ Pro 协议对照",
         "url": "https://www.ifanr.com/1660206",
-        "checkedAt": "2026-11-09"
+        "checkedAt": "2026-12-20"
       }
-    ]
+    ],
+    "reviews": [
+      {
+        "title": "卖199还要再花99？制糖工厂硬糖C³68W充电器到底在卖什么！实测见真章！",
+        "url": "https://www.bilibili.com/video/BV1CKoQBbEo4/",
+        "platform": "哔哩哔哩",
+        "author": "离火测拆",
+        "publishedAt": "2026-04-25",
+        "cover": "https://i2.hdslb.com/bfs/archive/4e2b3baf00a6c1627ab69b02ded64ede70a7586d.jpg",
+        "scope": "三口输出与兼容性测试",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "title": "68W卖199还要再买99配件？硬糖C³68W充电器拆开后，争议更大了！",
+        "url": "https://www.bilibili.com/video/BV1cnRuBAELD/",
+        "platform": "哔哩哔哩",
+        "author": "离火测拆",
+        "publishedAt": "2026-05-01",
+        "cover": "https://i1.hdslb.com/bfs/archive/e0feccde90173de621d1b8f933d3fc7e525f4056.jpg",
+        "scope": "支持 OTW 的 C³ 拆解",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "price": "199 元",
+    "referencePrice": {
+      "amount": 199,
+      "currency": "CNY",
+      "kind": "首发价",
+      "observedAt": "2025-12-23",
+      "sourceUrl": "https://www.ifanr.com/1649710"
+    },
+    "image": "db/images/chargers/candysign-c3-2026-68w.webp",
+    "valueInputs": {
+      "singlePortPowerW": 68,
+      "powerConditions": "任一 USB-C 单口",
+      "sourceUrl": "https://www.ifanr.com/1649710"
+    }
   },
   {
     "id": "candysign-c3-pro-2026-68w",
@@ -2628,22 +2668,29 @@ var chargers = [
     "specs": {
       "最大功率": "68W MAX",
       "接口配置": "3C",
-      "单口最大输出": "单C口最高68W",
-      "C1/C2/C3输出": "单口最高68W；具体PDO档位待核实",
-      "C1/C2 PPS": "品牌称支持67W及55W两档PPS，完整区间待核实",
-      "私有协议": "C2原生支持小米/Redmi 67W澎湃秒充",
-      "快充协议": "USB PD、PPS；C2可通过OTW配置为AVS模式",
-      "特色功能": "TimiC 2.0时序调度、折叠插脚、C2支持OTW云配置"
+      "单口最大输出": "68W",
+      "C口PPS": "67W、55W",
+      "私有协议": "C2 支持小米澎湃秒充 67W",
+      "快充协议": "PD、PPS，C2 可通过 OTW 切换至 AVS",
+      "特色功能": "三路独立输出，TimiC 2.0 动态分配，折叠插脚"
     },
     "release_date": "2026-03",
-    "notes": "Pro与同代标准版的C2协议配置不同：Pro原生小米67W，AVS需按品牌说明通过OTW切换；不把标准版的原生AVS/UFCS设置直接复制。机身型号未查到可靠铭牌证据，留空。首发价229元仅作历史价格。",
     "sources": [
       {
-        "name": "爱范儿2026款硬糖C³ Pro发布稿",
+        "name": "2026 款 C³ Pro 发布资料",
         "url": "https://www.ifanr.com/1660206",
-        "checkedAt": "2026-11-09"
+        "checkedAt": "2026-12-20"
       }
-    ]
+    ],
+    "price": "229 元",
+    "referencePrice": {
+      "amount": 229,
+      "currency": "CNY",
+      "kind": "首发价",
+      "observedAt": "2026-03-30",
+      "sourceUrl": "https://www.ifanr.com/1660206"
+    },
+    "image": "db/images/chargers/candysign-c3-pro-2026-68w.webp"
   },
   {
     "id": "candysign-hardcandy-a-45w",
@@ -3746,32 +3793,63 @@ var chargers = [
     "specs": {
       "最大功率": "160W MAX",
       "接口配置": "4C2A",
+      "输入电压": "100–240V~ 50–60Hz 2.4A",
       "单口最大输出": "100W",
-      "C口输出": "C1 自带线 100W（0.7m）、C2 自带线 100W（1m）、C3 100W、C4 15W",
-      "A口输出": "12W",
-      "多口功率分配": "PowerIQ 5.0 智能动态分配（官方未公布逐口分配表）",
-      "私有协议": "华为 SCP、小米澎湃、Apple AVS",
-      "尺寸": "128 × 102.46 × 54.26 mm（含底座）",
+      "C1自带线输出": "100W，0.7m 伸缩线",
+      "C2自带线输出": "100W，1m 伸缩线",
+      "C3输出": "100W",
+      "C4输出": "15W",
+      "A口输出": "A1、A2 各 12W",
+      "多口功率分配": "PowerIQ 5.0 动态分配，最高 160W",
+      "尺寸": "含底座 128 × 102.46 × 54.26 mm",
       "重量": "653g",
-      "快充协议": "PD 3.0（PPS）、QC",
-      "特色功能": "氮化镓、2 英寸彩屏（机身 6° + 屏幕 12° 倾角，显示各口功率/时钟/日程）、App 联动、InstaCord 伸缩自带线",
+      "快充协议": "PD 3.0、PPS、QC、SCP、小米澎湃秒充、AVS",
+      "特色功能": "2 英寸彩屏，逐口功率、时钟、日程、昼夜充电管理",
       "配色": "黑色、白色"
     },
     "sources": [
       {
-        "name": "IT之家：安克胶囊桌面充电站发售",
-        "url": "https://www.ithome.com/1/037/388.htm",
-        "checkedAt": "2026-12-06"
+        "name": "安克胶囊发布信息",
+        "url": "https://www.ithome.com/1/035/347.htm",
+        "checkedAt": "2026-12-20"
       },
       {
-        "name": "什么值得买：安克胶囊桌面充电站接口与功率拆解",
-        "url": "https://post.smzdm.com/p/a26q50eq/",
-        "checkedAt": "2026-12-06"
+        "name": "首发价格与功能",
+        "url": "https://www.ithome.com/1/037/388.htm",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "A120D 产品规格",
+        "url": "https://img.ithome.com/newsuploadfiles/2026/12/ed817305-4ab0-4e18-b19c-d89c68d4e09b.png",
+        "checkedAt": "2026-12-20"
       }
     ],
-    "price": "559 元（券后 499 元）",
+    "price": "559 元",
     "release_date": "2026-12",
-    "notes": "单口最高 100W，不支持 28V/5A 档；机身无接地。"
+    "reviews": [
+      {
+        "title": "559元，安克胶囊桌面充 160W自带双线，深度体验",
+        "url": "https://www.bilibili.com/video/BV1bq1azTETy/",
+        "platform": "哔哩哔哩",
+        "author": "究物研社",
+        "publishedAt": "2026-12-01",
+        "cover": "https://i1.hdslb.com/bfs/archive/1a5291af9f1a39eb517a2ec80380132b14a0d5d2.jpg",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "referencePrice": {
+      "amount": 559,
+      "currency": "CNY",
+      "kind": "建议零售价",
+      "observedAt": "2026-12-01",
+      "sourceUrl": "https://www.ithome.com/1/035/347.htm"
+    },
+    "image": "db/images/chargers/A120D.webp",
+    "valueInputs": {
+      "singlePortPowerW": 100,
+      "powerConditions": "C1、C2 自带线或 C3 单口",
+      "sourceUrl": "https://img.ithome.com/newsuploadfiles/2026/12/ed817305-4ab0-4e18-b19c-d89c68d4e09b.png"
+    }
   },
   {
     "id": "pandaer-tv-pro-60w",
@@ -3789,25 +3867,43 @@ var chargers = [
       "最大功率": "60W MAX",
       "接口配置": "2C1无线",
       "C口输出": "最高 60W",
-      "无线充": "Apple Watch 无线充电",
-      "快充协议": "PD、AVS 60W Max",
-      "特色功能": "复古电视机造型、包胶外壳、折叠插脚"
+      "无线充": "Apple Watch 磁吸充电",
+      "快充协议": "PD、AVS，最高 60W",
+      "特色功能": "复古电视机造型、包胶外壳、折叠插脚",
+      "配色": "谷夜艺术限定款"
     },
     "sources": [
       {
-        "name": "新浪科技：PANDAER 上新信息",
+        "name": "PANDAER 上市信息",
         "url": "https://finance.sina.com.cn/tech/mobile/n/n/2026-11-30/doc-inkappxc3242902.shtml",
-        "checkedAt": "2026-12-06"
+        "checkedAt": "2026-12-20"
       },
       {
-        "name": "什么值得买：PANDAER 小电视Pro 60W 价格",
-        "url": "https://www.smzdm.com/p/187117748/",
-        "checkedAt": "2026-12-06"
+        "name": "小电视 Pro 谷夜款",
+        "url": "https://www.jd.com/brand/9987b714c37436e3db91.html",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "手表磁吸充电体验",
+        "url": "https://www.sina.cn/news/detail/5364016349450776.html",
+        "checkedAt": "2026-12-20"
       }
     ],
-    "price": "参考价 219 元",
+    "price": "219 元",
     "release_date": "2026-11",
-    "notes": "零售价 219 元；适配 iPhone Duo / 18 / 17 系列。"
+    "reviews": [
+      {
+        "title": "半分钟开箱-PANDAER 小电视 Pro 一机三用",
+        "url": "https://www.bilibili.com/video/BV1s7sM6cEbk/",
+        "platform": "哔哩哔哩",
+        "author": "可以叫我老缺",
+        "publishedAt": "2026-11-17",
+        "cover": "https://i1.hdslb.com/bfs/archive/9f67e57b8725942542c5b3e014cbe250634777db.jpg",
+        "scope": "小电视 Pro 开箱",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/chargers/pandaer-tv-pro-60w.webp"
   },
   {
     "id": "lenovo-xiaoxin-105w-gan",
@@ -3825,30 +3921,1174 @@ var chargers = [
     "specs": {
       "最大功率": "105W MAX",
       "接口配置": "2C1A",
-      "单口最大输出": "100W（USB-C）",
-      "C1/C2输出": "单口最高 100W",
-      "多口功率分配": "三口同时 65W + 30W + 10W",
+      "输入电压": "200–240V~ 50/60Hz 1.2A",
+      "单口最大输出": "100W",
+      "C1输出": "5V/3A、9V/3A、12V/3A、15V/3A、20V/5A，最高 100W",
+      "C1 PPS": "5–20V/5A，最高 100W",
+      "C2输出": "5V/3A、9V/3A、12V/2.25A、15V/2A、20V/1.5A，最高 30W",
+      "C2 PPS": "5–11V/3A，单口最高 30W",
+      "A口输出": "5V/3A、9V/2.2A、10V/1.66A，最高 20W",
+      "多口功率分配": "C1+C2 为 65W+30W，C1+A 为 65W+20W，C2+A 为 30W+20W，三口 65W+30W+10W",
       "尺寸": "66.07 × 65.97 × 30.48 mm",
-      "重量": "约 173g",
-      "快充协议": "PD 3.0（PPS）、QC 3.0、SCP、FCP、AFC",
-      "特色功能": "氮化镓、折叠插脚、支持拯救者笔记本 PD 充电（2021/2022 款）",
-      "附赠线材": "1.5m 100W C to C",
+      "重量": "约 206.7g",
+      "快充协议": "PD 3.0、PPS、QC 3+、QC 4+、QC 5、SCP、FCP、AFC、SFCP",
+      "特色功能": "氮化镓、折叠插脚",
+      "附赠线材": "1.5m USB-C 转 USB-C，100W，USB 2.0",
       "配色": "棋盘黑、棋盘白"
     },
     "sources": [
       {
-        "name": "百度百科：小新 105W 三口氮化镓适配器",
-        "url": "https://baike.baidu.com/item/%E5%B0%8F%E6%96%B0%20105W%20%E4%B8%89%E5%8F%A3%E6%B0%AE%E5%8C%96%E9%95%93%E9%80%82%E9%85%8D%E5%99%A8/63239830",
-        "checkedAt": "2026-12-06"
-      },
-      {
-        "name": "中关村在线：联想小新 105W 适配器行情",
-        "url": "https://price.zol.com.cn/1279/12799716.html",
-        "checkedAt": "2026-12-06"
+        "name": "充电头网 XX105G1 实测",
+        "url": "https://www.chongdiantou.com/archives/359355.html",
+        "checkedAt": "2026-12-20"
       }
     ],
-    "price": "参考价 86 元",
     "release_date": "",
-    "notes": "商城价 169 元，行情价 86 元。"
+    "reviews": [
+      {
+        "title": "联想小新105W三口氮化镓充电器拆解：配置2C1A接口，支持100W PD快充",
+        "url": "https://www.bilibili.com/video/BV1Zu4y1E7No/",
+        "platform": "哔哩哔哩",
+        "author": "充电头网",
+        "publishedAt": "2023-11-01",
+        "cover": "https://i0.hdslb.com/bfs/archive/768fd46f942be06d1a62e55eff6d37023de71245.jpg",
+        "scope": "2C1A 拆解",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "title": "清仓好价？56的联想小新105W三口氮化镓充电器值得入手吗？",
+        "url": "https://www.bilibili.com/video/BV1oMqgB7Et8/",
+        "platform": "哔哩哔哩",
+        "author": "充电行者",
+        "publishedAt": "2025-12-17",
+        "cover": "https://i0.hdslb.com/bfs/archive/fac4fdf0fe11683781ef1c44860b4a69a0a734b6.jpg",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/chargers/XX105G1.webp",
+    "valueInputs": {
+      "singlePortPowerW": 100,
+      "powerConditions": "C1 单口，20V/5A",
+      "sourceUrl": "https://www.chongdiantou.com/archives/359355.html"
+    }
+  },
+  {
+    "id": "cuktech-ta1408",
+    "category": "充电器",
+    "name": "酷态科 15 号电能基站万象屏套装",
+    "brand": "酷态科 CUKTECH",
+    "model": "TA1408",
+    "release_date": "2026-10",
+    "tags": [
+      "140W",
+      "3C1A",
+      "4AC",
+      "万象屏",
+      "磁吸底座"
+    ],
+    "price": "399 元",
+    "referencePrice": {
+      "amount": 399,
+      "currency": "CNY",
+      "variant": "万象屏套装",
+      "kind": "首发价",
+      "observedAt": "2026-10-30",
+      "sourceUrl": "https://www.ithome.com/1/019/957.htm"
+    },
+    "specs": {
+      "最大功率": "140W",
+      "接口配置": "3C1A4AC1Pogo",
+      "AC插座": "4 个交流插座，250V/10A，最高 2500W",
+      "输入电压": "USB 模块 200–240V~ 50/60Hz 2A",
+      "单口最大输出": "140W",
+      "C1/C2输出": "5V/3A、9V/3A、11V/6A、12V/3A、15V/3A、20V/6A、28V/5A，最高 140W",
+      "C3输出": "5V/3A、9V/3A、11V/3A、12V/2.5A、15V/2A，最高 33W",
+      "A口输出": "5V/2A，最高 10W",
+      "Pogo Pin输出": "25–29.3V/5.6A，最高 140W",
+      "多口功率分配": "C1+C2 或 C1/C2+C3 为 100W+33W，C3+A 为 10W+10W，三 C 口 80W+33W+22W",
+      "底座功率分配": "C1+C2+A 为 80W+45W+10W，四口 80W+45W+7.5W+7.5W",
+      "连接万象屏": "C1+C2+A 为 80W+33W+10W，四口 80W+33W+10W+10W",
+      "私有协议": "小米澎湃秒充 120W、华为超级快充 66W",
+      "快充协议": "AVS",
+      "尺寸": "底座 95 × 119.1 × 36.5 mm，屏幕 84 × 55.7 × 66.5 mm",
+      "电源线长": "约 1.5m",
+      "特色功能": "2.8 英寸磁吸万象屏，显示充电数据和生活信息"
+    },
+    "valueInputs": {
+      "singlePortPowerW": 140,
+      "powerConditions": "C1 或 C2 单口，28V/5A，交流输入 200–240V",
+      "sourceUrl": "https://cuktech.com.cn/uploads/image/20261124/fc65cc73d81133e6dc669445f41e9f60.webp"
+    },
+    "sources": [
+      {
+        "name": "酷态科产品介绍",
+        "url": "https://cuktech.com.cn/products/ta1408.html",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "底座与屏幕规格",
+        "url": "https://cuktech.com.cn/uploads/image/20261124/fc65cc73d81133e6dc669445f41e9f60.webp",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "磁吸供电与包装清单",
+        "url": "https://cuktech.com.cn/uploads/image/20261124/4c58bbdce71dda93cb587022ac13d8b7.webp",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "单口与双口分配",
+        "url": "https://cuktech.com.cn/uploads/image/20261124/07a48291c51f83b84497fe61e1f95630.webp",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "三口与四口分配",
+        "url": "https://cuktech.com.cn/uploads/image/20261124/1c00c32d02f28adc98cab69544a85a15.webp",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "屏幕模式功率分配",
+        "url": "https://cuktech.com.cn/uploads/image/20261124/f3cfbc903be398e0f17afa2514222920.webp",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "上市信息与套装价格",
+        "url": "https://www.ithome.com/1/019/957.htm",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "reviews": [
+      {
+        "title": "华为快充也拿下了！开箱评测酷态科15号电能基站",
+        "url": "https://www.bilibili.com/video/BV1ACxS67EM1/",
+        "platform": "哔哩哔哩",
+        "author": "站长巨帅",
+        "publishedAt": "2026-11-04",
+        "cover": "https://i1.hdslb.com/bfs/archive/20d6901dc9337ce5b657f83ee1d41873ea377bdc.jpg",
+        "scope": "万象屏套装开箱与充电体验",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/chargers/TA1408.webp"
+  },
+  {
+    "id": "igame-sigil-s103",
+    "category": "充电器",
+    "name": "七彩虹 iGame 灵印 Sigil S103 100W",
+    "brand": "七彩虹 Colorful",
+    "model": "S103",
+    "release_date": "2026-11",
+    "tags": [
+      "氮化镓",
+      "100W",
+      "2C1A",
+      "PD 3.2",
+      "AVS",
+      "折叠插脚"
+    ],
+    "price": "129 元 首销",
+    "referencePrice": {
+      "amount": 129,
+      "currency": "CNY",
+      "kind": "首销价",
+      "observedAt": "2026-11-09",
+      "sourceUrl": "https://www.ithome.com/1/024/492.htm"
+    },
+    "specs": {
+      "最大功率": "100W MAX",
+      "接口配置": "2C1A",
+      "输入电压": "100–240V~ 50/60Hz 2A",
+      "单口最大输出": "100W",
+      "C1/C2输出": "5V/3A、9V/3A、12V/3A、15V/3A、20V/5A，最高 100W",
+      "C1/C2 PPS": "5–20V/5A，最高 100W",
+      "C1/C2 AVS": "9–20V/3A，最高 60W",
+      "C1/A口 UFCS": "5.5–11V/3A，最高 33W",
+      "A口输出": "5V/3A、9V/2A、12V/1.5A、10V/2.25A、11V/3A，最高 33W",
+      "多口功率分配": "C1+C2 为 65W+35W、45W+45W 或 35W+65W，C1+A 为 65W+33W，C2+A 共 15W，三口 65W+7.5W+7.5W",
+      "尺寸": "56.38 × 65.13 × 33.40 mm",
+      "重量": "约 198.9g",
+      "快充协议": "PD 3.2、AVS、PPS、UFCS、SCP、QC 3.0、QC 5、DCP",
+      "特色功能": "氮化镓，PFC 与高频 QR 架构，折叠插脚",
+      "配色": "云白、玄胭红、冰蓝"
+    },
+    "valueInputs": {
+      "singlePortPowerW": 100,
+      "powerConditions": "C1 或 C2 单口，20V/5A",
+      "sourceUrl": "https://www.chongdiantou.com/archives/1796869831476.html"
+    },
+    "sources": [
+      {
+        "name": "充电头网协议与负载测试",
+        "url": "https://www.chongdiantou.com/archives/1796869831476.html",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "S103 包装参数",
+        "url": "https://static.chongdiantou.com/uploads/2026/12/10/dngohpv2op9i90zdi9",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "多口分配与配色",
+        "url": "https://www.chongdiantou.com/archives/1796092945712.html",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "上市信息与首销价格",
+        "url": "https://www.ithome.com/1/024/492.htm",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "reviews": [
+      {
+        "title": "七彩虹灵印S103充电器评测：新一代氮化镓合封主控搭配高频QR架构，100W输出适配iPhone18系列",
+        "url": "https://www.bilibili.com/video/BV1hJCiz7ESw/",
+        "platform": "哔哩哔哩",
+        "author": "充电头网评测室",
+        "publishedAt": "2026-12-10",
+        "cover": "https://i2.hdslb.com/bfs/archive/f8e3f07ec02e709dd97be4c8aedc431425e49264.jpg",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "title": "七彩虹充电器?100W氮化镓S103充电器 评测拆解",
+        "url": "https://www.bilibili.com/video/BV13MyVznE1v/",
+        "platform": "哔哩哔哩",
+        "author": "究物研社",
+        "publishedAt": "2026-11-22",
+        "cover": "https://i2.hdslb.com/bfs/archive/8de223affdb63fdd9c2ee258229431406df6c13f.jpg",
+        "scope": "实测与拆解",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/chargers/S103.webp"
+  },
+  {
+    "id": "oneplus-magic-box-140w",
+    "category": "充电器",
+    "name": "一加小魔盒 140W 三口超级闪充充电器",
+    "brand": "一加 OnePlus",
+    "release_date": "2026-12",
+    "tags": [
+      "氮化镓",
+      "140W",
+      "2C1A",
+      "SUPERVOOC",
+      "AVS",
+      "折叠插脚"
+    ],
+    "price": "329 元 首销",
+    "referencePrice": {
+      "amount": 329,
+      "currency": "CNY",
+      "kind": "首销价",
+      "observedAt": "2026-12-17",
+      "sourceUrl": "https://www.ithome.com/1/043/746.htm"
+    },
+    "specs": {
+      "最大功率": "140W MAX",
+      "接口配置": "2C1A",
+      "单口最大输出": "120W",
+      "C1/C2输出": "SUPERVOOC 120W、PD 100W、AVS 60W",
+      "A口输出": "SUPERVOOC 120W",
+      "多口功率分配": "双口 80W+60W，双 SUPERVOOC 模式 80W+67W",
+      "快充协议": "SUPERVOOC、PD 3.2、PD 3.0、AVS、PPS、QC 3.0",
+      "体积": "约 130cm³",
+      "重量": "约 204g",
+      "特色功能": "氮化镓，双路独立供电，动态功率分配，折叠插脚",
+      "附赠线材": "12A USB-C 转 USB-C 硅胶线，支持 SUPERVOOC 120W 和 PD 240W"
+    },
+    "valueInputs": {
+      "singlePortPowerW": 120,
+      "powerConditions": "任一单口使用 SUPERVOOC，双 C 口同时输出最高 140W，双 SUPERVOOC 模式最高 147W",
+      "sourceUrl": "https://www.ithome.com/1/043/746.htm"
+    },
+    "sources": [
+      {
+        "name": "上市信息与功率分配",
+        "url": "https://www.ithome.com/1/043/746.htm",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "单口规格与配线",
+        "url": "https://img.ithome.com/newsuploadfiles/2026/12/f6eba592-09da-4716-88a2-3344e010d0e2.jpg?x-bce-process=image/format,f_auto",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "一加新品发布信息",
+        "url": "https://www.chongdiantou.com/archives/1797559543924.html",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "reviews": [
+      {
+        "title": "一加小魔盒140W 三口氮化镓，多口快充 不再顾此失彼",
+        "url": "https://www.bilibili.com/video/BV1kDU8z8EuT/",
+        "platform": "哔哩哔哩",
+        "author": "清风玩数码",
+        "publishedAt": "2026-12-18",
+        "cover": "https://i2.hdslb.com/bfs/archive/f074ebb0d8fe10c7148442e62b14df06b48079c6.jpg",
+        "scope": "多口充电演示",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/chargers/oneplus-magic-box-140w.webp"
+  },
+  {
+    "id": "honor-dual-120w-gan",
+    "category": "充电器",
+    "name": "荣耀超级快充双口充电器 GaN 120W",
+    "brand": "荣耀 HONOR",
+    "model": "HN-200600CP1",
+    "release_date": "2026-11",
+    "tags": [
+      "氮化镓",
+      "120W",
+      "2C",
+      "UFCS",
+      "AVS",
+      "折叠插脚"
+    ],
+    "price": "179 元",
+    "referencePrice": {
+      "amount": 179,
+      "currency": "CNY",
+      "kind": "商城价",
+      "observedAt": "2026-12-20",
+      "sourceUrl": "https://www.honor.com/cn/shop/product/10086869166451.html"
+    },
+    "specs": {
+      "最大功率": "120W MAX",
+      "接口配置": "2C",
+      "输入电压": "100–130V 或 200–240V~ 50/60Hz 2.5A",
+      "单口最大输出": "120W",
+      "C1/C2输出": "200–240V 输入，PD 5V/3A、9V/3A、12V/3A、15V/3A、20V/3.25A，最高 65W",
+      "C1/C2 PPS": "5–20V/5A，最高 100W",
+      "C1/C2 AVS": "最高 60W",
+      "C1/C2 SCP与UFCS": "5.5–20V/6A，最高 120W",
+      "低压输入单口输出": "100–130V 输入，5V/3A、9V/3A、11V/4.1A、12V/3A、15V/3A、20V/3A，最高 60W",
+      "多口功率分配": "200–240V 输入时 SCP、PPS 或 UFCS 为 100W+20W，PD 固定档为 45W+20W，100–130V 输入时 20W+20W",
+      "重量": "约 103.9g",
+      "快充协议": "SCP、UFCS、PD、PPS、AVS",
+      "特色功能": "氮化镓，半包胶折叠插脚",
+      "附赠线材": "1m USB-C 转 USB-C 数据线"
+    },
+    "valueInputs": {
+      "singlePortPowerW": 120,
+      "powerConditions": "输入 200–240V，任一 USB-C 单口使用 6A 线，SCP 或 UFCS 20V/6A，输入 100–130V 时最高 60W",
+      "sourceUrl": "https://www.ithome.com/1/030/470.htm"
+    },
+    "sources": [
+      {
+        "name": "荣耀产品规格",
+        "url": "https://www.honor.com/cn/accessories/honor-supercharge-dual-port-charger-gan/",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "荣耀商城",
+        "url": "https://www.honor.com/cn/shop/product/10086869166451.html",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "输入输出档位与发布时间",
+        "url": "https://www.ithome.com/1/030/470.htm",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "包装型号与配线要求",
+        "url": "https://img.ithome.com/newsuploadfiles/2026/11/1ed362d8-500c-4351-b699-7a0d82545d4d.jpg?x-bce-process=image/format,f_auto",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "reviews": [
+      {
+        "title": "179元值不值？荣耀120W双口氮化镓首发评测评测",
+        "url": "https://www.bilibili.com/video/BV1NQyrzREKV/",
+        "platform": "哔哩哔哩",
+        "author": "阿甘体验",
+        "publishedAt": "2026-11-25",
+        "cover": "https://i0.hdslb.com/bfs/archive/ed89abe3779e2392de7a6acac30bad8d8c243605.jpg",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "purchaseLinks": [
+      {
+        "platform": "荣耀商城",
+        "url": "https://www.honor.com/cn/shop/product/10086869166451.html",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/chargers/HN-200600CP1.webp"
+  },
+  {
+    "id": "huawei-66w-constant",
+    "category": "充电器",
+    "name": "华为超级快充多设备电源适配器 66W 恒功率版",
+    "brand": "华为 HUAWEI",
+    "model": "HW-200330CP0",
+    "release_date": "2026-10",
+    "tags": [
+      "66W",
+      "1C",
+      "恒功率",
+      "UFCS",
+      "6A 线"
+    ],
+    "price": "129 元",
+    "referencePrice": {
+      "amount": 129,
+      "currency": "CNY",
+      "kind": "建议零售价",
+      "observedAt": "2026-10-20",
+      "sourceUrl": "https://www.ithome.com/1/015/432.htm"
+    },
+    "specs": {
+      "最大功率": "66W MAX",
+      "接口配置": "1C",
+      "输入电压": "100–130V 或 200–240V~ 50/60Hz 1.8A",
+      "单口最大输出": "66W",
+      "C口输出": "200–240V 输入，5V/2A、9V/3A、10V/4A、11V/6A、12V/3A、15V/3A、20V/3.3A",
+      "低压输入单口输出": "100–130V 输入，5V/2A、9V/3A、10V/4A、12V/3A、15V/2.66A、20V/2A",
+      "C口PD": "5V/3A、9V/3A、12V/3A、15V/3A、20V/3.3A，最高 66W",
+      "C口PPS": "3.4–21V/3.3A，最高 66W",
+      "C口UFCS": "66W",
+      "尺寸": "46.07 × 46.07 × 31.44 mm",
+      "重量": "约 107.9g",
+      "快充协议": "SCP、FCP、UFCS 1.0、PD 3.0、PPS、QC 2.0、QC 5、DCP",
+      "特色功能": "20V/3.3A 恒功率输出，固定插脚",
+      "附赠线材": "1.8m 6A USB-C 转 USB-C，USB 2.0",
+      "配色": "白色"
+    },
+    "valueInputs": {
+      "singlePortPowerW": 66,
+      "powerConditions": "200–240V 输入，USB-C 单口 20V/3.3A 或 11V/6A，100–130V 输入时最高 40W",
+      "sourceUrl": "https://www.chongdiantou.com/archives/1796778440515.html"
+    },
+    "sources": [
+      {
+        "name": "上市信息与定价",
+        "url": "https://www.ithome.com/1/015/432.htm",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "充电头网协议实测与拆解",
+        "url": "https://www.chongdiantou.com/archives/1796778440515.html",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "reviews": [
+      {
+        "title": "「Charlie」华为超级快充多设备电源适配器66W恒功率版｜真恒功率｜良心定价｜iPhone17/18不断充｜满血“冰糖”｜苹果充电器推荐｜性价比拉满充电器",
+        "url": "https://www.bilibili.com/video/BV1NMna6SEWc/",
+        "platform": "哔哩哔哩",
+        "author": "Charlie执行日日不断",
+        "publishedAt": "2026-10-24",
+        "cover": "https://i1.hdslb.com/bfs/archive/c11794f12195b4b94fc1ef805fd920056e8b5a13.jpg",
+        "scope": "恒功率输出与设备兼容性",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/chargers/HW-200330CP0.webp"
+  },
+  {
+    "id": "apple-usb-c-70w-2026",
+    "category": "充电器",
+    "name": "苹果 70W USB-C 电源适配器 2026 款",
+    "brand": "苹果 Apple",
+    "model": "A3543",
+    "release_date": "2026-10",
+    "tags": [
+      "70W",
+      "1C",
+      "PD 3.2",
+      "AVS",
+      "交流电源接口 2"
+    ],
+    "price": "449 元",
+    "referencePrice": {
+      "amount": 449,
+      "currency": "CNY",
+      "kind": "建议零售价",
+      "observedAt": "2026-10-29",
+      "sourceUrl": "https://www.ithome.com/1/019/252.htm"
+    },
+    "specs": {
+      "最大功率": "70W MAX",
+      "接口配置": "1C",
+      "输入电压": "100–240V~ 50–60Hz 1.8A",
+      "单口最大输出": "70W",
+      "C口输出": "5V/3A、9V/3A、15V/3A、20.6V/3.4A",
+      "C口AVS": "9–15V/3A、15–20V/3.4A",
+      "尺寸": "64.98 × 64.91 × 28.49 mm",
+      "重量": "约 163.4g",
+      "快充协议": "PD 3.2、SPR AVS、DCP",
+      "特色功能": "交流电源接口 2，可拆卸折叠插头",
+      "配色": "白色"
+    },
+    "valueInputs": {
+      "singlePortPowerW": 70,
+      "powerConditions": "USB-C 单口，20.6V/3.4A",
+      "sourceUrl": "https://www.chongdiantou.com/archives/1793790030809.html"
+    },
+    "sources": [
+      {
+        "name": "Apple Store 产品规格",
+        "url": "https://www.apple.com.cn/shop/product/mkfp4ch/a",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "上市信息与价格",
+        "url": "https://www.ithome.com/1/019/252.htm",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "充电头网协议与负载测试",
+        "url": "https://www.chongdiantou.com/archives/1793790030809.html",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "reviews": [
+      {
+        "title": "苹果新款70W适配器评测：新增PD3.2 SPR AVS，为iPhone18及后续新品铺路",
+        "url": "https://www.bilibili.com/video/BV1HQxQ6SEg9/",
+        "platform": "哔哩哔哩",
+        "author": "充电头网评测室",
+        "publishedAt": "2026-11-05",
+        "cover": "https://i1.hdslb.com/bfs/archive/97396a729def7ad3e87a4ea9ab5eccc372a8d6dc.jpg",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "title": "苹果新 70W 充电头到底改了啥？不只是换接口，AVS 才是重点",
+        "url": "https://www.bilibili.com/video/BV1PAWj6UEgN/",
+        "platform": "哔哩哔哩",
+        "author": "充电仙人Privater",
+        "publishedAt": "2026-11-11",
+        "cover": "https://i1.hdslb.com/bfs/archive/94c67a884dec0a79de1ad05705d9cda8fa9b5cfd.jpg",
+        "scope": "接口与 AVS 协议",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "purchaseLinks": [
+      {
+        "platform": "Apple Store",
+        "url": "https://www.apple.com.cn/shop/product/mkfp4ch/a",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/chargers/A3543.webp"
+  },
+  {
+    "id": "apple-usb-c-140w-2026",
+    "category": "充电器",
+    "name": "苹果 140W USB-C 电源适配器 2026 款",
+    "brand": "苹果 Apple",
+    "model": "A3498",
+    "release_date": "2026-10",
+    "tags": [
+      "140W",
+      "1C",
+      "PD 3.2",
+      "AVS",
+      "交流电源接口 2"
+    ],
+    "price": "729 元",
+    "referencePrice": {
+      "amount": 729,
+      "currency": "CNY",
+      "kind": "建议零售价",
+      "observedAt": "2026-10-29",
+      "sourceUrl": "https://www.ithome.com/1/019/252.htm"
+    },
+    "specs": {
+      "最大功率": "140W MAX",
+      "接口配置": "1C",
+      "输入电压": "100–240V~ 50–60Hz 2A",
+      "单口最大输出": "140W",
+      "C口输出": "5V/3A、9V/3A、15V/3A、20V/5A、28V/5A",
+      "C口AVS": "9–15V/3A、15–20V/4.7A、15–28V/5A",
+      "尺寸": "74.97 × 96.03 × 28.41 mm",
+      "重量": "约 319.8g",
+      "快充协议": "PD 3.2、SPR AVS、EPR AVS、DCP",
+      "特色功能": "交流电源接口 2，可拆卸折叠插头",
+      "配色": "白色"
+    },
+    "valueInputs": {
+      "singlePortPowerW": 140,
+      "powerConditions": "USB-C 单口，PD EPR 28V/5A",
+      "sourceUrl": "https://www.chongdiantou.com/archives/1795769661292.html"
+    },
+    "sources": [
+      {
+        "name": "Apple Store 产品规格",
+        "url": "https://www.apple.com.cn/shop/product/mkfq4ch/a",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "上市信息与价格",
+        "url": "https://www.ithome.com/1/019/252.htm",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "充电头网协议与负载测试",
+        "url": "https://www.chongdiantou.com/archives/1795769661292.html",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "A3498 国行版标签",
+        "url": "https://static.chongdiantou.com/uploads/2026/11/27/dn5v5cbr0p0svqzfps",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "reviews": [
+      {
+        "title": "苹果新款MacBook Pro16原装140W评测：加入9-20V AVS调压，兼容iPhone18系列",
+        "url": "https://www.bilibili.com/video/BV1FfyzzGEKg/",
+        "platform": "哔哩哔哩",
+        "author": "充电头网评测室",
+        "publishedAt": "2026-11-25",
+        "cover": "https://i1.hdslb.com/bfs/archive/966811b96861227ca242121ae1346ad21a2335d5.jpg",
+        "scope": "A3498 协议与兼容性测试",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "purchaseLinks": [
+      {
+        "platform": "Apple Store",
+        "url": "https://www.apple.com.cn/shop/product/mkfq4ch/a",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/chargers/A3498.webp"
+  },
+  {
+    "id": "topfeel-tfd400",
+    "category": "充电器",
+    "name": "极夜 400W 氮化镓电源适配器",
+    "brand": "极夜 TOPFEEL",
+    "model": "TFD400",
+    "release_date": "2026-12",
+    "tags": [
+      "400W",
+      "氮化镓",
+      "DC 7909",
+      "主动风冷"
+    ],
+    "price": "499 元",
+    "referencePrice": {
+      "amount": 499,
+      "currency": "CNY",
+      "kind": "首发价",
+      "observedAt": "2026-12-06",
+      "sourceUrl": "https://www.ithome.com/1/037/782.htm"
+    },
+    "specs": {
+      "最大功率": "400W MAX",
+      "接口配置": "1DC",
+      "输入电压": "100–240V~",
+      "单口最大输出": "400W",
+      "DC口输出": "DC 7909，20V/20A",
+      "尺寸": "112 × 85 × 50 mm",
+      "散热": "8010 液态轴承风扇，最高 1500rpm，支持温控启停",
+      "特色功能": "氮化镓电源，主动风冷",
+      "附赠转接头": "DC 7909 转 DC 7450、DC 5525、方口"
+    },
+    "valueInputs": {
+      "singlePortPowerW": 400,
+      "powerConditions": "DC 7909 单口，20V/20A",
+      "sourceUrl": "https://www.ithome.com/1/037/782.htm"
+    },
+    "sources": [
+      {
+        "name": "上市信息与转接规格",
+        "url": "https://www.ithome.com/1/037/782.htm",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "充电头网散热与功率规格",
+        "url": "https://www.chongdiantou.com/archives/1797573177670.html",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "reviews": [
+      {
+        "title": "这么小的电源，居然有400W？极夜TOPFEEL 400W氮化镓电源适配器实测！",
+        "url": "https://www.bilibili.com/video/BV1YGUhzLEuJ/",
+        "platform": "哔哩哔哩",
+        "author": "极夜TOPFEEL",
+        "publishedAt": "2026-12-18",
+        "cover": "https://i0.hdslb.com/bfs/archive/a81f495fe49ee7b0f4aeac01cd72f55da5bffdba.jpg",
+        "scope": "厂商负载测试",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/chargers/TFD400.webp"
+  },
+  {
+    "id": "baseus-energeek-gd31",
+    "category": "充电器",
+    "name": "倍思飓风 8 号 200W 桌面充电站",
+    "brand": "倍思 Baseus",
+    "model": "E01252",
+    "release_date": "2026-12",
+    "tags": [
+      "200W",
+      "5C1A",
+      "四根伸缩线",
+      "主动风冷",
+      "AVS",
+      "屏显"
+    ],
+    "price": "699 元",
+    "referencePrice": {
+      "amount": 699,
+      "currency": "CNY",
+      "kind": "首发价",
+      "observedAt": "2026-12-13",
+      "sourceUrl": "https://www.ithome.com/1/041/185.htm"
+    },
+    "specs": {
+      "最大功率": "200W MAX",
+      "接口配置": "5C1A",
+      "单口最大输出": "140W",
+      "C1/C2输出": "12V/3A、15V/3A、20V/5A、28V/5A，最高 140W",
+      "C3/C4/C5输出": "12V/3A、15V/3A、20V/3.25A，最高 65W",
+      "A口输出": "5V/3A、9V/2A、12V/1.5A、10V/2.25A，最高 22.5W",
+      "多口功率分配": "双 C 口 200W，1C1A 162.5W，三 C 口 195W，2C1A 187.5W，四或五 C 口 200W，3C1A 或 4C1A 197.5W，六口 195W",
+      "私有协议": "小米澎湃秒充 90W",
+      "尺寸": "120.8 × 76.5 × 66 mm",
+      "重量": "约 604g",
+      "快充协议": "AVS",
+      "自带线": "4 根 USB-C 编织伸缩线，1.2m 1 根、0.8m 3 根",
+      "特色功能": "主动风冷，交互屏幕，App 管理，PowerTune 3.0 动态功率分配",
+      "配色": "星际黑"
+    },
+    "valueInputs": {
+      "singlePortPowerW": 140,
+      "powerConditions": "C1 或 C2 单口，28V/5A",
+      "sourceUrl": "https://img.ithome.com/newsuploadfiles/2026/12/b1e5fbfd-64ce-4947-82d3-187c4d5b9aad.png?x-bce-process=image/format,f_auto"
+    },
+    "sources": [
+      {
+        "name": "上市信息与价格",
+        "url": "https://www.ithome.com/1/041/185.htm",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "充电头网接口与充电协议",
+        "url": "https://www.chongdiantou.com/archives/1796954880767.html",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "机身尺寸与散热",
+        "url": "https://www.chongdiantou.com/archives/1797573177670.html",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "GD31 输出参数",
+        "url": "https://img.ithome.com/newsuploadfiles/2026/12/b1e5fbfd-64ce-4947-82d3-187c4d5b9aad.png?x-bce-process=image/format,f_auto",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "多口功率分配表",
+        "url": "https://img.ithome.com/newsuploadfiles/2026/12/9ddd5888-e593-46fb-9f77-59d6c431a0c8.jpg?x-bce-process=image/format,f_auto",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "reviews": [
+      {
+        "title": "内置4根伸缩线的主动散热桌面充电器？倍思飓风8号桌充评测",
+        "url": "https://www.bilibili.com/video/BV18RywzJEuF/",
+        "platform": "哔哩哔哩",
+        "author": "北昇充电站",
+        "publishedAt": "2026-12-12",
+        "cover": "https://i2.hdslb.com/bfs/archive/0a9e75686282dcf1200431960e8fed0680a672ed.jpg",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "title": "倍思飓风8号桌面充电站首发开箱测试！",
+        "url": "https://www.bilibili.com/video/BV1TryNzdEf2/",
+        "platform": "哔哩哔哩",
+        "author": "無一先生",
+        "publishedAt": "2026-12-12",
+        "cover": "https://i2.hdslb.com/bfs/archive/f31e038f553df41b1b20d43f574b65fda403b140.jpg",
+        "scope": "开箱与充电测试",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/chargers/E01252.webp"
+  },
+  {
+    "id": "baseus-enerfill-fe22",
+    "category": "充电器",
+    "name": "倍思小冰充 FE22 60W",
+    "brand": "倍思 Baseus",
+    "model": "E01261",
+    "release_date": "2026-11",
+    "tags": [
+      "60W",
+      "1C",
+      "AVS",
+      "折叠插脚"
+    ],
+    "price": "89 元",
+    "referencePrice": {
+      "amount": 89,
+      "currency": "CNY",
+      "kind": "建议零售价",
+      "observedAt": "2026-11-15",
+      "sourceUrl": "https://www.ithome.com/1/027/374.htm"
+    },
+    "specs": {
+      "最大功率": "60W MAX",
+      "接口配置": "1C",
+      "输入电压": "200–240V~ 50/60Hz 1.5A",
+      "单口最大输出": "60W",
+      "C口输出": "5V/3A、9V/3A、15V/3A、20V/3A",
+      "C口AVS": "最高 60W",
+      "尺寸": "36.5 × 36.5 × 48 mm",
+      "重量": "约 102g",
+      "快充协议": "AVS、UFCS、PD、QC、PPS",
+      "特色功能": "折叠插脚",
+      "配色": "深樱桃红、皓月白、星海蓝"
+    },
+    "valueInputs": {
+      "singlePortPowerW": 60,
+      "powerConditions": "200–240V 输入，USB-C 单口 20V/3A",
+      "sourceUrl": "https://img.ithome.com/newsuploadfiles/2026/11/8daed98f-c169-4dcd-9657-f68b05707b05.png?x-bce-process=image/format,f_auto"
+    },
+    "sources": [
+      {
+        "name": "上市信息与协议",
+        "url": "https://www.ithome.com/1/027/374.htm",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "FE22 电气参数与外观尺寸",
+        "url": "https://img.ithome.com/newsuploadfiles/2026/11/8daed98f-c169-4dcd-9657-f68b05707b05.png?x-bce-process=image/format,f_auto",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/chargers/E01261.webp"
+  },
+  {
+    "id": "huntkey-g140",
+    "category": "充电器",
+    "name": "航嘉高能 G140 屏显桌面充电站",
+    "brand": "航嘉 Huntkey",
+    "model": "G140",
+    "release_date": "2026-12",
+    "tags": [
+      "140W",
+      "4C2A4AC",
+      "彩屏",
+      "小米 120W",
+      "AVS"
+    ],
+    "price": "499 元",
+    "referencePrice": {
+      "amount": 499,
+      "currency": "CNY",
+      "kind": "建议零售价",
+      "observedAt": "2026-12-07",
+      "sourceUrl": "https://www.ithome.com/1/037/944.htm"
+    },
+    "specs": {
+      "最大功率": "140W",
+      "接口配置": "4C2A4AC",
+      "商品型号": "SSA408",
+      "AC插座": "顶部 2 个五孔、背面 2 个双孔，250V/10A，最高 2500W",
+      "输入电压": "USB 模块 200–240V~ 50/60Hz 2A",
+      "单口最大输出": "140W",
+      "C1/C2输出": "5V/3A、9V/3A、12V/3A、15V/3A、20V/5A、28V/5A，最高 140W",
+      "C1/C2 PPS": "5–20V/5A，最高 100W",
+      "C1/C2 AVS": "9–20V、15–28V，最高 140W",
+      "C1/C2 UFCS": "3.4–11V/3A，最高 33W",
+      "C3/C4输出": "5V/3A、9V/3A、12V/3A、15V/3A、20V/6A，最高 120W",
+      "C3/C4 PPS": "5–11V/6A、5–20V/6A，最高 120W",
+      "A1/A2输出": "5V/3A、9V/2A、10V/2.25A、12V/1.5A，最高 22.5W",
+      "多口功率分配": "C1+C2 为 67W+67W，C1/C2 搭配 C3/C4 为 100W+30W 或 30W+100W，1C1A 为 100W+22.5W，双 A 口共享 15W",
+      "三至六口分配": "3C 为 67W+45W+20W，4C 为 45W+45W+20W+20W，4C1A 为 45W+45W+20W+10W+12W，六口为四 C 口 45W+45W+20W+10W、双 A 口共享 15W",
+      "私有协议": "C3、C4 支持小米澎湃秒充 120W",
+      "尺寸": "114 × 112.8 × 48.1 mm",
+      "重量": "625±15g",
+      "快充协议": "PD 3.2、AVS、PPS、UFCS、QC 2.0、QC 3.0、QC 5、SCP、FCP、AFC、Apple 2.4A",
+      "特色功能": "2.26 英寸 TFT 彩屏，旋钮控制，分口电压、电流和功率显示",
+      "配色": "深灰色"
+    },
+    "valueInputs": {
+      "singlePortPowerW": 140,
+      "powerConditions": "C1 或 C2 单口，PD EPR 28V/5A，200–240V 输入",
+      "sourceUrl": "https://static.chongdiantou.com/uploads/2026/12/03/dnaq6wkbsu3trkgeha"
+    },
+    "sources": [
+      {
+        "name": "上市信息与价格",
+        "url": "https://www.ithome.com/1/037/944.htm",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "SSA408 商品规格表",
+        "url": "https://img.ithome.com/newsuploadfiles/2026/12/045f2f8d-de01-4701-91fc-92c6b9e44b11.png",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "充电头网接口与协议实测",
+        "url": "https://www.chongdiantou.com/archives/1796263491568.html",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "G140 铭牌与功率分配",
+        "url": "https://static.chongdiantou.com/uploads/2026/12/03/dnaq6wkbsu3trkgeha",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "C1 与 C2 协议档位",
+        "url": "https://static.chongdiantou.com/uploads/2026/12/03/dnaq7aoji29pzjgw6t",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "多口负载测试",
+        "url": "https://www.chongdiantou.com/archives/1796632987968.html",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "reviews": [
+      {
+        "title": "10 个接口、最高 140W，还支持小米 120W 澎湃秒充？航嘉高能G140桌面充电站拆解实测",
+        "url": "https://www.bilibili.com/video/BV1MXUPzPECV/",
+        "platform": "哔哩哔哩",
+        "author": "闲蛋智造",
+        "publishedAt": "2026-12-15",
+        "cover": "https://i2.hdslb.com/bfs/archive/d84902764d69369c95ee9aae125d5996076e8e03.jpg",
+        "scope": "拆解与充电测试",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "title": "【航嘉】桌面杂乱终结者｜航嘉高能G140屏显充电站使用体验！",
+        "url": "https://www.bilibili.com/video/BV1A6CLzVE5Y/",
+        "platform": "哔哩哔哩",
+        "author": "陈舒舒Shushu",
+        "publishedAt": "2026-12-10",
+        "cover": "https://i2.hdslb.com/bfs/archive/156018dfcbe996146321dbff760c5b5db5ffd5f4.jpg",
+        "scope": "功率分配与温控体验",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/chargers/G140.webp"
+  },
+  {
+    "id": "baseus-enercore-cd11-67w",
+    "category": "充电器",
+    "name": "倍思 EnerCore CD11 七合一充电站 67W",
+    "brand": "倍思 Baseus",
+    "model": "E0307B",
+    "release_date": "2026-12",
+    "tags": [
+      "67W",
+      "2C1A",
+      "2AC",
+      "伸缩线",
+      "华为手表无线充"
+    ],
+    "price": "349 元",
+    "referencePrice": {
+      "amount": 349,
+      "currency": "CNY",
+      "kind": "上市价",
+      "observedAt": "2026-12-07",
+      "sourceUrl": "https://www.ithome.com/1/037/946.htm"
+    },
+    "specs": {
+      "最大功率": "67W",
+      "接口配置": "2C1A1无线2AC",
+      "AC插座": "2 个五孔插座，250V/10A，合计最高 2500W",
+      "输入电压": "USB 模块 200–240V~ 50/60Hz 1.2A",
+      "单口最大输出": "67W",
+      "C1/C2输出": "5V/3A、9V/3A、12V/3A、15V/3A、20V/3.35A，最高 67W",
+      "A口输出": "5V/3A、9V/3A、12V/2.5A，最高 30W",
+      "无线充": "华为手表 2.5W",
+      "多口功率分配": "C1+C2 为 45W+20W 或 33W+33W，C1+A 为 45W+18W，C2+A 共 15W，三口 45W+15W",
+      "私有协议": "华为 SCP 66W",
+      "快充协议": "UFCS、PD 3.0、PPS、QC 3.0、FCP、SCP、DCP、AFC",
+      "重量": "约 407g",
+      "电源线长": "1.58m",
+      "特色功能": "自带 USB-C 伸缩线，折叠式手表充电座",
+      "材质": "PC",
+      "配色": "星际黑"
+    },
+    "valueInputs": {
+      "singlePortPowerW": 67,
+      "powerConditions": "USB-C 伸缩线或独立 USB-C 单口，20V/3.35A",
+      "sourceUrl": "https://img.ithome.com/newsuploadfiles/2026/12/a3e10fa8-7e6c-4edd-a041-4250022109e3.png"
+    },
+    "sources": [
+      {
+        "name": "上市信息与快充协议",
+        "url": "https://www.ithome.com/1/037/946.htm",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "E0307B 输入输出与功率分配",
+        "url": "https://img.ithome.com/newsuploadfiles/2026/12/a3e10fa8-7e6c-4edd-a041-4250022109e3.png",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/chargers/E0307B.webp"
+  },
+  {
+    "id": "aohi-170w-aoc-c024",
+    "category": "充电器",
+    "name": "奥海 170W 智显屏 AI 氮化镓充电器",
+    "brand": "奥海 AOHI",
+    "model": "AOC-C024",
+    "release_date": "2026-10",
+    "tags": [
+      "氮化镓",
+      "170W",
+      "2C1A",
+      "PD 3.2",
+      "AVS",
+      "LCD 彩屏"
+    ],
+    "price": "369 元",
+    "referencePrice": {
+      "amount": 369,
+      "currency": "CNY",
+      "kind": "参考价",
+      "observedAt": "2026-10-26",
+      "sourceUrl": "https://www.bilibili.com/video/BV1Cbn96yExV/"
+    },
+    "specs": {
+      "最大功率": "170W MAX",
+      "接口配置": "2C1A",
+      "输入电压": "100–240V~ 50/60Hz 3A",
+      "单口最大输出": "140W",
+      "C1/C2输出": "5V/3A、9V/3A、12V/3A、15V/3A、20V/5A、28V/5A，最高 140W",
+      "C1/C2 PPS": "5–21V/5A，最高 105W",
+      "C1/C2 AVS": "9–20V/3A、5A，最高 100W",
+      "A口输出": "5V/3A、9V/2A、10V/2.25A、12V/2.5A，最高 30W",
+      "多口功率分配": "双 C 口超频模式 100W+100W 或 140W+60W",
+      "尺寸": "80 × 74.5 × 36 mm",
+      "重量": "约 360g",
+      "快充协议": "PD 3.2、AVS、PPS、QC 3.0、QC 5、FCP、SCP、AFC、DCP、Apple 2.4A",
+      "特色功能": "折叠插脚，LCD 触控彩屏，蓝牙控制，1W 步进调功，OTA 升级",
+      "配色": "太空灰"
+    },
+    "valueInputs": {
+      "singlePortPowerW": 140,
+      "powerConditions": "C1 或 C2 单口，28V/5A",
+      "sourceUrl": "https://www.chongdiantou.com/archives/1795776707631.html"
+    },
+    "sources": [
+      {
+        "name": "上市信息与供电模式",
+        "url": "https://www.chongdiantou.com/archives/1793271862503.html",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "充电头网拆解与协议测试",
+        "url": "https://www.chongdiantou.com/archives/1795776707631.html",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "AOC-C024 电气参数",
+        "url": "https://static.chongdiantou.com/uploads/2026/11/27/dn5xlgia8b50rmpjfz",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "充电行者上市价格",
+        "url": "https://www.bilibili.com/video/BV1Cbn96yExV/",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "reviews": [
+      {
+        "title": "200W狂暴模式，OTA在线升级：AOHi奥海170W智显屏快充评测",
+        "url": "https://www.bilibili.com/video/BV19A1kzgEpJ/",
+        "platform": "哔哩哔哩",
+        "author": "充电头网评测室",
+        "publishedAt": "2026-12-02",
+        "cover": "https://i1.hdslb.com/bfs/archive/0841c26e20c27de31fda459c00637d040827eb62.jpg",
+        "scope": "充电性能与超频模式",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "title": "最高200W+PD 3.2 AVS+140W持续，奥海170W屏显充电器体验",
+        "url": "https://www.bilibili.com/video/BV1311QzYEzC/",
+        "platform": "哔哩哔哩",
+        "author": "充电行者",
+        "publishedAt": "2026-11-30",
+        "cover": "https://i1.hdslb.com/bfs/archive/67e080aef96a6d83767d6f759ec7a50f9e1b6c17.jpg",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "title": "最高94%转换效率背后究竟用了什么料？奥海170W氮化镓充电器深度拆解与电路解析！",
+        "url": "https://www.bilibili.com/video/BV15WCJz6EYs/",
+        "platform": "哔哩哔哩",
+        "author": "离火测拆",
+        "publishedAt": "2026-12-10",
+        "cover": "https://i1.hdslb.com/bfs/archive/18b71528e1c77a4d8a449701818f412d8b4dc25b.jpg",
+        "scope": "电路与用料拆解",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/chargers/AOC-C024.webp"
+  },
+  {
+    "id": "ugreen-ec607",
+    "category": "充电器",
+    "name": "绿联 150W 双伸缩线车载充电器",
+    "brand": "绿联 UGREEN",
+    "model": "EC607",
+    "release_date": "2026-12",
+    "tags": [
+      "150W",
+      "3C1A",
+      "双伸缩线",
+      "车充",
+      "AVS"
+    ],
+    "specs": {
+      "最大功率": "150W MAX",
+      "接口配置": "3C1A",
+      "输入电压": "DC 12–24V",
+      "单口最大输出": "100W",
+      "C1线输出": "最高 100W，AVS 40–60W",
+      "C2线输出": "最高 30W",
+      "C口输出": "独立接口最高 30W",
+      "A口输出": "最高 30W",
+      "快充协议": "AVS、PD、PPS、UFCS",
+      "自带线": "双 USB-C 伸缩线，各 70cm",
+      "特色功能": "机身可左右各旋转 70°，双侧防脱弹片，智能温控",
+      "表面工艺": "金属喷漆",
+      "保修期": "1 年"
+    },
+    "valueInputs": {
+      "singlePortPowerW": 100,
+      "powerConditions": "C1 伸缩线单独输出，车载直流供电",
+      "sourceUrl": "https://www.lulian.cn/product/2142.html"
+    },
+    "sources": [
+      {
+        "name": "绿联产品规格",
+        "url": "https://www.lulian.cn/product/2142.html",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "绿联产品发布日期",
+        "url": "https://www.lulian.cn/search/index.php?lang=cn&page=1&search=search&searchword=%E5%85%85%E7%94%B5%E5%99%A8",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "EC607 接口位置与功率",
+        "url": "https://images.lulian.cn/upload/202612/EC607/EC607-36-202610.webp",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "purchaseLinks": [
+      {
+        "platform": "京东",
+        "url": "https://item.jd.com/100429296022.html",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/chargers/EC607.webp"
   }
 ];

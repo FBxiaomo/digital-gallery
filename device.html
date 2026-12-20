@@ -229,7 +229,8 @@ a{color:inherit}button,input,select{font:inherit}select[hidden]{display:none!imp
           </div>
         </div>
       </div></nav></div>
-<main class="main" id="main-content"><div class="detail-actions"><a class="action-pill glass" href="index.html?restore=1">← 返回图鉴</a><div class="actions"><button type="button" class="action-pill glass" id="copy">复制参数</button><button type="button" class="action-pill glass" id="compare">加入对比</button><button type="button" class="action-pill glass" id="share">分享</button></div></div><p id="notice" class="notice" role="status"></p><div id="result"></div><noscript>请启用 JavaScript 查看设备详情。</noscript></main></div><button type="button" id="nav-toggle" class="nav-toggle glass" aria-label="打开导航" aria-expanded="false" aria-controls="page-navigation"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button><dialog id="viewer" class="viewer"><div class="viewer-head"><span id="viewer-label"></span><button type="button" id="viewer-close" class="action-pill glass">关闭</button></div><div class="viewer-stage" id="viewer-stage"><img id="viewer-image" alt=""><button type="button" id="viewer-retry" class="action-pill glass" hidden>图片加载失败，点击重试</button></div><div class="viewer-actions"><button type="button" class="action-pill glass" id="previous">上一张</button><button type="button" class="action-pill glass" id="zoom-out" aria-label="缩小">−</button><button type="button" class="action-pill glass" id="zoom-reset">复位</button><button type="button" class="action-pill glass" id="zoom-in" aria-label="放大">＋</button><button type="button" class="action-pill glass" id="next">下一张</button></div></dialog><dialog id="manual-copy" class="manual-copy"><h2>复制内容</h2><p>请选择文本后复制</p><textarea id="manual-copy-text" readonly></textarea><button type="button" class="action-pill glass" id="manual-close">关闭</button></dialog><script src="db/processors.js"></script><script src="db/phones.js"></script><script src="db/chargers.js"></script><script src="db/powerbanks.js"></script><script src="db/earphones.js"></script><script>
+<main class="main" id="main-content"><div class="detail-actions"><a class="action-pill glass" href="index.html?restore=1">← 返回图鉴</a><div class="actions"><button type="button" class="action-pill glass" id="copy">复制参数</button><button type="button" class="action-pill glass" id="compare">加入对比</button><button type="button" class="action-pill glass" id="share">分享</button></div></div><p id="notice" class="notice" role="status"></p><div id="result"></div><noscript>请启用 JavaScript 查看设备详情。</noscript></main></div><button type="button" id="nav-toggle" class="nav-toggle glass" aria-label="打开导航" aria-expanded="false" aria-controls="page-navigation"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button><dialog id="viewer" class="viewer"><div class="viewer-head"><span id="viewer-label"></span><button type="button" id="viewer-close" class="action-pill glass">关闭</button></div><div class="viewer-stage" id="viewer-stage"><img id="viewer-image" alt=""><button type="button" id="viewer-retry" class="action-pill glass" hidden>图片加载失败，点击重试</button></div><div class="viewer-actions"><button type="button" class="action-pill glass" id="previous">上一张</button><button type="button" class="action-pill glass" id="zoom-out" aria-label="缩小">−</button><button type="button" class="action-pill glass" id="zoom-reset">复位</button><button type="button" class="action-pill glass" id="zoom-in" aria-label="放大">＋</button><button type="button" class="action-pill glass" id="next">下一张</button></div></dialog><dialog id="manual-copy" class="manual-copy"><h2>复制内容</h2><p>请选择文本后复制</p><textarea id="manual-copy-text" readonly></textarea><button type="button" class="action-pill glass" id="manual-close">关闭</button></dialog><script src="db/processors.js"></script><script src="db/phones.js"></script>
+<script src="db/tablets.js"></script><script src="db/chargers.js"></script><script src="db/powerbanks.js"></script><script src="db/earphones.js"></script><script>
 (function(){
 'use strict';
 var PERF_BASELINE = { GB6s: 2036, GB6m: 5697, WLE: 3782, GB5s: 1485, GB5m: 5195, MH31: 226, antutuCpu: 610530, antutuGpu: 424415 };
@@ -269,9 +270,10 @@ const pillControls = new Map();
 var FIELD_ORDER = {
   '耳机': ["耳机形态", "连接方式", "--- 声音与降噪 ---", "发声单元", "音频编码", "主动降噪", "降噪深度", "自适应降噪", "通透模式", "通话降噪", "音效", "--- 续航与充电 ---", "单耳续航", "连续续航", "总续航", "续航条件", "降噪开启续航", "充电接口", "充电时间", "快充", "无线充电", "电池容量", "--- 连接与使用 ---", "蓝牙版本", "双设备连接", "游戏延迟", "操控", "佩戴检测", "防水防尘", "单耳重量", "尺寸", "配色", "兼容性说明", "--- 拆解资料 ---", "主控芯片", "拆解备注"],
 
-  '手机': ['处理器','--- 存储与屏幕 ---','内存/存储','内存','存储','屏幕','--- 相机 ---','后置摄像头','后置相机','前置摄像头','前置相机','--- 充电规格 ---','电池容量','有线快充','无线快充','反向充电','PD协议','PPS协议','QC协议','UFCS','标配充电器','--- 其他 ---','网络与连接','散热','尺寸','重量','防水防尘','配色','出厂系统','材质','视频播放'],
+  '手机': ['处理器','芯片版本','--- 存储与屏幕 ---','内存/存储','内存','存储','屏幕','--- 相机 ---','后置摄像头','后置相机','前置摄像头','前置相机','--- 充电规格 ---','电池容量','有线快充','无线快充','反向充电','PD协议','PPS协议','QC协议','UFCS','标配充电器','快速充电条件','续航','--- 其他 ---','网络与连接','接口','定位','扬声器','传感器','解锁方式','散热','尺寸','重量','防水防尘','配色','出厂系统','材质','视频播放'],
+  '平板': ['处理器','图形处理器','128GB / 256GB 版','512GB 版','--- 存储与屏幕 ---','内存/存储','内存','存储','存储扩展','屏幕','触控笔','键盘','--- 相机 ---','后置摄像头','后置相机','前置摄像头','前置相机','--- 充电规格 ---','电池容量','有线快充','无线快充','反向充电','PD协议','PPS协议','QC协议','UFCS','标配充电器','快速充电条件','续航','--- 其他 ---','网络与连接','接口','扬声器','麦克风','传感器','解锁方式','散热','尺寸','重量','防水防尘','配色','出厂系统','材质','视频播放'],
   '充电器': ['最大功率','接口配置','AC插座','输入电压','AC供电','单口最大输出','C口输出','C口最大输出','C口PPS','C口 AVS','C口 UFCS','C1/C2输出','C1/C2 PPS','C1/C2 AVS','C1/C2 UFCS','C1/C2/C3输出','C1自带线输出','C1输出','C1 PPS','C1 UFCS','C2输出','C2 PPS','C2 UFCS','C3输出','C3 PPS','C3 UFCS','A口输出','A口 UFCS','C3/A口输出','DC口输出','PogoPin输出','磁吸无线充','无线充','多口功率分配','私有协议','尺寸','体积','重量','快充协议','特色功能','附赠线材','配色'],
-  '充电宝': ['电池容量','最大功率','接口配置','C口输出','C口最大输出','C口PPS','C口 UFCS','C口输入','C1/C2输出','C1/C2 PPS','C1输出','C1 PPS','C2输出','C2 PPS','A口输出','A口 UFCS','多口同时输出','多口功率分配','私有协议','尺寸','重量','快充协议','特色功能','电池类型','附赠线材','配色'],
+  '充电宝': ['电池容量','额定能量','额定容量','最大功率','接口配置','C口输入','C1/C2输入','C口输出档位','C口输出','C口最大输出','C口PPS','C口 UFCS','C口 AVS','C1/C2输出','C1/C2 PPS','C1/C2 AVS','C1输出','C1 PPS','C2输出','C2 PPS','A口输出','A口 UFCS','无线充','多口同时输出','多口功率分配','私有协议','尺寸','重量','快充协议','特色功能','电池类型','附赠线材','配色'],
   '处理器': ['制程','CPU架构','GPU','NPU','内存支持','基带','安兔兔 SoC CPU','安兔兔 SoC GPU','GeekBench 5 单核','GeekBench 5 多核','GeekBench 6 单核','GeekBench 6 多核','3DMark WLE','3DMark SNL','GFXBench 5 1080p','GFXBench 5 1440p','GFXBench Manhattan 3.0','GFXBench Manhattan 3.1','发布日期','说明']
 };
 
@@ -293,15 +295,16 @@ function copyParameterValue(value) {
   return value == null ? '' : String(value).replace(/[\r\n]+/g,'；').trim();
 }
 function buildCopyParameters(d, sourceUrl) {
-  const s = d.specs || {}, isPhone = d.category === '手机', isProcessor = !d.category;
+  const s = d.specs || {}, isMobileDevice = d.category === '手机' || d.category === '平板', isProcessor = !d.category;
   const processor = isProcessor ? d : getProcById(d.processor_id);
   const ps = processor ? processor.specs || {} : {};
   const header = [copyParameterValue(d.name) || '未命名设备'];
   const price = copyParameterValue(d.price);
-  if (isPhone) {
+  if (isMobileDevice) {
     const memory = copyParameterValue(s['内存/存储']);
     const config = price.match(/[（(]\s*(\d+)\s*(?:GB)?\s*\+\s*(\d+)\s*(GB|TB)\s*[）)]/i);
     if (config) header.push(config[1]+'GB+'+config[2]+config[3].toUpperCase());
+    else if (d.referencePrice && d.referencePrice.variant) header.push(copyParameterValue(d.referencePrice.variant));
     else if (memory) header.push(memory);
   } else if (d.model) header.push(copyParameterValue(d.model));
   if (!isProcessor) {
@@ -310,7 +313,7 @@ function buildCopyParameters(d, sourceUrl) {
   }
   const lines = [header.join('　')];
   const sizeWeight = [s['尺寸'],s['重量']].map(copyParameterValue).filter(Boolean).join(' ');
-  if (isPhone) {
+  if (isMobileDevice) {
     lines.push('屏幕：'+(copyParameterValue(s['屏幕']) || '未收录'));
     lines.push('尺寸重量：'+(sizeWeight || '未收录'));
     lines.push('处理器：'+(copyParameterValue(s['处理器']) || copyParameterValue(processor && processor.name) || '未收录'));
@@ -324,7 +327,7 @@ function buildCopyParameters(d, sourceUrl) {
     });
     if (sizeWeight) lines.push('尺寸重量：'+sizeWeight);
   }
-  if (isPhone || isProcessor) {
+  if (isMobileDevice || isProcessor) {
     [5,6].forEach(version => {
       const single = copyParameterValue(ps['GeekBench '+version+' 单核']);
       const multi = copyParameterValue(ps['GeekBench '+version+' 多核']);
@@ -615,11 +618,12 @@ const processorMap = new Map(processors.map(p => [p.id,p]));
 function getProcById(id) { return processorMap.get(id) || null; }
 function getProcessorPerfResult(p) { return p ? getPerfResult(p.specs,selectedPerfSchemes.get(p.id)) : null; }
 document.querySelectorAll('select:not(#theme-mode)').forEach(select => pillControls.set(select.id,new PillSelect(select)));
-const collections = { phones, processors, chargers, powerbanks, earphones };
-const names = { phones:'手机', processors:'处理器', chargers:'充电器', powerbanks:'充电宝', earphones:'耳机' };
+const collections = { phones, tablets, processors, chargers, powerbanks, earphones };
+const names = { phones:'手机', tablets:'平板', processors:'处理器', chargers:'充电器', powerbanks:'充电宝', earphones:'耳机' };
 const params = new URLSearchParams(location.search), category = params.get('category'), id = params.get('id');
 const device = Object.hasOwn(collections,category) ? collections[category].find(item => item.id === id) : null;
 const categoryName = names[category];
+const hasMobileProcessor = category === 'phones' || category === 'tablets';
 const notice = message => { el('notice').textContent = message; };
 function safeUrl(value) { if (typeof value !== 'string' || !/^https?:\/\//i.test(value)) return ''; try { const url = new URL(value); return ['http:','https:'].includes(url.protocol) ? url.href : ''; } catch (e) { return ''; } }
 function imagePath(value) { return typeof value === 'string' && /^(db\/images\/|logo\/)/.test(value) && !value.includes('..') && !/[?#\\]/.test(value) ? value : ''; }
@@ -654,11 +658,11 @@ function buildPurchaseLinks(d) {
   if (searchUrl) items.push('<div class="purchase-item"><a class="purchase-link action-pill glass is-jd" href="' + esc(searchUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="在京东搜索 ' + esc(keyword) + '">京东搜索 ↗</a></div>');
   return items.length ? '<div class="purchase-links" role="group" aria-label="购买渠道">' + items.join('') + '</div>' : '';
 }
-function metricHtml(d) { const p=d.referencePrice, price=p && Number.isFinite(p.amount) && p.amount>0 && p.currency==='CNY' && p.kind && p.observedAt && p.sourceUrl && (category !== 'phones' || p.variant) ? p.amount : null; const processor=category === 'phones' ? getProcById(d.processor_id) : category === 'processors' ? d : null; const perf=getProcessorPerfResult(processor); let html=''; if (perf) html+='<div class="metric"><strong>'+Math.round(perf.value)+'%</strong><span>相对性能 · 骁龙8 Gen 2 = 100% · 方案'+esc(perf.scheme)+(perf.estimated?' · 含估算':'')+'</span></div>'; if (category === 'phones') { if (price && perf) html+='<div class="metric"><strong>'+((perf.value*1000/price).toFixed(1))+'</strong><span>性能价格指数 · 每千元相对性能</span></div>'; else html+='<p class="muted">暂无性能价格指数，'+(!price?'缺少可核验的对应配置价格':'缺少处理器性能数据')+'。</p>'; } else if (category === 'processors') html+='<p class="muted">暂无独立售价，暂无法计算性价比。</p>'; else { const v=d.valueInputs || {}; const power=Number(v.singlePortPowerW); const energy=Number(v.ratedEnergyWh); if(price && power>0 && v.powerConditions) html+='<div class="metric"><strong>'+(power*100/price).toFixed(1)+' W</strong><span>每百元单口输出 · '+esc(v.powerConditions)+'</span></div>'; if(category === 'powerbanks' && price && energy>0 && v.energyBasis) html+='<div class="metric"><strong>'+(energy*100/price).toFixed(1)+' Wh</strong><span>每百元能量 · '+esc(v.energyBasis)+'</span></div>'; if(!price || !(power>0 && v.powerConditions) && !(category === 'powerbanks' && energy>0 && v.energyBasis)) html+='<p class="muted">暂无性价比指标，缺少可核验的价格或对应规格。</p>'; } return html; }
+function metricHtml(d) { const p=d.referencePrice, price=p && Number.isFinite(p.amount) && p.amount>0 && p.currency==='CNY' && p.kind && p.observedAt && p.sourceUrl && (!hasMobileProcessor || p.variant) ? p.amount : null; const processor=hasMobileProcessor ? getProcById(d.processor_id) : category === 'processors' ? d : null; const perf=getProcessorPerfResult(processor); let html=''; if (perf) html+='<div class="metric"><strong>'+Math.round(perf.value)+'%</strong><span>相对性能 · 骁龙8 Gen 2 = 100% · 方案'+esc(perf.scheme)+(perf.estimated?' · 含估算':'')+'</span></div>'; if (hasMobileProcessor) { if (price && perf) html+='<div class="metric"><strong>'+((perf.value*1000/price).toFixed(1))+'</strong><span>性能价格指数 · 每千元相对性能</span></div>'; else html+='<p class="muted">暂无性能价格指数，'+(!price?'缺少可核验的对应配置价格':'缺少处理器性能数据')+'。</p>'; } else if (category === 'processors') html+='<p class="muted">暂无独立售价，暂无法计算性价比。</p>'; else { const v=d.valueInputs || {}; const power=Number(v.singlePortPowerW); const energy=Number(v.ratedEnergyWh); if(price && power>0 && v.powerConditions) html+='<div class="metric"><strong>'+(power*100/price).toFixed(1)+' W</strong><span>每百元单口输出 · '+esc(v.powerConditions)+'</span></div>'; if(category === 'powerbanks' && price && energy>0 && v.energyBasis) html+='<div class="metric"><strong>'+(energy*100/price).toFixed(1)+' Wh</strong><span>每百元能量 · '+esc(v.energyBasis)+'</span></div>'; if(!price || !(power>0 && v.powerConditions) && !(category === 'powerbanks' && energy>0 && v.energyBasis)) html+='<p class="muted">暂无性价比指标，缺少可核验的价格或对应规格。</p>'; } return html; }
 function render() {
  if (!device) { el('result').innerHTML='<section class="detail-surface"><h1>未找到设备</h1><p class="muted">请检查链接，或返回图鉴选择设备。</p></section>'; ['copy','compare','share'].forEach(id => el(id).disabled=true); return; }
  document.title=device.name+' | 数码图鉴'; const canonical=new URL('https://xiaomowiki.top/device.html'); canonical.search=new URLSearchParams({category,id}).toString(); el('canonical').href=canonical.href;
- images=getImages(device); const processor=category === 'phones' ? getProcById(device.processor_id) : category === 'processors' ? device : null;
+ images=getImages(device); const processor=hasMobileProcessor ? getProcById(device.processor_id) : category === 'processors' ? device : null;
  const specs=device.specs || {}; const keys=sortKeysByCategory(Object.keys(specs),categoryName); let rows=''; keys.forEach(key => { if(key.startsWith('---')) rows+='<div class="spec-group">'+esc(key.replace(/^-+|-+$/g,'').trim())+'</div>'; else if(specs[key]) rows+='<div class="spec-row"><dt>'+esc(key)+'</dt><dd>'+esc(specs[key])+'</dd></div>'; });
  const reviews = (Array.isArray(device.reviews) ? device.reviews : []).filter(review => review && safeUrl(review.url));
  const reviewHtml = reviews.map(review => {
@@ -675,9 +679,9 @@ function render() {
    (review.scope ? '<span class="review-scope">' + esc(review.scope) + '</span>' : '') +
    '</span></a>';
  }).join('');
- let related=''; if(category === 'phones' && processor) related='<a class="related" href="'+detailUrl('processors',processor.id)+'">处理器 · '+esc(processor.name)+' →</a>'; if(category === 'processors') related=phones.filter(p => p.processor_id===id).map(p => '<a class="related" href="'+detailUrl('phones',p.id)+'">'+esc(p.name)+' →</a>').join('');
+ let related=''; if(hasMobileProcessor && processor) related='<a class="related" href="'+detailUrl('processors',processor.id)+'">处理器 · '+esc(processor.name)+' →</a>'; if(category === 'processors') related=['phones','tablets'].flatMap(cat => collections[cat].filter(p => p.processor_id===id).map(p => '<a class="related" href="'+detailUrl(cat,p.id)+'">'+esc(p.name)+' →</a>')).join('');
  const ref=device.referencePrice || {}; const input=device.valueInputs || {};
- const method=category==='phones'?'性能价格指数 = 相对性能百分数 × 1000 ÷ 对应配置参考价。':category==='chargers'?'每百元单口输出功率 = 单口最大功率 × 100 ÷ 参考价。':category==='powerbanks'?'每百元能量 = 同口径能量 × 100 ÷ 参考价；每百元单口输出功率 = 单口最大功率 × 100 ÷ 参考价。':'';
+ const method=hasMobileProcessor?'性能价格指数 = 相对性能百分数 × 1000 ÷ 对应配置参考价。':category==='chargers'?'每百元单口输出功率 = 单口最大功率 × 100 ÷ 参考价。':category==='powerbanks'?'每百元能量 = 同口径能量 × 100 ÷ 参考价；每百元单口输出功率 = 单口最大功率 × 100 ÷ 参考价。':'';
  const metricNotes=(method?'<p class="muted metric-method">'+esc(method)+'</p>':'')+(input.sourceUrl?'<p class="muted metric-source">'+linksToSource(input.sourceUrl,'查看规格来源')+'</p>':'');
  const source=(Array.isArray(device.sources)?device.sources:[]).map(s => linksToSource(s.url,s.name || '资料来源')).join(' · ');
  const metricSection = category === 'earphones' ? '' : '<section class="detail-surface"><h2 class="section-title">性能与价值</h2><div class="metrics">' + metricHtml(device) + '</div>' + metricNotes + '</section>';

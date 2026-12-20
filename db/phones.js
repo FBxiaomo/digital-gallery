@@ -3945,45 +3945,44 @@ var phones = [
     "id": "vivo-x300-s",
     "processor_id": "dimensity-9500",
     "category": "手机",
-    "name": "vivo X300S",
+    "name": "vivo X300s",
     "brand": "vivo",
     "tags": [
       "天玑9500",
       "90W",
-      "40W无线",
+      "40W 无线充",
       "7100mAh",
-      "影像旗舰",
-      "IP68"
+      "蔡司 2 亿主摄",
+      "IP69"
     ],
     "specs": {
-      "处理器": "天玑9500（3nm，全大核架构 + 蓝图影像芯片V3+）",
+      "处理器": "天玑9500",
       "--- 存储与屏幕 ---": "",
-      "内存/存储": "12/16GB LPDDR5X Ultra + 256/512GB/1TB UFS 4.1",
-      "屏幕": "6.78″ AMOLED，2750×1260，144Hz LTPO，4500nit峰值亮度，高频PWM调光",
+      "内存/存储": "12GB+256GB、12GB+512GB、16GB+512GB、16GB+1TB，LPDDR5X Ultra，1TB 版为 Ultra Pro，UFS 4.1",
+      "屏幕": "6.78″ AMOLED，2800×1260，1–144Hz，10.7 亿色",
       "--- 相机 ---": "",
-      "后置摄像头": "2亿像素蔡司主摄 f/1.6（OIS）+ 1200万超广角 f/2.2 + 800万长焦 f/2.8",
-      "前置摄像头": "3200万像素",
+      "后置摄像头": "2 亿蔡司主摄 f/1.68，OIS + 5000 万 APO 长焦 f/2.57，OIS，3 倍光学变焦 + 5000 万超广角 f/2.0，4K 视频",
+      "前置摄像头": "5000 万像素，f/2.0",
       "--- 充电规格 ---": "",
-      "电池容量": "7100mAh（典型值，蓝海电池）",
-      "有线快充": "90W 有线闪充",
-      "无线快充": "40W 无线闪充",
-      "反向充电": "支持OTG反向充电",
-      "PD协议": "PD 3.0",
-      "PPS协议": "PPS，最高约55W",
-      "QC协议": "QC 3.0+",
-      "UFCS": "支持融合快充",
-      "标配充电器": "90W充电器套装",
+      "电池容量": "7100mAh，26.56Wh，额定 6900mAh",
+      "有线快充": "90W 闪充",
+      "无线快充": "40W 闪充",
+      "反向充电": "OTG 有线反充",
       "--- 其他 ---": "",
-      "网络与连接": "5G双卡双待，Wi-Fi 7，蓝牙5.4，NFC，红外遥控，USB 3.2 Gen1",
-      "尺寸": "163.2 × 75.8 × 7.8 mm",
-      "重量": "约217g",
-      "防水防尘": "IP68/IP69",
-      "配色": "黑色、白色、青色",
-      "出厂系统": "OriginOS 6（基于Android 16）"
+      "网络与连接": "双卡 5G 双通，Wi-Fi 7，蓝牙 6.0，NFC，红外遥控",
+      "接口": "USB-C 3.2 Gen 1",
+      "定位": "四频北斗、双频 GPS、GLONASS、Galileo、QZSS",
+      "扬声器": "立体声双扬声器",
+      "解锁方式": "3D 超声波指纹",
+      "尺寸": "161.98 × 75.48 × 8.00 mm",
+      "重量": "217g",
+      "防水防尘": "IP68、IP69",
+      "配色": "胶片绿、梦核紫、银白、钛黑",
+      "出厂系统": "OriginOS 6，Android 16",
+      "振动马达": "X 轴线性马达"
     },
-    "price": "4999 元起（12+256GB）",
+    "price": "5299 元",
     "release_date": "2026-03-30",
-    "notes": "影像旗舰，天玑9500旗舰处理器，7100mAh蓝海电池，蔡司影像系统，兼顾性能与长续航",
     "reviews": [
       {
         "title": "「小白」vivo X300s测评：标准版里的长枪大炮怎么样？",
@@ -4003,7 +4002,29 @@ var phones = [
         "publishedAt": "2026-03-26",
         "checkedAt": "2026-11-07"
       }
-    ]
+    ],
+    "sources": [
+      {
+        "name": "vivo 规格参数",
+        "url": "https://www.vivo.com.cn/vivo/param/x300s",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "vivo 产品介绍",
+        "url": "https://www.vivo.com.cn/vivo/x300s",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "referencePrice": {
+      "amount": 5299,
+      "currency": "CNY",
+      "variant": "12GB+256GB",
+      "kind": "建议零售价",
+      "observedAt": "2026-12-20",
+      "sourceUrl": "https://www.vivo.com.cn/vivo/param/x300s"
+    },
+    "model": "V2548A",
+    "image": "db/images/phones/vivoX300s.webp"
   },
   {
     "id": "vivo-x300-ultra",
@@ -4166,7 +4187,19 @@ var phones = [
       }
     ],
     "release_date": "2026-11-24",
-    "notes": "2026-12-04 10:08 全渠道开售；无线充电不支持。"
+    "notes": "2026-12-04 10:08 全渠道开售；无线充电不支持。",
+    "reviews": [
+      {
+        "title": "华为Mate90 Air 深度体验！华为最薄Mate直板机体验怎么样？",
+        "url": "https://www.bilibili.com/video/BV1edkzz4EHx/",
+        "platform": "哔哩哔哩",
+        "author": "李大锤同学",
+        "publishedAt": "2026-12-03",
+        "cover": "https://i1.hdslb.com/bfs/archive/87608b8b30a8c6749a69c4349a1d1aeef6dcb781.jpg",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/phones/华为Mate90Air.webp"
   },
   {
     "id": "huawei-mate-x8",
@@ -4231,7 +4264,19 @@ var phones = [
       }
     ],
     "release_date": "2026-11-24",
-    "notes": "2026-12-04 10:08 开售，线上首批现货售罄；可搭配华为睿影 Z10 模块相机（24-240mm 10x 连续光学变焦）。"
+    "notes": "2026-12-04 10:08 开售，线上首批现货售罄；可搭配华为睿影 Z10 模块相机（24-240mm 10x 连续光学变焦）。",
+    "reviews": [
+      {
+        "title": "「小白」华为Mate X8体验：这屏幕太舒服了",
+        "url": "https://www.bilibili.com/video/BV1SF1szEEmJ/",
+        "platform": "哔哩哔哩",
+        "author": "小白测评",
+        "publishedAt": "2026-11-27",
+        "cover": "https://i0.hdslb.com/bfs/archive/61f8df82b41b3982ebc7c3e046502fa8ddabaec2.jpg",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/phones/华为MateX8.webp"
   },
   {
     "id": "honor-700-pro",
@@ -4289,7 +4334,19 @@ var phones = [
       }
     ],
     "release_date": "2026-11-23",
-    "notes": "AI 灵动背屏（1.59″，支持后置镜头取景自拍）；Pro 独享 50W 无线充电与 AI 视觉健康监测。"
+    "notes": "AI 灵动背屏（1.59″，支持后置镜头取景自拍）；Pro 独享 50W 无线充电与 AI 视觉健康监测。",
+    "reviews": [
+      {
+        "title": "「小白」全系大升级？ 荣耀700 Pro全面体验",
+        "url": "https://www.bilibili.com/video/BV1JCyJzDEZF/",
+        "platform": "哔哩哔哩",
+        "author": "小白测评",
+        "publishedAt": "2026-11-23",
+        "cover": "https://i0.hdslb.com/bfs/archive/70ec6e507add1c8afdb6dc550daa3d90ef2ed7b8.jpg",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/phones/荣耀700Pro.webp"
   },
   {
     "id": "honor-700",
@@ -4345,7 +4402,19 @@ var phones = [
       }
     ],
     "release_date": "2026-11-23",
-    "notes": "AI 灵动背屏（1.59″，支持后置镜头取景自拍）；无无线充电。"
+    "notes": "AI 灵动背屏（1.59″，支持后置镜头取景自拍）；无无线充电。",
+    "reviews": [
+      {
+        "title": "荣耀700深度测评，5大亮点和2个缺点，3K起可以冲吗？",
+        "url": "https://www.bilibili.com/video/BV1xfyozNE5y/",
+        "platform": "哔哩哔哩",
+        "author": "老Q的数码盒子",
+        "publishedAt": "2026-11-24",
+        "cover": "https://i2.hdslb.com/bfs/archive/b781683afd140fcdc13eb6c7df452835681e206e.jpg",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/phones/荣耀700.webp"
   },
   {
     "id": "honor-700s",
@@ -4401,7 +4470,30 @@ var phones = [
       }
     ],
     "release_date": "2026-11-23",
-    "notes": "AI 灵动背屏；无潜望长焦与无线充电。"
+    "notes": "AI 灵动背屏；无潜望长焦与无线充电。",
+    "reviews": [
+      {
+        "title": "荣耀700S开箱视频",
+        "url": "https://www.bilibili.com/video/BV1wCsT6WEos/",
+        "platform": "哔哩哔哩",
+        "author": "开挖掘机去打杂",
+        "publishedAt": "2026-11-17",
+        "cover": "https://i1.hdslb.com/bfs/archive/9a4872d9a4e4f4560d562ba1311462e347f91ab7.jpg",
+        "scope": "开箱",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "title": "荣耀 700S 简单上手 看看频闪",
+        "url": "https://www.bilibili.com/video/BV112WD6jEfn/",
+        "platform": "哔哩哔哩",
+        "author": "黄曲霉毒素B1",
+        "publishedAt": "2026-11-12",
+        "cover": "https://i2.hdslb.com/bfs/archive/705c735ec4c932cdf22b2fdb1999e2380734ca68.jpg",
+        "scope": "上手与屏幕频闪",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/phones/荣耀700S.webp"
   },
   {
     "id": "honor-magic9-pro-max",
@@ -4477,44 +4569,78 @@ var phones = [
       "IP65"
     ],
     "specs": {
-      "处理器": "麒麟8020（8 核 12 线程，1×2.29GHz + 3×2.05GHz + 4×1.31GHz，2CU 马良 920C）",
+      "处理器": "麒麟8020",
       "--- 存储与屏幕 ---": "",
-      "内存/存储": "8GB + 256GB / 512GB",
-      "屏幕": "6.84″ 1.5K OLED 直屏，2756×1272，120Hz 智能刷新率，300Hz 触控采样率，2160Hz 高频 PWM 调光，8000nits 峰值亮度",
+      "内存/存储": "8GB+256GB、8GB+512GB",
+      "屏幕": "6.84″ OLED，2756×1272，120Hz，10.7 亿色，P3，局部峰值 8000nit",
       "--- 相机 ---": "",
-      "后置摄像头": "5000万 RYYB 超感光主摄 ƒ/1.8",
-      "前置摄像头": "800万像素",
+      "后置摄像头": "5000 万 RYYB 主摄，f/1.8，自动对焦，10 倍数码变焦，4K 视频",
+      "前置摄像头": "800 万像素，f/2.0，4K 视频",
       "--- 充电规格 ---": "",
-      "电池容量": "8800mAh 巨鲸电池",
-      "有线快充": "40W 超级快充 Turbo",
+      "电池容量": "8800mAh，额定 8560mAh",
+      "有线快充": "40W 超级快充 Turbo，10V/4A",
       "--- 其他 ---": "",
-      "网络与连接": "5G双卡双待，Wi-Fi 7，星闪，NFC，双向北斗卫星消息",
-      "尺寸": "厚 7.98mm（长宽未收录）",
+      "网络与连接": "双 Nano-SIM，Wi-Fi 7，蓝牙 6.0，星闪 E2.0，NFC，红外遥控，双向北斗卫星消息",
+      "接口": "USB-C 2.0",
+      "定位": "双频 GPS",
+      "扬声器": "对称立体声双扬声器",
+      "解锁方式": "侧边指纹",
+      "尺寸": "163.3 × 78 × 7.98 mm",
       "重量": "约 228g",
       "防水防尘": "IP65",
       "配色": "曜金黑、雪域白、寰宇红",
-      "出厂系统": "HarmonyOS 7（星辰大模型）"
+      "出厂系统": "HarmonyOS 7"
     },
-    "price": "2599 元起",
+    "price": "2599 元",
     "sources": [
       {
-        "name": "快科技：麦芒50 发布与价格",
-        "url": "https://news.mydrivers.com/1/1170/1170622.htm",
-        "checkedAt": "2026-12-06"
+        "name": "中国电信发布与价格",
+        "url": "https://www.ithome.com/1/036/401.htm",
+        "checkedAt": "2026-12-20"
       },
       {
-        "name": "百度百科：麦芒50 规格",
-        "url": "https://baike.baidu.com/item/%E9%BA%A6%E8%8A%9250/69939779",
-        "checkedAt": "2026-12-06"
+        "name": "屏幕、影像与通信",
+        "url": "https://pad.zol.com.cn/1279/12797053.html",
+        "checkedAt": "2026-12-20"
       },
       {
-        "name": "百家号：麦芒50 机身厚度与重量",
-        "url": "http://baijiahao.baidu.com/s?id=1883636251687315140&wfr=spider&for=pc",
-        "checkedAt": "2026-12-06"
+        "name": "存储版本与机身规格",
+        "url": "https://www.itbear.com.cn/html/2026-12/1622367.html",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "机身、相机与连接参数",
+        "url": "https://www.0731m.cn/product/p00260",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "上市信息",
+        "url": "https://www.ithome.com/1/043/937.htm",
+        "checkedAt": "2026-12-20"
       }
     ],
     "release_date": "2026-12-03",
-    "notes": "中国电信定制品牌，本代重回 HUAWEI 标；支持星辰防诈，通过 CQC 整机耐摔五星与 SGS 抗跌认证。"
+    "reviews": [
+      {
+        "title": "麦芒50上手国补真香！",
+        "url": "https://www.bilibili.com/video/BV1MQk9zxE2t/",
+        "platform": "哔哩哔哩",
+        "author": "海峰看科技",
+        "publishedAt": "2026-12-07",
+        "cover": "https://i2.hdslb.com/bfs/archive/7e88b061c79401e1ba6436e45523e73c92f3c84e.jpg",
+        "scope": "实机上手",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "referencePrice": {
+      "amount": 2599,
+      "currency": "CNY",
+      "variant": "8GB+256GB",
+      "kind": "首发价",
+      "observedAt": "2026-12-03",
+      "sourceUrl": "https://www.ithome.com/1/036/401.htm"
+    },
+    "image": "db/images/phones/华为麦芒50.webp"
   },
   {
     "id": "huawei-pura-x-max",
@@ -4635,7 +4761,19 @@ var phones = [
       }
     ],
     "release_date": "2026-11-20",
-    "notes": "华为子品牌 OSTA 星芒首款机型；包装不含充电器，国补后 4999 元起。"
+    "notes": "华为子品牌 OSTA 星芒首款机型；包装不含充电器，国补后 4999 元起。",
+    "reviews": [
+      {
+        "title": "「小白」OSTA O1 Pro深度体验：华为新品牌星芒的AI有多强？",
+        "url": "https://www.bilibili.com/video/BV1uwsB6XEZx/",
+        "platform": "哔哩哔哩",
+        "author": "小白测评",
+        "publishedAt": "2026-11-20",
+        "cover": "https://i2.hdslb.com/bfs/archive/e9e78b651c406adbf119f1c3bf933ad36da69771.jpg",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/phones/星芒OSTAO1Pro.webp"
   },
   {
     "id": "redmi-k100",
@@ -4653,43 +4791,64 @@ var phones = [
       "IP69K"
     ],
     "specs": {
-      "处理器": "骁龙8至尊版（第四代，最高 4.32GHz）+ AI 独显芯片 D2",
+      "处理器": "骁龙8至尊版，独显芯片 D2",
       "--- 存储与屏幕 ---": "",
-      "内存/存储": "12GB / 16GB LPDDR5X Ultra + 256GB / 512GB UFS 4.1",
-      "屏幕": "6.83″ AMOLED 直屏，2772×1280，165Hz，480Hz 触控报点率，3500nits 峰值亮度，1nit 最低亮度，全亮度 DC 调光",
+      "内存/存储": "12GB+256GB、12GB+512GB、16GB+512GB，LPDDR5X Ultra，UFS 4.1",
+      "屏幕": "6.83″ AMOLED，2772×1280，165Hz，480Hz 触控采样，峰值 3500nit，全亮度 DC 调光",
       "--- 相机 ---": "",
-      "后置摄像头": "5000万主摄 光影猎人 800（1/1.55″、ƒ/1.68、OIS）+ 800万超广角 ƒ/2.2（112°）",
-      "前置摄像头": "2000万像素",
+      "后置摄像头": "5000 万主摄光影猎人 800，1/1.55″，f/1.68，OIS + 800 万超广角，f/2.2，112°",
+      "前置摄像头": "2000 万像素",
       "--- 充电规格 ---": "",
-      "电池容量": "10000mAh（典型值，最小 9800mAh，金沙江电池 957Wh/L）",
-      "有线快充": "100W 小米澎湃有线秒充",
-      "无线快充": "不支持",
-      "反向充电": "27W 有线反充",
-      "PD协议": "PD 2.0 / PD 3.0",
+      "电池容量": "10000mAh，最小 9800mAh",
+      "有线快充": "100W 小米澎湃秒充，支持旁路充电",
+      "反向充电": "有线 27W",
+      "PD协议": "PD 2.0、PD 3.0",
       "标配充电器": "100W 氮化镓充电器",
       "--- 其他 ---": "",
-      "网络与连接": "5G双卡双通，Wi-Fi 7，蓝牙5.4，NFC，红外遥控，USB Type-C",
+      "网络与连接": "双卡 5G 双通，Wi-Fi 7，蓝牙 5.4，NFC，红外遥控",
+      "接口": "USB-C",
+      "扬声器": "Bose 对称双扬声器，1115X",
+      "解锁方式": "3D 超声波指纹",
       "尺寸": "162.91 × 77.93 × 8.65 mm",
       "重量": "234.5 g",
-      "防水防尘": "IP68/IP69K",
+      "防水防尘": "IP68、IP69K",
       "配色": "黑色、雪岩白、流萤绿",
       "出厂系统": "Xiaomi HyperOS 4"
     },
-    "price": "3499 元起（12+256GB）",
+    "price": "3499 元",
     "sources": [
       {
-        "name": "百度百科：REDMI K100 规格与价格",
-        "url": "https://baike.baidu.com/item/REDMI%20K100/67268450",
-        "checkedAt": "2026-12-06"
+        "name": "小米产品规格",
+        "url": "https://www.mi.com/prod/redmi-k100/specs",
+        "checkedAt": "2026-12-20"
       },
       {
-        "name": "中国经济新闻网：K100 屏幕与充电",
-        "url": "https://www.cet.com.cn/cms/show-10679400.html",
-        "checkedAt": "2026-12-06"
+        "name": "发布配置与价格",
+        "url": "https://www.ithome.com/0/101/8635.htm",
+        "checkedAt": "2026-12-20"
       }
     ],
     "release_date": "2026-10-27",
-    "notes": "Sound by Bose 调校 1115X 对称双扬声器；31000mm² 散热结构；2026-10-31 首销。"
+    "reviews": [
+      {
+        "title": "「小白」REDMI K100体验：万级电池！",
+        "url": "https://www.bilibili.com/video/BV1jund6TE5T/",
+        "platform": "哔哩哔哩",
+        "author": "小白测评",
+        "publishedAt": "2026-10-27",
+        "cover": "https://i1.hdslb.com/bfs/archive/185bf7e2c9b66e23d37d5c5bb32ea919f4f7369b.jpg",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "referencePrice": {
+      "amount": 3499,
+      "currency": "CNY",
+      "variant": "12GB+256GB",
+      "kind": "建议零售价",
+      "observedAt": "2026-10-27",
+      "sourceUrl": "https://www.ithome.com/0/101/8635.htm"
+    },
+    "image": "db/images/phones/REDMIK100.webp"
   },
   {
     "id": "redmi-k100-pro",
@@ -4707,44 +4866,67 @@ var phones = [
       "IP69"
     ],
     "specs": {
-      "处理器": "第五代骁龙8至尊版 V Series（台积电第三代 3nm，最高 4.6GHz）+ AI 独显芯片 D2",
+      "处理器": "第五代骁龙8至尊版 V Series，独显芯片 D2",
       "--- 存储与屏幕 ---": "",
-      "内存/存储": "12GB / 16GB LPDDR5X Ultra + 256GB / 512GB UFS 4.1",
-      "屏幕": "6.59″ AMOLED 直屏，2510×1156，185Hz，4800Hz 瞬时触控采样率，4500nits 峰值亮度，1nit 最低亮度，全亮度 DC 调光，12bit 色深",
+      "内存/存储": "12GB+256GB、12GB+512GB、16GB+256GB、16GB+512GB，LPDDR5X Ultra，UFS 4.1",
+      "屏幕": "6.59″ AMOLED，2510×1156，185Hz，4800Hz 瞬时触控，25% 窗口峰值 4500nit，1% 窗口峰值 10000nit，全亮度 DC 调光",
       "--- 相机 ---": "",
-      "后置摄像头": "2亿主摄（1/1.56″、ƒ/1.68、OIS）+ 5000万 2.5x 黄金长焦（ƒ/2.0、OIS、10cm 长焦微距）+ 800万超广角（112°）",
-      "前置摄像头": "3200万像素",
+      "后置摄像头": "2 亿主摄 HP5，1/1.56″，f/1.68，OIS + 5000 万长焦 JN5，f/2.0，OIS，2.5 倍光学变焦，10cm 微距 + 800 万超广角，112°",
+      "前置摄像头": "3200 万像素",
       "--- 充电规格 ---": "",
-      "电池容量": "8580mAh（典型值，最小 8410mAh）",
-      "有线快充": "100W 小米澎湃有线快充",
-      "无线快充": "50W 小米澎湃无线快充",
-      "反向充电": "27W 有线反充 + 22.5W 无线反充",
-      "PD协议": "PD 2.0 / PD 3.0",
-      "QC协议": "QC 2.0 / QC 3.0",
+      "电池容量": "8580mAh，最小 8410mAh",
+      "有线快充": "100W 小米澎湃秒充，支持旁路充电",
+      "无线快充": "50W 小米澎湃秒充",
+      "反向充电": "有线 27W，无线 22.5W",
+      "PD协议": "PD 2.0、PD 3.0",
+      "QC协议": "QC 2.0、QC 3.0",
       "标配充电器": "100W 充电器",
       "--- 其他 ---": "",
-      "网络与连接": "5G双卡双通，Wi-Fi 7，蓝牙6.0（LHDC 5.0、LC3），NFC，红外遥控，USB 2.0，3D 超声波指纹",
+      "网络与连接": "双卡 5G 双通，Wi-Fi 7，蓝牙 6.0，NFC，红外遥控",
+      "接口": "USB-C 2.0",
+      "扬声器": "Bose 对称双扬声器，1115F",
+      "解锁方式": "3D 超声波指纹",
       "尺寸": "157.49 × 75.25 × 8.55 mm",
       "重量": "218 g",
-      "防水防尘": "IP68/IP69",
+      "防水防尘": "IP68、IP69",
       "配色": "赤霞珠红、流萤追光、白色、黑色",
       "出厂系统": "Xiaomi HyperOS 3"
     },
-    "price": "3799 元起（小米商城在售价）",
+    "price": "3999 元",
     "sources": [
       {
-        "name": "小米商城：REDMI K100 Pro 规格参数",
+        "name": "小米产品规格",
         "url": "https://www.mi.com/prod/redmi-k100-pro/specs",
-        "checkedAt": "2026-12-06"
+        "checkedAt": "2026-12-20"
       },
       {
-        "name": "IT之家：K100 Pro 系列在售与参数",
-        "url": "https://www.ithome.com/1/036/930.htm",
-        "checkedAt": "2026-12-06"
+        "name": "发布配置与价格",
+        "url": "https://www.ithome.com/0/988/472.htm",
+        "checkedAt": "2026-12-20"
       }
     ],
     "release_date": "2026-08-11",
-    "notes": "AI 独显芯片 D2；1115F 对称双扬声器，Sound by Bose 调音。"
+    "reviews": [
+      {
+        "title": "大涨价时代，性价比如何？红米 K100 Pro &  K100 Pro Max  使用报告 | 大米评测",
+        "url": "https://www.bilibili.com/video/BV1y58q6pEJ1/",
+        "platform": "哔哩哔哩",
+        "author": "大米评测",
+        "publishedAt": "2026-08-21",
+        "cover": "https://i2.hdslb.com/bfs/archive/eab5b3100842e27ee3934dd28b6d6f1987c17de0.jpg",
+        "scope": "K100 Pro 和 Pro Max 对比",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "referencePrice": {
+      "amount": 3999,
+      "currency": "CNY",
+      "variant": "12GB+256GB",
+      "kind": "建议零售价",
+      "observedAt": "2026-08-11",
+      "sourceUrl": "https://www.ithome.com/0/988/472.htm"
+    },
+    "image": "db/images/phones/REDMIK100Pro.webp"
   },
   {
     "id": "redmi-k100-pro-max",
@@ -4762,48 +4944,66 @@ var phones = [
       "IP69"
     ],
     "specs": {
-      "处理器": "第五代骁龙8至尊版（台积电第三代 3nm，最高 4.6GHz）+ AI 独显芯片 D2",
+      "处理器": "第五代骁龙8至尊版，独显芯片 D2",
       "--- 存储与屏幕 ---": "",
-      "内存/存储": "12GB / 16GB + 256GB / 512GB / 1TB（USB 3.2 Gen 1）",
-      "屏幕": "6.9″ AMOLED 直屏，2608×1200，185Hz，4800Hz 瞬时触控采样率，4500nits 峰值亮度（25% APL）、10000nits（1% APL），全亮度 DC 调光",
+      "内存/存储": "12GB+256GB、12GB+512GB、16GB+256GB、16GB+512GB、16GB+1TB",
+      "屏幕": "6.9″ AMOLED，2608×1200，185Hz，4800Hz 瞬时触控，25% 窗口峰值 4500nit，1% 窗口峰值 10000nit，全亮度 DC 调光",
       "--- 相机 ---": "",
-      "后置摄像头": "2亿主摄 三星 HP5（1/1.56″、ƒ/1.68、OIS）+ 5000万 5x 潜望长焦 JN5（120mm、OIS、10x 无损、100x 最高）+ 5000万超广角 OV50M（102°）",
-      "前置摄像头": "3200万像素",
+      "后置摄像头": "2 亿主摄 HP5，1/1.56″，f/1.68，OIS + 5000 万潜望长焦 JN5，120mm，OIS，5 倍光学变焦 + 5000 万超广角 OV50M，102°",
+      "前置摄像头": "3200 万像素",
       "--- 充电规格 ---": "",
-      "电池容量": "9070mAh（典型值，额定 8870mAh，能量密度 914Wh/L）",
-      "有线快充": "100W 小米澎湃有线快充",
-      "无线快充": "50W 小米澎湃无线快充",
-      "反向充电": "27W 有线反充 + 22.5W 无线反充",
-      "PPS协议": "兼容 100W PPS",
+      "电池容量": "9070mAh，额定 8870mAh",
+      "有线快充": "100W 小米澎湃秒充，支持旁路充电",
+      "无线快充": "50W 小米澎湃秒充",
+      "反向充电": "有线 27W，无线 22.5W",
+      "PPS协议": "100W",
       "标配充电器": "100W 充电器",
       "--- 其他 ---": "",
-      "网络与连接": "5G双卡双通，Wi-Fi 7，蓝牙6.0，NFC，红外遥控，USB 3.2 Gen 1，3D 超声波指纹",
+      "网络与连接": "双卡 5G 双通，Wi-Fi 7，蓝牙 6.0，NFC，红外遥控",
+      "接口": "USB-C 3.2 Gen 1",
+      "扬声器": "Bose 2.1 声道，1115D 双扬声器与 1620 低音单元",
+      "解锁方式": "3D 超声波指纹",
       "尺寸": "163.49 × 77.94 × 8.45 mm",
       "重量": "238 g",
-      "防水防尘": "IP68/IP69",
+      "防水防尘": "IP68、IP69",
       "配色": "流金白、黑色、赤霞珠红、追风蓝",
       "材质": "6 系铝中框 + 康宁大猩猩玻璃 7i"
     },
-    "price": "4299 元起（小米商城在售价）",
+    "price": "4499 元",
     "sources": [
       {
-        "name": "小米商城：REDMI K100 Pro Max 规格参数",
-        "url": "https://www.mi.com/prod/redmi-k100-pro-max",
-        "checkedAt": "2026-12-06"
+        "name": "小米产品规格",
+        "url": "https://www.mi.com/prod/redmi-k100-pro-max/specs",
+        "checkedAt": "2026-12-20"
       },
       {
-        "name": "IT之家：K100 Pro 系列在售与参数",
-        "url": "https://www.ithome.com/1/036/930.htm",
-        "checkedAt": "2026-12-06"
-      },
-      {
-        "name": "新浪新闻：K100 Pro Max 机身尺寸与重量",
-        "url": "https://k.sina.com.cn/article_7879777300_1d5abdc14068016r8k.html",
-        "checkedAt": "2026-12-06"
+        "name": "发布配置与价格",
+        "url": "https://www.ithome.com/0/988/472.htm",
+        "checkedAt": "2026-12-20"
       }
     ],
     "release_date": "2026-08-11",
-    "notes": "Sound by Bose 2.1 声道（1115D 双扬 + 1620 独立低音单元）；支持旁路充电。"
+    "reviews": [
+      {
+        "title": "大涨价时代，性价比如何？红米 K100 Pro &  K100 Pro Max  使用报告 | 大米评测",
+        "url": "https://www.bilibili.com/video/BV1y58q6pEJ1/",
+        "platform": "哔哩哔哩",
+        "author": "大米评测",
+        "publishedAt": "2026-08-21",
+        "cover": "https://i2.hdslb.com/bfs/archive/eab5b3100842e27ee3934dd28b6d6f1987c17de0.jpg",
+        "scope": "K100 Pro 和 Pro Max 对比",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "referencePrice": {
+      "amount": 4499,
+      "currency": "CNY",
+      "variant": "12GB+256GB",
+      "kind": "建议零售价",
+      "observedAt": "2026-08-11",
+      "sourceUrl": "https://www.ithome.com/0/988/472.htm"
+    },
+    "image": "db/images/phones/REDMIK100ProMax.webp"
   },
   {
     "id": "oneplus-ace-6",
@@ -4820,47 +5020,1752 @@ var phones = [
       "超声波指纹"
     ],
     "specs": {
-      "处理器": "骁龙8至尊版（第四代）+ 电竞三芯",
+      "处理器": "骁龙8至尊版",
       "--- 存储与屏幕 ---": "",
-      "内存/存储": "12GB / 16GB + 256GB / 512GB / 1TB",
-      "屏幕": "6.83″ 1.5K 2800×1272 柔性直屏，最高 165Hz",
+      "内存/存储": "12GB+256GB、12GB+512GB、16GB+256GB、16GB+512GB、16GB+1TB，LPDDR5X，UFS 4.1",
+      "屏幕": "6.83″ 柔性直屏，2800×1272，450ppi，60/90/120Hz，部分场景 144/165Hz",
       "--- 相机 ---": "",
-      "后置摄像头": "5000万主摄 索尼 IMX906（OIS）+ 800万超广角",
-      "前置摄像头": "1600万像素 ƒ/2.4",
+      "后置摄像头": "5000 万主摄 IMX906，f/1.8，24mm，OIS + 800 万超广角 f/2.2，16mm，112°，4K 120fps",
+      "前置摄像头": "1600 万像素，f/2.4，23mm，1080p 30fps",
       "--- 充电规格 ---": "",
-      "电池容量": "7800mAh 冰川电池（2×3900mAh，29.33Wh）",
+      "电池容量": "7800mAh，29.33Wh，额定 7620mAh",
       "有线快充": "120W 超级闪充",
       "PD协议": "18W",
       "PPS协议": "55W",
       "QC协议": "18W",
-      "UFCS": "120W",
+      "UFCS": "120W，第三方 44W",
+      "标配充电器": "含充电器和数据线",
       "--- 其他 ---": "",
-      "网络与连接": "5G双卡双待，NFC，红外遥控，超声波指纹，立体声双扬声器",
-      "尺寸": "163.41 × 77.04 × 8.32 mm",
+      "网络与连接": "双卡 5G，Wi-Fi 7，蓝牙 5.4，NFC，红外遥控",
+      "接口": "USB-C 2.0",
+      "定位": "双频北斗、双频 GPS、GLONASS、Galileo、QZSS、NavIC",
+      "扬声器": "立体声双扬声器",
+      "解锁方式": "超声波指纹",
+      "尺寸": "163.41 × 77.04 × 8.30 mm",
       "重量": "约 213g",
-      "防水防尘": "IP66/IP68/IP69/IP69K",
+      "防水防尘": "IP66、IP68、IP69、IP69K",
       "配色": "快银、闪白、竞黑",
       "出厂系统": "ColorOS 16"
     },
-    "price": "",
+    "price": "2599 元",
     "sources": [
       {
-        "name": "一加官网：Ace 6 参数",
+        "name": "一加规格参数",
         "url": "https://www.oneplus.com/cn/ace-6/specs",
-        "checkedAt": "2026-12-06"
+        "checkedAt": "2026-12-20"
       },
       {
-        "name": "百度百科：一加 Ace 6 规格",
-        "url": "https://baike.baidu.com/item/%E4%B8%80%E5%8A%A0%20Ace%206/68248009",
-        "checkedAt": "2026-12-06"
-      },
-      {
-        "name": "一加社区：Ace 6 配色公布",
-        "url": "https://bbs.oneplus.com/thread/1974496439169974273",
-        "checkedAt": "2026-12-06"
+        "name": "发布配置与价格",
+        "url": "https://www.ithome.com/0/892/735.htm",
+        "checkedAt": "2026-12-20"
       }
     ],
     "release_date": "2025-10-27",
-    "notes": "冰河散热系统；支持 165Hz 超高帧游戏生态。"
+    "reviews": [
+      {
+        "title": "「小白」一加 Ace 6中端新旗舰：7800mAh+165Hz！",
+        "url": "https://www.bilibili.com/video/BV1Zos1zMEUw/",
+        "platform": "哔哩哔哩",
+        "author": "小白测评",
+        "publishedAt": "2025-10-27",
+        "cover": "https://i0.hdslb.com/bfs/archive/ae9fded7d214265be6549586dc7b742c8ca4dd30.jpg",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "referencePrice": {
+      "amount": 2599,
+      "currency": "CNY",
+      "variant": "12GB+256GB",
+      "kind": "首发价",
+      "observedAt": "2025-10-27",
+      "sourceUrl": "https://www.ithome.com/0/892/735.htm"
+    },
+    "image": "db/images/phones/一加Ace6.webp",
+    "model": "PLQ110"
+  },
+  {
+    "id": "honor-win2",
+    "processor_id": "sd8-elite-extreme-gen6",
+    "category": "手机",
+    "name": "荣耀 WIN2",
+    "brand": "荣耀 HONOR",
+    "release_date": "2026-10-21",
+    "tags": [
+      "第六代骁龙8超级至尊版",
+      "185Hz OLED",
+      "10100mAh",
+      "100W",
+      "80W 无线充",
+      "双风扇"
+    ],
+    "price": "5499 元",
+    "referencePrice": {
+      "amount": 5499,
+      "currency": "CNY",
+      "variant": "12GB+256GB",
+      "kind": "首发价",
+      "observedAt": "2026-10-21",
+      "sourceUrl": "https://www.ithome.com/0/101/5878.htm"
+    },
+    "specs": {
+      "处理器": "第六代骁龙8超级至尊版",
+      "--- 存储与屏幕 ---": "",
+      "内存/存储": "12GB+256GB、12GB+512GB、16GB+256GB、16GB+512GB、16GB+1TB，LPDDR5X Ultra，UFS 4.1",
+      "屏幕": "6.89″ OLED，3104×1440，185Hz，10.7 亿色，DCI-P3，全局峰值 2000nit，5920Hz PWM 调光",
+      "--- 相机 ---": "",
+      "后置摄像头": "2 亿像素，1/1.4″，f/1.9，OIS + 1200 万超广角 f/2.2，4K 60fps，30 倍数码变焦",
+      "前置摄像头": "5000 万像素，f/2.0，90°，4K 视频",
+      "--- 充电规格 ---": "",
+      "电池容量": "10100mAh，额定 9850mAh",
+      "有线快充": "100W 超级快充，20V/5A",
+      "无线快充": "80W 超级快充",
+      "反向充电": "有线 27W，支持无线反充",
+      "标配充电器": "HONOR SuperCharge",
+      "--- 其他 ---": "",
+      "网络与连接": "双卡 5G-A，Wi-Fi 7，蓝牙 6.3，NFC，红外遥控",
+      "接口": "USB-C 3.2，支持有线投屏",
+      "定位": "四频北斗、双频 GPS、GLONASS、三频 Galileo、QZSS、NavIC",
+      "传感器": "重力、红外、陀螺仪、指南针、环境光、接近、加速度",
+      "解锁方式": "3D 超声波指纹，2D 人脸识别",
+      "散热": "双风扇主动散热，风量 1.19CFM",
+      "尺寸": "163 × 78 × 8.5 mm",
+      "重量": "约 237g",
+      "防水防尘": "IP68、IP69、IP69K",
+      "配色": "红蓝 Buff、快开黑、指定赢",
+      "出厂系统": "MagicOS 11，Android 17",
+      "材质": "雾面金属中框"
+    },
+    "sources": [
+      {
+        "name": "荣耀规格参数",
+        "url": "https://www.honor.com/cn/phones/honor-win2/spec/",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "发布配置与价格",
+        "url": "https://www.ithome.com/0/101/5878.htm",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "reviews": [
+      {
+        "title": "荣耀WIN2&荣耀WIN RT2全面测评：双风扇和大电池配置，续航性能赢两次？",
+        "url": "https://www.bilibili.com/video/BV13snq65EcW/",
+        "platform": "哔哩哔哩",
+        "author": "WHYLAB",
+        "publishedAt": "2026-10-21",
+        "cover": "https://i0.hdslb.com/bfs/archive/4a4d0e9efd503a8cbe381d55154ca208182face8.jpg",
+        "scope": "WIN2 与 WIN RT2 性能、续航对比",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "title": "2K 185Hz+双风扇散热有多夯？荣耀WIN2系列首发体验【新评科技】",
+        "url": "https://www.bilibili.com/video/BV1wFnv6XEuY/",
+        "platform": "哔哩哔哩",
+        "author": "新评科技",
+        "publishedAt": "2026-10-21",
+        "cover": "https://i2.hdslb.com/bfs/archive/c2f4a779bbfe15df0a808d5d659e268c352e491d.jpg",
+        "scope": "WIN2 系列屏幕与散热体验",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "purchaseLinks": [
+      {
+        "platform": "荣耀商城",
+        "url": "https://www.honor.com/cn/shop/product/10086249682976.html",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/phones/荣耀WIN2.webp"
+  },
+  {
+    "id": "honor-win-rt2",
+    "processor_id": "sd8elite5",
+    "category": "手机",
+    "name": "荣耀 WIN RT2",
+    "brand": "荣耀 HONOR",
+    "release_date": "2026-10-21",
+    "tags": [
+      "第五代骁龙8至尊版",
+      "185Hz OLED",
+      "12070mAh",
+      "90W",
+      "双风扇"
+    ],
+    "price": "4199 元 首销",
+    "referencePrice": {
+      "amount": 4199,
+      "currency": "CNY",
+      "variant": "12GB+256GB",
+      "kind": "首销价",
+      "observedAt": "2026-10-21",
+      "sourceUrl": "https://m.ithome.com/html/1015880.htm"
+    },
+    "specs": {
+      "处理器": "第五代骁龙8至尊版",
+      "--- 存储与屏幕 ---": "",
+      "内存/存储": "12GB+256GB、12GB+512GB、16GB+256GB、16GB+512GB，LPDDR5X，UFS 4.1",
+      "屏幕": "6.89″ OLED，3104×1440，185Hz，10.7 亿色，DCI-P3，全局峰值 2000nit，5920Hz PWM 调光",
+      "--- 相机 ---": "",
+      "后置摄像头": "2 亿像素，1/1.55″，f/1.9，OIS + 1200 万超广角 f/2.2，4K 60fps，30 倍数码变焦",
+      "前置摄像头": "5000 万像素，f/2.0，90°，4K 视频",
+      "--- 充电规格 ---": "",
+      "电池容量": "12070mAh，额定 11790mAh",
+      "有线快充": "90W 超级快充，20V/4.5A",
+      "反向充电": "有线 27W",
+      "标配充电器": "HONOR SuperCharge",
+      "--- 其他 ---": "",
+      "网络与连接": "双卡 5G-A，Wi-Fi 7，蓝牙 6.0，NFC，红外遥控",
+      "接口": "USB-C 2.0",
+      "定位": "四频北斗、双频 GPS、GLONASS、三频 Galileo、QZSS、NavIC",
+      "传感器": "重力、红外、陀螺仪、指南针、环境光、接近、加速度",
+      "解锁方式": "3D 超声波指纹，2D 人脸识别",
+      "散热": "双风扇主动散热，风量 1.19CFM",
+      "尺寸": "163 × 78 × 8.5 mm",
+      "重量": "约 238g",
+      "防水防尘": "IP68、IP69、IP69K",
+      "配色": "红蓝 Buff、快开黑、指定赢",
+      "出厂系统": "MagicOS 11，Android 17",
+      "材质": "雾面金属中框"
+    },
+    "sources": [
+      {
+        "name": "荣耀规格参数",
+        "url": "https://www.honor.com/cn/phones/honor-win-rt2/spec/",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "发布配置与价格",
+        "url": "https://m.ithome.com/html/1015880.htm",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "reviews": [
+      {
+        "title": "荣耀WIN2&荣耀WIN RT2全面测评：双风扇和大电池配置，续航性能赢两次？",
+        "url": "https://www.bilibili.com/video/BV13snq65EcW/",
+        "platform": "哔哩哔哩",
+        "author": "WHYLAB",
+        "publishedAt": "2026-10-21",
+        "cover": "https://i0.hdslb.com/bfs/archive/4a4d0e9efd503a8cbe381d55154ca208182face8.jpg",
+        "scope": "WIN2 与 WIN RT2 性能、续航对比",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "title": "「小白」荣耀WIN2系列体验：两颗风扇！12070mAh电池！",
+        "url": "https://www.bilibili.com/video/BV1vFnB6JEje/",
+        "platform": "哔哩哔哩",
+        "author": "小白测评",
+        "publishedAt": "2026-10-21",
+        "cover": "https://i1.hdslb.com/bfs/archive/ce8b2b1f860cbf53590a90392fec6e5c6d85be5b.jpg",
+        "scope": "WIN2 系列散热与续航体验",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "purchaseLinks": [
+      {
+        "platform": "荣耀商城",
+        "url": "https://www.honor.com/cn/shop/product/10086713333114.html",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/phones/荣耀WINRT2.webp"
+  },
+  {
+    "id": "honor-win-turbo2",
+    "processor_id": "sd8sgen4",
+    "category": "手机",
+    "name": "荣耀 WIN Turbo2",
+    "brand": "荣耀 HONOR",
+    "release_date": "2026-10-21",
+    "tags": [
+      "第四代骁龙8s",
+      "185Hz OLED",
+      "12070mAh",
+      "90W",
+      "IP69K"
+    ],
+    "price": "3199 元",
+    "referencePrice": {
+      "amount": 3199,
+      "currency": "CNY",
+      "variant": "8GB+256GB",
+      "kind": "首发价",
+      "observedAt": "2026-10-21",
+      "sourceUrl": "https://www.ithome.com/1/015/883.htm"
+    },
+    "specs": {
+      "处理器": "第四代骁龙8s",
+      "--- 存储与屏幕 ---": "",
+      "内存/存储": "8GB+256GB、12GB+256GB、12GB+512GB、16GB+256GB、16GB+512GB",
+      "屏幕": "6.89″ OLED，3104×1440，185Hz，10.7 亿色，DCI-P3，全局峰值 2000nit，5920Hz PWM 调光",
+      "--- 相机 ---": "",
+      "后置摄像头": "5000 万像素，1/2″，f/1.9，OIS + 1200 万超广角 f/2.2，4K 60fps，20 倍数码变焦",
+      "前置摄像头": "5000 万像素，f/2.0，90°，4K 视频",
+      "--- 充电规格 ---": "",
+      "电池容量": "12070mAh，额定 11790mAh",
+      "有线快充": "90W 超级快充，20V/4.5A",
+      "反向充电": "有线 27W",
+      "标配充电器": "HONOR SuperCharge",
+      "--- 其他 ---": "",
+      "网络与连接": "双卡 5G-A，Wi-Fi 7，蓝牙 6.0，NFC，红外遥控",
+      "接口": "USB-C 2.0",
+      "定位": "四频北斗、双频 GPS、GLONASS、三频 Galileo、QZSS、NavIC",
+      "传感器": "重力、红外、陀螺仪、指南针、环境光、接近、加速度",
+      "解锁方式": "3D 超声波指纹，2D 人脸识别",
+      "尺寸": "163 × 78 × 8.5 mm",
+      "重量": "约 235g",
+      "防水防尘": "IP68、IP69、IP69K",
+      "配色": "红蓝 Buff、快开黑、指定赢",
+      "出厂系统": "MagicOS 11，Android 17"
+    },
+    "sources": [
+      {
+        "name": "荣耀规格参数",
+        "url": "https://www.honor.com/cn/phones/honor-win-turbo2/spec/",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "发布配置与价格",
+        "url": "https://www.ithome.com/1/015/883.htm",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "reviews": [
+      {
+        "title": "荣耀win turbo2上手评测",
+        "url": "https://www.bilibili.com/video/BV1NNHK6DEXb/",
+        "platform": "哔哩哔哩",
+        "author": "评分君",
+        "publishedAt": "2026-10-24",
+        "cover": "https://i1.hdslb.com/bfs/archive/03d609bca22c3ff41a9e7e5b7310b5682b270509.jpg",
+        "scope": "实机上手",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "purchaseLinks": [
+      {
+        "platform": "荣耀商城",
+        "url": "https://www.honor.com/cn/shop/product/10086395731257.html",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/phones/荣耀WINTurbo2.webp"
+  },
+  {
+    "id": "oneplus-ace-7",
+    "processor_id": "sd8elite5",
+    "category": "手机",
+    "name": "一加 Ace 7",
+    "brand": "一加 OnePlus",
+    "release_date": "2026-10-29",
+    "tags": [
+      "第五代骁龙8至尊版 V Series",
+      "185Hz",
+      "9000mAh",
+      "100W",
+      "双路风冷"
+    ],
+    "price": "4399 元",
+    "referencePrice": {
+      "amount": 4399,
+      "currency": "CNY",
+      "variant": "12GB+256GB",
+      "kind": "首发价",
+      "observedAt": "2026-10-29",
+      "sourceUrl": "https://www.ithome.com/1/019/744.htm"
+    },
+    "specs": {
+      "处理器": "第五代骁龙8至尊版 V Series",
+      "--- 存储与屏幕 ---": "",
+      "内存/存储": "12GB+256GB、12GB+512GB、16GB+256GB、16GB+512GB，LPDDR5X Ultra，UFS 4.1",
+      "屏幕": "6.78″ 直屏，2772×1272，450ppi，1–165Hz，部分游戏 185Hz，10bit，全局激发 2000nit",
+      "--- 相机 ---": "",
+      "后置摄像头": "2 亿主摄 f/1.8，23mm，OIS + 800 万超广角 f/2.2，16mm，112°，8K 30fps、4K 120fps",
+      "前置摄像头": "1600 万像素，f/2.4，23mm，1080p 30fps",
+      "--- 充电规格 ---": "",
+      "电池容量": "9000mAh，33.57Wh，额定 8775mAh",
+      "有线快充": "100W 超级闪充",
+      "PD协议": "18W",
+      "PPS协议": "55W",
+      "QC协议": "18W",
+      "UFCS": "100W，第三方 44W",
+      "标配充电器": "含充电器和数据线",
+      "--- 其他 ---": "",
+      "网络与连接": "双卡 5G，Wi-Fi 7，蓝牙 5.4，NFC，红外遥控",
+      "接口": "USB-C 2.0",
+      "定位": "三频北斗、三频 GPS、GLONASS、Galileo、QZSS",
+      "扬声器": "立体声双扬声器",
+      "传感器": "接近、环境光、色温、电子罗盘、加速度、陀螺仪",
+      "解锁方式": "屏下超声波指纹",
+      "散热": "双路冰河风冷",
+      "尺寸": "162.30 × 77.37 × 8.50 mm，淬火厚 8.59 mm",
+      "重量": "约 217g，淬火 223g",
+      "防水防尘": "IP66、IP68、IP69、IP69K",
+      "配色": "淬火、极夜黑、流光白",
+      "出厂系统": "ColorOS 17",
+      "材质": "铝合金中框，淬火为玻璃后盖，另两色为玻纤后盖",
+      "振动马达": "X 轴线性马达"
+    },
+    "sources": [
+      {
+        "name": "一加规格参数",
+        "url": "https://www.oneplus.com/cn/ace-7/specs",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "发布配置与价格",
+        "url": "https://www.ithome.com/1/019/744.htm",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "OPPO 商城进网型号",
+        "url": "https://www.opposhop.cn/cn/web/products/56786.html",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "reviews": [
+      {
+        "title": "「小白」一加Ace 7系列全面体验：双路风冷 性能跨代？",
+        "url": "https://www.bilibili.com/video/BV1j2sZ6WE3G/",
+        "platform": "哔哩哔哩",
+        "author": "小白测评",
+        "publishedAt": "2026-10-29",
+        "cover": "https://i2.hdslb.com/bfs/archive/8eecb7a3522cd0d0b2f76519fec690b5bdea8738.jpg",
+        "scope": "Ace 7 系列性能与风冷体验",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/phones/一加Ace7.webp",
+    "model": "PYF110",
+    "purchaseLinks": [
+      {
+        "platform": "OPPO 商城",
+        "url": "https://www.opposhop.cn/cn/web/products/56786.html",
+        "checkedAt": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "oneplus-ace-7-pro",
+    "processor_id": "sd8elite5",
+    "category": "手机",
+    "name": "一加 Ace 7 Pro",
+    "brand": "一加 OnePlus",
+    "release_date": "2026-10-29",
+    "tags": [
+      "第五代骁龙8至尊版",
+      "185Hz",
+      "9000mAh",
+      "100W",
+      "双路风冷",
+      "3.5 倍光学变焦"
+    ],
+    "price": "4799 元",
+    "referencePrice": {
+      "amount": 4799,
+      "currency": "CNY",
+      "variant": "12GB+256GB",
+      "kind": "首发价",
+      "observedAt": "2026-10-29",
+      "sourceUrl": "https://www.ithome.com/1/019/744.htm"
+    },
+    "specs": {
+      "处理器": "第五代骁龙8至尊版",
+      "--- 存储与屏幕 ---": "",
+      "内存/存储": "12GB+256GB、12GB+512GB、16GB+256GB、16GB+512GB、16GB+1TB，LPDDR5X Ultra，UFS 4.1",
+      "屏幕": "6.78″ 直屏，2772×1272，450ppi，1–165Hz，部分游戏 185Hz，10bit，全局激发 2000nit",
+      "--- 相机 ---": "",
+      "后置摄像头": "2 亿主摄 f/1.8，23mm，OIS + 5000 万长焦 f/2.8，80mm，OIS，3.5 倍光学变焦，8K 30fps、4K 120fps",
+      "前置摄像头": "1600 万像素，f/2.4，23mm，1080p 30fps",
+      "--- 充电规格 ---": "",
+      "电池容量": "9000mAh，33.57Wh，额定 8775mAh",
+      "有线快充": "100W 超级闪充",
+      "PD协议": "18W",
+      "PPS协议": "55W",
+      "QC协议": "18W",
+      "UFCS": "100W，第三方 44W",
+      "标配充电器": "含充电器和数据线",
+      "--- 其他 ---": "",
+      "网络与连接": "双卡 5G，Wi-Fi 7，蓝牙 5.4，NFC，红外遥控",
+      "接口": "USB-C 2.0",
+      "定位": "三频北斗、三频 GPS、GLONASS、Galileo、QZSS",
+      "扬声器": "立体声双扬声器",
+      "传感器": "接近、环境光、色温、电子罗盘、加速度、陀螺仪",
+      "解锁方式": "屏下超声波指纹",
+      "散热": "双路冰河风冷",
+      "尺寸": "162.30 × 77.37 × 8.50 mm，破风厚 8.59 mm",
+      "重量": "约 218g，破风 225g",
+      "防水防尘": "IP66、IP68、IP69、IP69K",
+      "配色": "破风、流光白、极夜黑",
+      "出厂系统": "ColorOS 17",
+      "材质": "铝合金中框，破风为玻璃后盖，另两色为玻纤后盖",
+      "振动马达": "X 轴线性马达"
+    },
+    "sources": [
+      {
+        "name": "一加规格参数",
+        "url": "https://www.oneplus.com/cn/ace-7-pro/specs",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "发布配置与价格",
+        "url": "https://www.ithome.com/1/019/744.htm",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "OPPO 商城进网型号",
+        "url": "https://www.opposhop.cn/cn/web/products/56775.html",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "reviews": [
+      {
+        "title": "「小白」一加Ace 7系列全面体验：双路风冷 性能跨代？",
+        "url": "https://www.bilibili.com/video/BV1j2sZ6WE3G/",
+        "platform": "哔哩哔哩",
+        "author": "小白测评",
+        "publishedAt": "2026-10-29",
+        "cover": "https://i2.hdslb.com/bfs/archive/8eecb7a3522cd0d0b2f76519fec690b5bdea8738.jpg",
+        "scope": "Ace 7 系列性能与风冷体验",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "title": "「小白」一加 Ace 7 Pro 性能前瞻：比8EE6还猛？",
+        "url": "https://www.bilibili.com/video/BV1yknz6zEyo/",
+        "platform": "哔哩哔哩",
+        "author": "小白测评",
+        "publishedAt": "2026-10-22",
+        "cover": "https://i0.hdslb.com/bfs/archive/155de678cd9cd44ec28ee0db69a9feece7d28374.jpg",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/phones/一加Ace7Pro.webp",
+    "model": "PMS110",
+    "purchaseLinks": [
+      {
+        "platform": "OPPO 商城",
+        "url": "https://www.opposhop.cn/cn/web/products/56775.html",
+        "checkedAt": "2026-12-20"
+      }
+    ]
+  },
+  {
+    "id": "oneplus-turbo-7",
+    "processor_id": "dimensity-7550-super",
+    "category": "手机",
+    "name": "一加 Turbo 7",
+    "brand": "一加 OnePlus",
+    "model": "PYN110",
+    "release_date": "2026-12-17",
+    "tags": [
+      "天玑7550 SUPER",
+      "165Hz",
+      "10000mAh",
+      "80W"
+    ],
+    "price": "2999 元",
+    "referencePrice": {
+      "amount": 2999,
+      "currency": "CNY",
+      "variant": "8GB+256GB",
+      "kind": "首发价",
+      "observedAt": "2026-12-17",
+      "sourceUrl": "https://www.ithome.com/1/043/721.htm"
+    },
+    "specs": {
+      "处理器": "天玑7550 SUPER",
+      "--- 存储与屏幕 ---": "",
+      "内存/存储": "8GB+256GB、12GB+256GB、12GB+512GB，LPDDR5X，UFS 3.1",
+      "屏幕": "6.78″ 直屏，2772×1272，450ppi，60/90/120Hz，部分场景 144/165Hz，10bit，全局激发 1800nit",
+      "--- 相机 ---": "",
+      "后置摄像头": "5000 万主摄 f/1.8，26mm，OIS + 800 万超广角 f/2.2，16mm，112°，4K 30fps",
+      "前置摄像头": "1600 万像素，f/2.4，23mm，1080p 30fps",
+      "--- 充电规格 ---": "",
+      "电池容量": "10000mAh，37.20Wh，额定 9700mAh",
+      "有线快充": "80W 超级闪充",
+      "PD协议": "13.5W",
+      "PPS协议": "55W",
+      "QC协议": "13.5W",
+      "UFCS": "80W，第三方 44W",
+      "标配充电器": "含充电器和数据线",
+      "--- 其他 ---": "",
+      "网络与连接": "双卡 5G，Wi-Fi 6，蓝牙 5.4，NFC，红外遥控",
+      "接口": "USB-C 2.0",
+      "定位": "双频北斗、双频 GPS、GLONASS、Galileo、QZSS、NavIC",
+      "扬声器": "立体声双扬声器",
+      "传感器": "接近、环境光、色温、电子罗盘、加速度、陀螺仪",
+      "解锁方式": "屏下光学指纹",
+      "尺寸": "162.80 × 77.70 mm，乘风蓝厚 8.79 mm，极速黑厚 8.89 mm",
+      "重量": "极速黑约 220g，乘风蓝约 221g",
+      "防水防尘": "IP66、IP68、IP69、IP69K",
+      "配色": "极速黑、乘风蓝",
+      "出厂系统": "ColorOS 17",
+      "振动马达": "X 轴线性马达"
+    },
+    "sources": [
+      {
+        "name": "一加规格参数",
+        "url": "https://www.oneplus.com/cn/turbo-7/specs",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "发布配置与价格",
+        "url": "https://www.ithome.com/1/043/721.htm",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "reviews": [
+      {
+        "title": "标准版也能开165超帧？一加Turbo7开箱评测",
+        "url": "https://www.bilibili.com/video/BV158mZzRE5X/",
+        "platform": "哔哩哔哩",
+        "author": "机械BOY",
+        "publishedAt": "2026-12-17",
+        "cover": "https://i1.hdslb.com/bfs/archive/928f9a074659ccc8a8b50c163577028981ed03e2.jpg",
+        "scope": "标准版开箱与游戏测试",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "title": "【大家测】预售2649元起 一加 Turbo 7/Turbo 7 Pro全系列开箱体验",
+        "url": "https://www.bilibili.com/video/BV1vTmfzbExT/",
+        "platform": "哔哩哔哩",
+        "author": "大家测",
+        "publishedAt": "2026-12-17",
+        "cover": "https://i2.hdslb.com/bfs/archive/379d121e5615e5b3405aed91092dcad3891ac475.jpg",
+        "scope": "Turbo 7、Turbo 7 Pro 开箱对比",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/phones/一加Turbo7.webp"
+  },
+  {
+    "id": "oneplus-turbo-7-pro",
+    "processor_id": "sd8g5",
+    "category": "手机",
+    "name": "一加 Turbo 7 Pro",
+    "brand": "一加 OnePlus",
+    "model": "PYP110",
+    "release_date": "2026-12-17",
+    "tags": [
+      "第五代骁龙8",
+      "185Hz",
+      "9000mAh",
+      "100W"
+    ],
+    "price": "4299 元",
+    "referencePrice": {
+      "amount": 4299,
+      "currency": "CNY",
+      "variant": "12GB+256GB",
+      "kind": "首发价",
+      "observedAt": "2026-12-17",
+      "sourceUrl": "https://www.ithome.com/1/043/720.htm"
+    },
+    "specs": {
+      "处理器": "第五代骁龙8",
+      "--- 存储与屏幕 ---": "",
+      "内存/存储": "12GB+256GB、12GB+512GB、16GB+256GB、16GB+512GB，LPDDR5X，UFS 4.1",
+      "屏幕": "6.78″ 直屏，2772×1272，450ppi，1–165Hz，部分游戏 185Hz，10bit，全局激发 2000nit",
+      "--- 相机 ---": "",
+      "后置摄像头": "2 亿主摄 f/1.8，23mm，OIS + 800 万超广角 f/2.2，16mm，112°，4K 120fps",
+      "前置摄像头": "1600 万像素，f/2.4，23mm，1080p 30fps",
+      "--- 充电规格 ---": "",
+      "电池容量": "9000mAh，33.57Wh，额定 8775mAh",
+      "有线快充": "100W 超级闪充",
+      "PD协议": "13.5W",
+      "PPS协议": "55W",
+      "QC协议": "13.5W",
+      "UFCS": "100W，第三方 44W",
+      "标配充电器": "含充电器和数据线",
+      "--- 其他 ---": "",
+      "网络与连接": "双卡 5G，Wi-Fi 7，蓝牙 6.0，NFC，红外遥控",
+      "接口": "USB-C 2.0",
+      "定位": "四频北斗、三频 GPS、GLONASS、Galileo、QZSS",
+      "扬声器": "立体声双扬声器",
+      "传感器": "接近、环境光、色温、电子罗盘、加速度、陀螺仪、霍尔",
+      "解锁方式": "屏下超声波指纹",
+      "散热": "标配风神战甲外置风扇，触点供电",
+      "尺寸": "162.40 × 77.40 × 8.50 mm，决胜紫厚 8.59 mm",
+      "重量": "约 217g，决胜紫 223g",
+      "防水防尘": "IP66、IP68、IP69、IP69K",
+      "配色": "决胜紫、曜影灰、追光白",
+      "出厂系统": "ColorOS 17",
+      "材质": "铝合金中框，决胜紫为玻璃后盖，另两色为玻纤后盖",
+      "振动马达": "X 轴线性马达"
+    },
+    "sources": [
+      {
+        "name": "一加规格参数",
+        "url": "https://www.oneplus.com/cn/turbo-7-pro/specs",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "发布配置与价格",
+        "url": "https://www.ithome.com/1/043/720.htm",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "reviews": [
+      {
+        "title": "一加 Turbo 7 Pro自带的散热风扇真的有用吗？实测表现到底如何？",
+        "url": "https://www.bilibili.com/video/BV1cXU8zFE2d/",
+        "platform": "哔哩哔哩",
+        "author": "一木大叔_",
+        "publishedAt": "2026-12-18",
+        "cover": "https://i0.hdslb.com/bfs/archive/f9bc9f60f7ad16481792ff796afba3897be91a76.jpg",
+        "scope": "风神战甲散热测试",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "title": "【大家测】预售2649元起 一加 Turbo 7/Turbo 7 Pro全系列开箱体验",
+        "url": "https://www.bilibili.com/video/BV1vTmfzbExT/",
+        "platform": "哔哩哔哩",
+        "author": "大家测",
+        "publishedAt": "2026-12-17",
+        "cover": "https://i2.hdslb.com/bfs/archive/379d121e5615e5b3405aed91092dcad3891ac475.jpg",
+        "scope": "Turbo 7、Turbo 7 Pro 开箱对比",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/phones/一加Turbo7Pro.webp"
+  },
+  {
+    "id": "huawei-enjoy-100",
+    "processor_id": "kirin-8000s",
+    "category": "手机",
+    "name": "华为 畅享 100",
+    "brand": "华为 Huawei",
+    "release_date": "2026-10-28",
+    "tags": [
+      "麒麟8000S",
+      "6100mAh",
+      "40W",
+      "90Hz LCD",
+      "HarmonyOS 7"
+    ],
+    "price": "1399 元",
+    "referencePrice": {
+      "amount": 1399,
+      "currency": "CNY",
+      "variant": "128GB",
+      "kind": "首发价",
+      "observedAt": "2026-10-28",
+      "sourceUrl": "https://www.ithome.com/0/101/8922.htm"
+    },
+    "specs": {
+      "处理器": "麒麟8000S",
+      "--- 存储与屏幕 ---": "",
+      "内存/存储": "128GB、256GB",
+      "屏幕": "6.56″ LCD，1612×720，90Hz，180Hz 触控采样",
+      "--- 相机 ---": "",
+      "后置摄像头": "1300 万像素，f/1.8，10 倍数码变焦，2416×1080 视频",
+      "前置摄像头": "800 万像素，f/2.0，2416×1080 视频",
+      "--- 充电规格 ---": "",
+      "电池容量": "6100mAh，额定 6000mAh",
+      "有线快充": "40W 华为超级快充 Turbo，10V/4A",
+      "标配充电器": "40W",
+      "--- 其他 ---": "",
+      "网络与连接": "双频 Wi-Fi 7，蓝牙 6.0，星闪 E1.0，LDAC、L2HC",
+      "接口": "USB-C 2.0",
+      "定位": "北斗、GPS、GLONASS、Galileo、QZSS",
+      "解锁方式": "侧边指纹",
+      "尺寸": "163.84 × 75.23 × 8.98 mm",
+      "重量": "约 204g",
+      "配色": "丹霞橙、冰川白、幻夜黑",
+      "出厂系统": "HarmonyOS 7"
+    },
+    "sources": [
+      {
+        "name": "华为规格参数",
+        "url": "https://consumer.huawei.com/cn/phones/changxiang-100/specs/",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "华为产品介绍",
+        "url": "https://consumer.huawei.com/cn/phones/changxiang-100/",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "发布配置与价格",
+        "url": "https://www.ithome.com/0/101/8922.htm",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "reviews": [
+      {
+        "title": "华为畅享100首发开箱！",
+        "url": "https://www.bilibili.com/video/BV1Pin26oEgy/",
+        "platform": "哔哩哔哩",
+        "author": "FoReMyCaL",
+        "publishedAt": "2026-10-23",
+        "cover": "https://i0.hdslb.com/bfs/archive/7f12f7adf9a13df9890fe9769a8a6ea1c6c8c6a0.jpg",
+        "scope": "标准版开箱",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "title": "【大家测】新品抢先看！华为畅享100全系列开箱 | 华为畅享100、100 Pro、100 Pro Max",
+        "url": "https://www.bilibili.com/video/BV1PCHw6MEg1/",
+        "platform": "哔哩哔哩",
+        "author": "大家测",
+        "publishedAt": "2026-10-24",
+        "cover": "https://i2.hdslb.com/bfs/archive/cdfefd7fc773a210f505a629774270834a3effff.jpg",
+        "scope": "畅享 100、100 Pro、100 Pro Max 开箱",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/phones/华为畅享100.webp"
+  },
+  {
+    "id": "huawei-enjoy-100-pro",
+    "processor_id": "kirin-8020a",
+    "category": "手机",
+    "name": "华为 畅享 100 Pro",
+    "brand": "华为 Huawei",
+    "release_date": "2026-10-28",
+    "tags": [
+      "麒麟8020A",
+      "6100mAh",
+      "40W",
+      "120Hz OLED",
+      "HarmonyOS 7"
+    ],
+    "price": "1799 元",
+    "referencePrice": {
+      "amount": 1799,
+      "currency": "CNY",
+      "variant": "128GB",
+      "kind": "首发价",
+      "observedAt": "2026-10-28",
+      "sourceUrl": "https://www.ithome.com/1/018/920.htm"
+    },
+    "specs": {
+      "处理器": "麒麟8020A",
+      "--- 存储与屏幕 ---": "",
+      "内存/存储": "128GB、256GB、512GB",
+      "屏幕": "6.7″ OLED，2412×1080，120Hz，2160Hz PWM 调光，300Hz 触控采样",
+      "--- 相机 ---": "",
+      "后置摄像头": "5000 万像素，f/1.8，RYYB，10 倍数码变焦，4K 视频",
+      "前置摄像头": "3200 万像素，f/2.2，4K 视频",
+      "--- 充电规格 ---": "",
+      "电池容量": "6100mAh，额定 6000mAh",
+      "有线快充": "40W 华为超级快充 Turbo，10V/4A",
+      "标配充电器": "40W",
+      "--- 其他 ---": "",
+      "网络与连接": "双频 Wi-Fi 7，蓝牙 6.0，星闪 E1.0，NFC，红外，LDAC、L2HC",
+      "接口": "USB-C 2.0",
+      "定位": "北斗、GPS、GLONASS、Galileo、QZSS",
+      "解锁方式": "侧边指纹",
+      "尺寸": "161.4 × 74.8 × 7.9 mm",
+      "重量": "约 192g",
+      "配色": "雀翎蓝、羽砂紫、羽砂白、幻夜黑",
+      "出厂系统": "HarmonyOS 7"
+    },
+    "sources": [
+      {
+        "name": "华为规格参数",
+        "url": "https://consumer.huawei.com/cn/phones/changxiang-100-pro/specs/",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "发布配置与价格",
+        "url": "https://www.ithome.com/1/018/920.htm",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "reviews": [
+      {
+        "title": "首发麒麟8020A，华为畅享100Pro超细开箱体验，昆仑玻璃+WiFi7+星闪+红外+NFC，畅享也是好起来了",
+        "url": "https://www.bilibili.com/video/BV1Sant62Ez9/",
+        "platform": "哔哩哔哩",
+        "author": "别龙马吃牛内面",
+        "publishedAt": "2026-10-23",
+        "cover": "https://i0.hdslb.com/bfs/archive/8303906e012561a1fea2bd2cde49b0b21baf44a8.jpg",
+        "scope": "Pro 版开箱与功能体验",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "title": "【大家测】新品抢先看！华为畅享100全系列开箱 | 华为畅享100、100 Pro、100 Pro Max",
+        "url": "https://www.bilibili.com/video/BV1PCHw6MEg1/",
+        "platform": "哔哩哔哩",
+        "author": "大家测",
+        "publishedAt": "2026-10-24",
+        "cover": "https://i2.hdslb.com/bfs/archive/cdfefd7fc773a210f505a629774270834a3effff.jpg",
+        "scope": "畅享 100、100 Pro、100 Pro Max 开箱",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/phones/华为畅享100Pro.webp"
+  },
+  {
+    "id": "huawei-enjoy-100-pro-max",
+    "processor_id": "kirin-8020a",
+    "category": "手机",
+    "name": "华为 畅享 100 Pro Max",
+    "brand": "华为 Huawei",
+    "release_date": "2026-10-28",
+    "tags": [
+      "麒麟8020A / 8020",
+      "8800mAh",
+      "40W",
+      "120Hz OLED",
+      "HarmonyOS 7"
+    ],
+    "price": "1999 元",
+    "referencePrice": {
+      "amount": 1999,
+      "currency": "CNY",
+      "variant": "128GB",
+      "kind": "首发价",
+      "observedAt": "2026-10-28",
+      "sourceUrl": "https://www.ithome.com/1/018/919.htm"
+    },
+    "specs": {
+      "处理器": "麒麟8020A / 8020",
+      "芯片版本": "128GB、256GB 版搭载麒麟8020A，512GB 版搭载麒麟8020",
+      "--- 存储与屏幕 ---": "",
+      "内存/存储": "128GB、256GB、512GB",
+      "屏幕": "6.84″ OLED，2756×1272，120Hz，2160Hz PWM 调光，300Hz 触控采样",
+      "--- 相机 ---": "",
+      "后置摄像头": "5000 万像素，f/1.8，RYYB，10 倍数码变焦，4K 视频",
+      "前置摄像头": "800 万像素，f/2.0，4K 视频",
+      "--- 充电规格 ---": "",
+      "电池容量": "8800mAh，额定 8560mAh",
+      "有线快充": "40W 华为超级快充 Turbo，10V/4A",
+      "标配充电器": "40W",
+      "--- 其他 ---": "",
+      "网络与连接": "双频 Wi-Fi 7，蓝牙 6.0，星闪 E2.0，NFC，红外，LDAC、L2HC",
+      "接口": "USB-C 2.0",
+      "定位": "三频北斗、双频 GPS、GLONASS、双频 Galileo、双频 QZSS、NavIC",
+      "扬声器": "对称立体声",
+      "解锁方式": "侧边指纹",
+      "尺寸": "163.3 × 78 × 7.98 mm",
+      "重量": "约 228g",
+      "配色": "流沙金、蔚蓝海、雪域白、曜金黑",
+      "出厂系统": "HarmonyOS 7"
+    },
+    "sources": [
+      {
+        "name": "华为规格参数",
+        "url": "https://consumer.huawei.com/cn/phones/changxiang-100-pro-max/specs/",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "发布配置与价格",
+        "url": "https://www.ithome.com/1/018/919.htm",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "reviews": [
+      {
+        "title": "开箱华为畅享100ProMax",
+        "url": "https://www.bilibili.com/video/BV1BwUcz6EZ7/",
+        "platform": "哔哩哔哩",
+        "author": "梦叶餮",
+        "publishedAt": "2026-12-14",
+        "cover": "https://i0.hdslb.com/bfs/archive/0b0edce7766c6c4cacda2f78bd91971d1525d4cd.jpg",
+        "scope": "Pro Max 开箱",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "title": "【大家测】新品抢先看！华为畅享100全系列开箱 | 华为畅享100、100 Pro、100 Pro Max",
+        "url": "https://www.bilibili.com/video/BV1PCHw6MEg1/",
+        "platform": "哔哩哔哩",
+        "author": "大家测",
+        "publishedAt": "2026-10-24",
+        "cover": "https://i2.hdslb.com/bfs/archive/cdfefd7fc773a210f505a629774270834a3effff.jpg",
+        "scope": "畅享 100、100 Pro、100 Pro Max 开箱",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/phones/华为畅享100ProMax.webp"
+  },
+  {
+    "id": "huawei-pura-90-plus",
+    "processor_id": "kirin-9025",
+    "category": "手机",
+    "name": "华为 Pura 90 Plus",
+    "brand": "华为 Huawei",
+    "release_date": "2026-10-28",
+    "tags": [
+      "麒麟9025",
+      "1 英寸主摄",
+      "4 倍光学变焦",
+      "100W",
+      "80W 无线充",
+      "IP69"
+    ],
+    "price": "5499 元",
+    "referencePrice": {
+      "amount": 5499,
+      "currency": "CNY",
+      "variant": "12GB+256GB",
+      "kind": "首发价",
+      "observedAt": "2026-10-28",
+      "sourceUrl": "https://www.ithome.com/1/018/915.htm"
+    },
+    "specs": {
+      "处理器": "麒麟9025",
+      "--- 存储与屏幕 ---": "",
+      "内存/存储": "12GB+256GB、12GB+512GB、12GB+1TB",
+      "屏幕": "6.8″ LTPO OLED，2848×1276，460ppi，1–120Hz，10.7 亿色，P3，1440Hz PWM 调光，300Hz 触控采样",
+      "--- 相机 ---": "",
+      "后置摄像头": "5000 万主摄 1″，f/1.6–4.0，OIS + 4800 万微距长焦 f/2.1，OIS，4 倍光学变焦 + 4000 万超广角 f/2.2 + 150 万多光谱通道红枫原色摄像头",
+      "前置摄像头": "1300 万超广角，f/2.0，自动对焦，4K 视频",
+      "--- 充电规格 ---": "",
+      "电池容量": "5700mAh，额定 5580mAh",
+      "有线快充": "100W 华为超级快充，20V/5A",
+      "无线快充": "80W 华为无线超级快充",
+      "反向充电": "有线 18W，支持无线反充",
+      "标配充电器": "华为 SuperCharge",
+      "--- 其他 ---": "",
+      "网络与连接": "双 Nano-SIM，Wi-Fi 7，蓝牙 6.0，星闪 E2.0，NFC，红外，北斗卫星消息",
+      "接口": "USB-C 3.1 Gen 1",
+      "定位": "四频北斗、双频 GPS、GLONASS、Galileo、QZSS",
+      "扬声器": "立体声，HUAWEI Histen",
+      "解锁方式": "侧边指纹",
+      "尺寸": "163 × 76.1 × 8.3 mm",
+      "重量": "约 220g",
+      "防水防尘": "IP68，2 米静水 30 分钟，IP69",
+      "配色": "霞光紫、晨曦金、雪域白、曜石黑",
+      "出厂系统": "HarmonyOS 7",
+      "材质": "第二代昆仑玻璃"
+    },
+    "sources": [
+      {
+        "name": "华为规格参数",
+        "url": "https://consumer.huawei.com/cn/phones/pura90-plus/specs/",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "发布配置与价格",
+        "url": "https://www.ithome.com/1/018/915.htm",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "reviews": [
+      {
+        "title": "四千多起售价的华为Pura 90 Plus到底值不值得买？",
+        "url": "https://www.bilibili.com/video/BV1Mp1vz5EDT/",
+        "platform": "哔哩哔哩",
+        "author": "李大锤同学",
+        "publishedAt": "2026-12-01",
+        "cover": "https://i0.hdslb.com/bfs/archive/2118f7c38ea0061e32ec99ec086f9c7adb650699.jpg",
+        "scope": "影像与整机体验",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/phones/华为Pura90Plus.webp"
+  },
+  {
+    "id": "vivo-y600",
+    "processor_id": "dimensity-7300e",
+    "category": "手机",
+    "name": "vivo Y600",
+    "brand": "vivo",
+    "model": "V2607A",
+    "release_date": "2026-10-26",
+    "tags": [
+      "天玑7300e",
+      "10000mAh",
+      "44W",
+      "120Hz AMOLED",
+      "IP69"
+    ],
+    "price": "1999 元",
+    "referencePrice": {
+      "amount": 1999,
+      "currency": "CNY",
+      "variant": "6GB+128GB",
+      "kind": "建议零售价",
+      "observedAt": "2026-10-26",
+      "sourceUrl": "https://www.ithome.com/1/017/810.htm"
+    },
+    "specs": {
+      "处理器": "天玑7300e",
+      "--- 存储与屏幕 ---": "",
+      "内存/存储": "6GB+128GB、8GB+128GB、6GB+256GB、8GB+256GB，LPDDR4X，UFS 3.1",
+      "屏幕": "6.83″ AMOLED，2800×1260，120Hz，10.7 亿色，P3",
+      "--- 相机 ---": "",
+      "后置摄像头": "5000 万像素，f/1.8，自动对焦，10 倍数码变焦",
+      "前置摄像头": "800 万像素，f/2.05，固定对焦",
+      "--- 充电规格 ---": "",
+      "电池容量": "10000mAh，37.30Wh，额定 9800mAh",
+      "有线快充": "44W 闪充",
+      "反向充电": "OTG 有线反充",
+      "--- 其他 ---": "",
+      "网络与连接": "双卡 5G，双频 WLAN，蓝牙 5.4，NFC，红外遥控",
+      "接口": "USB-C 2.0",
+      "定位": "北斗、GPS、GLONASS、Galileo、QZSS",
+      "解锁方式": "屏下光学指纹",
+      "尺寸": "163.90 × 76.50 × 8.59 mm，钻石金厚 8.69 mm",
+      "重量": "224g，钻石金 225g",
+      "防水防尘": "IP68、IP69",
+      "配色": "宝石蓝、钻石金、曜石黑",
+      "出厂系统": "OriginOS 6"
+    },
+    "sources": [
+      {
+        "name": "vivo 规格参数",
+        "url": "https://www.vivo.com.cn/vivo/param/y600",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "发布配置与价格",
+        "url": "https://www.ithome.com/1/017/810.htm",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "reviews": [
+      {
+        "title": "vivo Y600 上手：10000mAh+7年耐用，两千档的三防续航怪兽",
+        "url": "https://www.bilibili.com/video/BV1oxHK6NE26/",
+        "platform": "哔哩哔哩",
+        "author": "太平洋科技网",
+        "publishedAt": "2026-10-26",
+        "cover": "https://i0.hdslb.com/bfs/archive/f7638b8091ad2348dcf03036762303afae4a22f2.jpg",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "title": "两千块买它?vivo Y600真机体验",
+        "url": "https://www.bilibili.com/video/BV1VtWT66EQ1/",
+        "platform": "哔哩哔哩",
+        "author": "镜才LensTal",
+        "publishedAt": "2026-11-10",
+        "cover": "https://i1.hdslb.com/bfs/archive/65f1c7546ba6e6c642c5ee3b25df8719a27e0d7c.jpg",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/phones/vivoY600.webp"
+  },
+  {
+    "id": "iqoo-neo12",
+    "processor_id": "sd8elite5",
+    "category": "手机",
+    "name": "iQOO Neo12",
+    "brand": "iQOO",
+    "model": "V2618A",
+    "release_date": "2026-10-28",
+    "tags": [
+      "第五代骁龙8至尊版",
+      "2K 185Hz",
+      "9000mAh",
+      "100W",
+      "主动风冷",
+      "IP69"
+    ],
+    "price": "4399 元",
+    "referencePrice": {
+      "amount": 4399,
+      "currency": "CNY",
+      "variant": "12GB+256GB",
+      "kind": "建议零售价",
+      "observedAt": "2026-10-28",
+      "sourceUrl": "https://www.ithome.com/1/019/165.htm"
+    },
+    "specs": {
+      "处理器": "第五代骁龙8至尊版，电竞芯片 Q3",
+      "--- 存储与屏幕 ---": "",
+      "内存/存储": "12GB+256GB、16GB+256GB、12GB+512GB、16GB+512GB、16GB+1TB，LPDDR5X Ultra，UFS 4.1",
+      "屏幕": "6.83″ AMOLED，3200×1440，185Hz，10.7 亿色，P3",
+      "--- 相机 ---": "",
+      "后置摄像头": "5000 万主摄 IMX921，f/1.88，OIS + 800 万超广角 f/2.2，20 倍数码变焦，8K 视频",
+      "前置摄像头": "1600 万像素，f/2.45，1080p 视频",
+      "--- 充电规格 ---": "",
+      "电池容量": "9000mAh，33.57Wh，额定 8820mAh",
+      "有线快充": "100W VFCP 闪充",
+      "反向充电": "OTG 有线反充",
+      "PD协议": "18W",
+      "PPS协议": "55W",
+      "QC协议": "HVDCP 18W",
+      "UFCS": "44W",
+      "标配充电器": "100W",
+      "--- 其他 ---": "",
+      "网络与连接": "双卡 5G 双通，Wi-Fi 7，蓝牙 5.4，NFC，红外遥控",
+      "接口": "USB-C 2.0",
+      "定位": "三频北斗、双频 GPS、GLONASS、Galileo、QZSS",
+      "扬声器": "对称双扬声器",
+      "解锁方式": "3D 超声波指纹",
+      "散热": "17mm 冰穹风扇，59 片扇叶，3D VC 均热板",
+      "尺寸": "163.42 × 75.89 × 8.50 mm，争锋厚 8.67 mm",
+      "重量": "疾影黑 225g，霜刃蓝 226g，争锋 229g",
+      "防水防尘": "IP68、IP69",
+      "配色": "疾影黑、霜刃蓝、争锋",
+      "出厂系统": "OriginOS 7，Android 17"
+    },
+    "sources": [
+      {
+        "name": "iQOO 规格参数",
+        "url": "https://www.vivo.com.cn/vivo/param/iqooneo12",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "iQOO 产品介绍",
+        "url": "https://www.vivo.com.cn/vivo/iqooneo12",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "发布配置与价格",
+        "url": "https://www.ithome.com/1/019/165.htm",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "reviews": [
+      {
+        "title": "「小白」iQOO Neo12 超高刷体验：超高刷和超清画质全都要？",
+        "url": "https://www.bilibili.com/video/BV1QMxj6wEfZ/",
+        "platform": "哔哩哔哩",
+        "author": "小白测评",
+        "publishedAt": "2026-10-28",
+        "cover": "https://i0.hdslb.com/bfs/archive/1a0cebf55ef7d793ea67c7f3071e4ea8e1dadb2b.jpg",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/phones/iQOONeo12.webp"
+  },
+  {
+    "id": "vivo-s70",
+    "processor_id": "dimensity-8450",
+    "category": "手机",
+    "name": "vivo S70",
+    "brand": "vivo",
+    "model": "V2637A",
+    "release_date": "2026-12-14",
+    "tags": [
+      "天玑8450 满血版",
+      "144Hz AMOLED",
+      "8000mAh",
+      "90W",
+      "5000 万前摄",
+      "IP69"
+    ],
+    "price": "3399 元",
+    "referencePrice": {
+      "amount": 3399,
+      "currency": "CNY",
+      "variant": "8GB+256GB",
+      "kind": "建议零售价",
+      "observedAt": "2026-12-14",
+      "sourceUrl": "https://www.ithome.com/1/041/765.htm"
+    },
+    "specs": {
+      "处理器": "天玑8450 满血版",
+      "--- 存储与屏幕 ---": "",
+      "内存/存储": "8GB+256GB、12GB+256GB、12GB+512GB",
+      "屏幕": "6.59″ AMOLED，2750×1260，60/90/120/144Hz，10bit，P3",
+      "--- 相机 ---": "",
+      "后置摄像头": "5000 万主摄 f/1.88，OIS + 110° 超广角 f/2.2，30 倍数码变焦，4K 视频",
+      "前置摄像头": "5000 万像素，f/2.0，自动对焦，4K 视频",
+      "--- 充电规格 ---": "",
+      "电池容量": "8000mAh，29.84Wh，额定 7800mAh",
+      "有线快充": "90W 闪充",
+      "反向充电": "OTG 有线反充",
+      "--- 其他 ---": "",
+      "网络与连接": "双卡 5G，Wi-Fi 6，蓝牙 6.0，NFC，红外遥控",
+      "接口": "USB-C 2.0",
+      "定位": "北斗、GPS、GLONASS、Galileo、QZSS",
+      "解锁方式": "屏下光学指纹",
+      "尺寸": "157.37 × 74.91 × 7.99 mm",
+      "重量": "约 206g",
+      "防水防尘": "IP68、IP69",
+      "配色": "雪地精灵、晴空蓝、星空黑",
+      "出厂系统": "OriginOS 7，Android 17",
+      "振动马达": "X 轴线性马达"
+    },
+    "sources": [
+      {
+        "name": "vivo 规格参数",
+        "url": "https://www.vivo.com.cn/vivo/param/s70",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "发布配置与价格",
+        "url": "https://www.ithome.com/1/041/765.htm",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "reviews": [
+      {
+        "title": "开箱vivo S70标准版，对比S70旗舰版差距有多大，应该怎么选？",
+        "url": "https://www.bilibili.com/video/BV1HLkSzeEAY/",
+        "platform": "哔哩哔哩",
+        "author": "数码手机站",
+        "publishedAt": "2026-12-07",
+        "cover": "https://i1.hdslb.com/bfs/archive/233b5533542438e0b1f119678dff46e93159ad22.jpg",
+        "scope": "标准版开箱与旗舰版对比",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "title": "【大家测】vivo S70系列开箱体验 新增闪光灯配件｜懂女生的人像旗舰？",
+        "url": "https://www.bilibili.com/video/BV1hRCRzKEC7/",
+        "platform": "哔哩哔哩",
+        "author": "大家测",
+        "publishedAt": "2026-12-14",
+        "cover": "https://i2.hdslb.com/bfs/archive/616f3eb8f7313ffb347c55085aa45cd0c67e3447.jpg",
+        "scope": "S70 系列开箱与闪光灯体验",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/phones/vivoS70.webp"
+  },
+  {
+    "id": "vivo-s70-flagship",
+    "processor_id": "sd8sgen4",
+    "category": "手机",
+    "name": "vivo S70 旗舰版",
+    "brand": "vivo",
+    "model": "V2626A",
+    "release_date": "2026-12-14",
+    "tags": [
+      "第四代骁龙8s",
+      "144Hz AMOLED",
+      "8000mAh",
+      "90W",
+      "6400 万潜望长焦",
+      "IP69"
+    ],
+    "price": "3999 元",
+    "referencePrice": {
+      "amount": 3999,
+      "currency": "CNY",
+      "variant": "12GB+256GB",
+      "kind": "建议零售价",
+      "observedAt": "2026-12-14",
+      "sourceUrl": "https://www.ithome.com/1/041/765.htm"
+    },
+    "specs": {
+      "处理器": "第四代骁龙8s",
+      "--- 存储与屏幕 ---": "",
+      "内存/存储": "12GB+256GB、12GB+512GB、16GB+512GB",
+      "屏幕": "6.59″ AMOLED，2750×1260，60/90/120/144Hz，10bit，P3",
+      "--- 相机 ---": "",
+      "后置摄像头": "5000 万主摄 f/1.75，OIS + 6400 万潜望长焦 LYT-610，f/2.65，OIS + 110° 超广角 f/2.2，100 倍数码变焦，4K 视频",
+      "前置摄像头": "5000 万像素，f/2.0，自动对焦，4K 视频",
+      "--- 充电规格 ---": "",
+      "电池容量": "8000mAh，29.84Wh，额定 7800mAh",
+      "有线快充": "90W 闪充",
+      "反向充电": "OTG 有线反充",
+      "--- 其他 ---": "",
+      "网络与连接": "双卡 5G，Wi-Fi 7，蓝牙 6.0，NFC，红外遥控",
+      "接口": "USB-C 2.0",
+      "定位": "北斗、GPS、GLONASS、Galileo、QZSS",
+      "解锁方式": "3D 超声波指纹",
+      "尺寸": "157.37 × 74.91 × 7.99 mm",
+      "重量": "约 210g",
+      "防水防尘": "IP68、IP69",
+      "配色": "雪地精灵、晴空蓝、星空黑",
+      "出厂系统": "OriginOS 7，Android 17",
+      "振动马达": "X 轴线性马达"
+    },
+    "sources": [
+      {
+        "name": "vivo 规格参数",
+        "url": "https://www.vivo.com.cn/vivo/param/s70pro",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "发布配置与价格",
+        "url": "https://www.ithome.com/1/041/765.htm",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "reviews": [
+      {
+        "title": "颜值机影像也有大招！vivo S70旗舰版体验",
+        "url": "https://www.bilibili.com/video/BV1qfChzLEZB/",
+        "platform": "哔哩哔哩",
+        "author": "花生説",
+        "publishedAt": "2026-12-09",
+        "cover": "https://i0.hdslb.com/bfs/archive/8b0da1799f79f488fbde7fd7b6b1978b3fd58f36.jpg",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "title": "硬件≠体验?! vivo S70旗舰版,14天使用实话实说！",
+        "url": "https://www.bilibili.com/video/BV1aHUAzvEzV/",
+        "platform": "哔哩哔哩",
+        "author": "小猪隊长",
+        "publishedAt": "2026-12-15",
+        "cover": "https://i1.hdslb.com/bfs/archive/1a83b2b109fca52e62dc378804f5e38df4b4d6d4.jpg",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "title": "开箱vivo S70标准版，对比S70旗舰版差距有多大，应该怎么选？",
+        "url": "https://www.bilibili.com/video/BV1HLkSzeEAY/",
+        "platform": "哔哩哔哩",
+        "author": "数码手机站",
+        "publishedAt": "2026-12-07",
+        "cover": "https://i1.hdslb.com/bfs/archive/233b5533542438e0b1f119678dff46e93159ad22.jpg",
+        "scope": "标准版与旗舰版对比",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/phones/vivoS70旗舰版.webp"
+  },
+  {
+    "id": "oppo-reno17",
+    "processor_id": "sd7gen4",
+    "category": "手机",
+    "name": "OPPO Reno17",
+    "brand": "OPPO",
+    "model": "PYK110",
+    "release_date": "2026-11-16",
+    "tags": [
+      "第四代骁龙7",
+      "3.5 倍光学变焦",
+      "5000 万三摄",
+      "8000mAh",
+      "80W",
+      "IP69K"
+    ],
+    "price": "3599 元",
+    "referencePrice": {
+      "amount": 3599,
+      "currency": "CNY",
+      "variant": "8GB+256GB",
+      "kind": "首发价",
+      "observedAt": "2026-11-16",
+      "sourceUrl": "https://www.ithome.com/1/027/948.htm"
+    },
+    "specs": {
+      "处理器": "第四代骁龙7",
+      "--- 存储与屏幕 ---": "",
+      "内存/存储": "8GB+256GB、12GB+256GB、12GB+512GB、12GB+1TB，LPDDR5X，UFS 3.1",
+      "屏幕": "6.56″ LTPS，2624×1208，440ppi，120Hz，10bit，DCI-P3，240Hz 触控采样，全局激发 1800nit",
+      "--- 相机 ---": "",
+      "后置摄像头": "5000 万主摄 f/1.8，26mm，OIS + 5000 万长焦 f/2.8，80mm，OIS，3.5 倍光学变焦 + 5000 万超广角 f/2.0，16mm，116°，4K 60fps",
+      "前置摄像头": "5000 万像素，f/2.0，18mm，自动对焦，4K 60fps",
+      "--- 充电规格 ---": "",
+      "电池容量": "8000mAh，30Wh，额定 7765mAh",
+      "有线快充": "80W 超级闪充",
+      "PD协议": "13.5W",
+      "PPS协议": "55W",
+      "QC协议": "13.5W",
+      "UFCS": "80W，第三方 44W",
+      "标配充电器": "含充电器和数据线",
+      "--- 其他 ---": "",
+      "网络与连接": "双卡 5G，Wi-Fi 6，蓝牙 5.4，NFC，红外遥控",
+      "接口": "USB-C，数字音频",
+      "定位": "三频北斗、双频 GPS、GLONASS、Galileo、QZSS",
+      "传感器": "接近、环境光、前置色温、电子罗盘、加速度、陀螺仪",
+      "解锁方式": "屏下光学指纹",
+      "尺寸": "157.64 × 75.27 × 8.28 mm，奇遇喵厚 8.47 mm",
+      "重量": "约 206g，奇遇喵 208g",
+      "防水防尘": "IP69K",
+      "配色": "冰月白、可可棕、奇遇喵",
+      "出厂系统": "ColorOS 17",
+      "材质": "金属中框"
+    },
+    "sources": [
+      {
+        "name": "OPPO 规格参数",
+        "url": "https://www.oppo.com/cn/smartphones/series-reno/reno17/specs/",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "OPPO 产品介绍",
+        "url": "https://www.oppo.com/cn/smartphones/series-reno/reno17/",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "发布配置与价格",
+        "url": "https://www.ithome.com/1/027/948.htm",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "reviews": [
+      {
+        "title": "OPPO Reno 17游戏测试，玩吃鸡能稳定流畅90帧吗",
+        "url": "https://www.bilibili.com/video/BV1891kzKEN5/",
+        "platform": "哔哩哔哩",
+        "author": "喂驴来了",
+        "publishedAt": "2026-12-02",
+        "cover": "https://i0.hdslb.com/bfs/archive/32ed01b81ab24edb4762d6fff002ab69e48fd646.jpg",
+        "scope": "游戏帧率测试",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "title": "【OPPO Reno17】到底值不值？我不是舔狗",
+        "url": "https://www.bilibili.com/video/BV1hiyDzdEgo/",
+        "platform": "哔哩哔哩",
+        "author": "Yoko视频工作室",
+        "publishedAt": "2026-11-25",
+        "cover": "https://i1.hdslb.com/bfs/archive/6e8dbd983c4bcd17bcdcb15147b442592b2772a5.jpg",
+        "scope": "影像与日常体验",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/phones/OPPOReno17.webp"
+  },
+  {
+    "id": "oppo-reno17-pro",
+    "processor_id": "dimensity-8550-super",
+    "category": "手机",
+    "name": "OPPO Reno17 Pro",
+    "brand": "OPPO",
+    "model": "PND110",
+    "release_date": "2026-11-16",
+    "tags": [
+      "天玑8550 SUPER",
+      "3.5 倍光学变焦",
+      "2 亿主摄",
+      "7250mAh",
+      "80W",
+      "IP69K"
+    ],
+    "price": "4199 元",
+    "referencePrice": {
+      "amount": 4199,
+      "currency": "CNY",
+      "variant": "8GB+256GB",
+      "kind": "首发价",
+      "observedAt": "2026-11-16",
+      "sourceUrl": "https://www.ithome.com/1/027/948.htm"
+    },
+    "specs": {
+      "处理器": "天玑8550 SUPER",
+      "--- 存储与屏幕 ---": "",
+      "内存/存储": "8GB+256GB、12GB+256GB、12GB+512GB，LPDDR5X，UFS 3.1",
+      "屏幕": "6.32″ LTPS，2640×1216，460ppi，120Hz，10bit，DCI-P3，240Hz 触控采样，全局激发 1800nit",
+      "--- 相机 ---": "",
+      "后置摄像头": "2 亿主摄 f/1.8，24mm，OIS + 5000 万长焦 f/2.8，80mm，OIS，3.5 倍光学变焦 + 5000 万超广角 f/2.0，16mm，116°，4K 60fps",
+      "前置摄像头": "5000 万像素，f/2.0，18mm，自动对焦，4K 60fps",
+      "--- 充电规格 ---": "",
+      "电池容量": "7250mAh，27.34Wh，额定 7020mAh",
+      "有线快充": "80W 超级闪充",
+      "PD协议": "13.5W",
+      "PPS协议": "55W",
+      "UFCS": "80W，第三方 44W",
+      "标配充电器": "含充电器和数据线",
+      "--- 其他 ---": "",
+      "网络与连接": "双卡 5G，Wi-Fi 6，蓝牙 5.4，NFC，红外遥控",
+      "接口": "USB-C，数字音频",
+      "定位": "三频北斗、双频 GPS、GLONASS、Galileo、QZSS",
+      "传感器": "接近、环境光、前置色温、电子罗盘、加速度、陀螺仪",
+      "解锁方式": "屏下光学指纹",
+      "尺寸": "151.21 × 72.42 × 8.32 mm，奇遇喵厚 8.50 mm",
+      "重量": "约 192g，奇遇喵 194g",
+      "防水防尘": "IP69K",
+      "配色": "初雪白、可可棕、奇遇喵",
+      "出厂系统": "ColorOS 17",
+      "材质": "金属中框"
+    },
+    "sources": [
+      {
+        "name": "OPPO 规格参数",
+        "url": "https://www.oppo.com/cn/smartphones/series-reno/reno17-pro/specs/",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "OPPO 产品介绍",
+        "url": "https://www.oppo.com/cn/smartphones/series-reno/reno17-pro/",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "发布配置与价格",
+        "url": "https://www.ithome.com/1/027/948.htm",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "reviews": [
+      {
+        "title": "OPPOReno17Pro真体验，我憋了一肚子话想说～",
+        "url": "https://www.bilibili.com/video/BV1qqsH69EmC/",
+        "platform": "哔哩哔哩",
+        "author": "差评帝",
+        "publishedAt": "2026-11-16",
+        "cover": "https://i1.hdslb.com/bfs/archive/439f311fe8d0e83fd55b72cb7b8e591b426abe56.jpg",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "purchaseLinks": [
+      {
+        "platform": "OPPO 商城",
+        "url": "https://www.opposhop.cn/cn/web/products/58365.html?download_app=0",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/phones/OPPOReno17Pro.webp"
+  },
+  {
+    "id": "xiaomi-18",
+    "processor_id": "sd8-elite-gen6",
+    "category": "手机",
+    "name": "小米18",
+    "brand": "小米 Xiaomi",
+    "release_date": "2026-12-10",
+    "tags": [
+      "第六代骁龙8至尊版",
+      "6.4 英寸",
+      "双 2 亿像素",
+      "7250mAh",
+      "100W",
+      "50W 无线充"
+    ],
+    "price": "5499 元",
+    "referencePrice": {
+      "amount": 5499,
+      "currency": "CNY",
+      "variant": "12GB+256GB",
+      "kind": "建议零售价",
+      "observedAt": "2026-12-10",
+      "sourceUrl": "https://www.ithome.com/1/040/111.htm"
+    },
+    "specs": {
+      "处理器": "第六代骁龙8至尊版，最高 5GHz",
+      "--- 存储与屏幕 ---": "",
+      "内存/存储": "12GB+256GB、12GB+512GB、16GB+512GB、16GB+1TB，LPDDR5X，UFS 4.1",
+      "屏幕": "6.4″ LTPO AMOLED，2436×1120，1–120Hz，300Hz 触控采样，峰值 4000nit，全亮度 DC 调光，杜比视界",
+      "--- 相机 ---": "",
+      "后置摄像头": "2 亿主摄光影猎人 960，1/1.28″，f/1.67，23mm，OIS + 2 亿潜望长焦，1/1.56″，f/2.6，75mm，3.2 倍光学变焦，OIS + 5000 万超广角 f/2.4，102°，8K 30fps、4K 120fps",
+      "前置摄像头": "5000 万像素，f/2.2，90°，自动对焦，4K 60fps",
+      "--- 充电规格 ---": "",
+      "电池容量": "7250mAh，最小 7080mAh",
+      "有线快充": "100W 小米澎湃秒充",
+      "无线快充": "50W 小米澎湃秒充",
+      "反向充电": "有线 27W，支持无线反充",
+      "PD协议": "PD 2.0、PD 3.0",
+      "PPS协议": "100W",
+      "QC协议": "QC 2.0、QC 3.0、QC 3+",
+      "标配充电器": "含电源适配器和 USB-C 数据线",
+      "--- 其他 ---": "",
+      "网络与连接": "双卡 5G 双通，Wi-Fi 7，蓝牙 6.0，NFC，红外遥控",
+      "接口": "USB-C 3.2 Gen 1，5Gbps",
+      "定位": "北斗 B1I、B1C、B2a，双频 GPS、Galileo",
+      "扬声器": "立体声双扬声器，杜比全景声",
+      "麦克风": "四麦克风阵列",
+      "传感器": "距离、前后环境光和色温、加速度、陀螺仪、电子罗盘、气压计、霍尔",
+      "解锁方式": "3D 超声波指纹",
+      "尺寸": "151.8 × 72 × 8.41 mm，碎冰紫厚 8.53 mm",
+      "重量": "200g，碎冰紫 205g",
+      "防水防尘": "IP68，1.5 米静水 30 分钟",
+      "配色": "黑色、白色、碎冰紫",
+      "出厂系统": "Xiaomi HyperOS 4",
+      "材质": "小米龙晶玻璃 3.0",
+      "振动马达": "7514 X 轴线性马达"
+    },
+    "sources": [
+      {
+        "name": "小米规格参数",
+        "url": "https://www.mi.com/prod/xiaomi-18/specs",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "小米产品介绍",
+        "url": "https://www.mi.com/prod/xiaomi-18",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "发布配置与价格",
+        "url": "https://www.ithome.com/1/040/111.htm",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "reviews": [
+      {
+        "title": "「小白」小米 18体验：标准版里的影像旗舰？",
+        "url": "https://www.bilibili.com/video/BV1wUCbzLE2y/",
+        "platform": "哔哩哔哩",
+        "author": "小白测评",
+        "publishedAt": "2026-12-09",
+        "cover": "https://i0.hdslb.com/bfs/archive/cde37c268d2eea72be284c572154b9fa754421fa.jpg",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "title": "首发抢先看！杀疯了 小米18标准版详细体验 | 双两亿镜头 潜望大底长焦看齐Pro「科技美学体验」",
+        "url": "https://www.bilibili.com/video/BV1X4CbzbEiS/",
+        "platform": "哔哩哔哩",
+        "author": "科技美学",
+        "publishedAt": "2026-12-09",
+        "cover": "https://i2.hdslb.com/bfs/archive/52d3ca7e0cc9159dde711f4f508cfd99eaa0c066.jpg",
+        "scope": "标准版开箱与影像体验",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "title": "小米18全面测评：牙膏挤爆的小屏标准版",
+        "url": "https://www.bilibili.com/video/BV1hgC8zFEVr/",
+        "platform": "哔哩哔哩",
+        "author": "WHYLAB",
+        "publishedAt": "2026-12-09",
+        "cover": "https://i2.hdslb.com/bfs/archive/355a6034bf423492f910c0790cd104a959c3f081.jpg",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "purchaseLinks": [
+      {
+        "platform": "小米商城",
+        "url": "https://www.mi.com/shop/buy?product_id=25971",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/phones/小米18.webp"
+  },
+  {
+    "id": "meizu-mblu-30",
+    "processor_id": "helio-g99",
+    "category": "手机",
+    "name": "魅蓝 30",
+    "brand": "魅族 Meizu",
+    "release_date": "2026-12-08",
+    "tags": [
+      "Helio G99",
+      "4G",
+      "120Hz LCD",
+      "4900mAh",
+      "18W",
+      "TF 卡扩展"
+    ],
+    "price": "899 元",
+    "referencePrice": {
+      "amount": 899,
+      "currency": "CNY",
+      "variant": "8GB+128GB",
+      "kind": "首发价",
+      "observedAt": "2026-12-08",
+      "sourceUrl": "https://www.ithome.com/1/038/894.htm"
+    },
+    "specs": {
+      "处理器": "联发科 Helio G99，MT6789",
+      "--- 存储与屏幕 ---": "",
+      "内存/存储": "8GB+128GB、8GB+256GB",
+      "存储扩展": "TF 卡",
+      "屏幕": "6.56″ LCD 直屏，HD+，120Hz，居中打孔",
+      "--- 相机 ---": "",
+      "后置摄像头": "1300 万主摄 + 200 万微距",
+      "前置摄像头": "500 万像素",
+      "--- 充电规格 ---": "",
+      "电池容量": "4900mAh",
+      "有线快充": "18W",
+      "标配充电器": "附数据线，不含充电器",
+      "--- 其他 ---": "",
+      "网络与连接": "4G，Wi-Fi，蓝牙",
+      "定位": "GPS",
+      "传感器": "重力感应",
+      "解锁方式": "人脸识别",
+      "出厂系统": "Android 16",
+      "特色功能": "简易模式"
+    },
+    "sources": [
+      {
+        "name": "魅蓝 30 发布与价格",
+        "url": "https://www.ithome.com/1/038/894.htm",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "魅蓝 30 产品参数表",
+        "url": "https://img.ithome.com/newsuploadfiles/2026/12/d7990d41-d952-457f-9aa4-782d0b4e7c9d.jpg",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "影像、网络与包装",
+        "url": "https://phone.cnmo.com/news/824436.html",
+        "checkedAt": "2026-12-20"
+      },
+      {
+        "name": "预装系统与上市信息",
+        "url": "https://www.ithome.com/1/042/461.htm",
+        "checkedAt": "2026-12-20"
+      }
+    ],
+    "image": "db/images/phones/魅蓝30.webp"
   }
 ];

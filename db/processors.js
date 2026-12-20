@@ -2087,13 +2087,25 @@ var processors =
   "name": "麒麟8020",
   "brand": "华为 Huawei",
   "specs": {
-   "制程": "尚未公开披露",
-   "CPU架构": "尚未公开披露",
-   "GPU": "尚未公开披露",
+   "制程": "中芯国际 7nm N+2",
+   "CPU架构": "麒麟灵犀 1×2.29GHz + 3×2.05GHz + 4×1.31GHz",
+   "GPU": "Maleoon 920C 2CU，840MHz",
+   "内存支持": "LPDDR5",
    "NPU": "达芬奇 NPU",
-   "发布日期": "2026-09",
-   "说明": "华为畅享 100 Pro Max 产品页写明「麒麟8020 系列芯片」；官方未公开频率与制程，SOCPK 与安兔兔榜均未收录，暂无可用评分方案"
-  }
+   "存储支持": "UFS 3.1"
+  },
+  "sources": [
+   {
+    "name": "ReaMEIZU 芯片规格",
+    "url": "https://reameizu.com/huawei-unveils-kirin-8020a/",
+    "checkedAt": "2026-12-20"
+   },
+   {
+    "name": "畅享 100 Pro Max 配置",
+    "url": "https://consumer.huawei.com/cn/phones/changxiang-100-pro-max/specs/",
+    "checkedAt": "2026-12-20"
+   }
+  ]
  },
  {
   "id": "tensor",
@@ -2747,5 +2759,254 @@ var processors =
    "发布日期": "2021-10",
    "说明": "高通官网规格：Kryo 265 最高2.8GHz、Adreno 610、Hexagon 686、X11 LTE；SOCPK 与安兔兔榜均未单列该型号，暂无可用评分方案"
   }
+ },
+ {
+  "id": "dimensity-7360-super",
+  "name": "天玑7360 Super",
+  "brand": "联发科 MediaTek",
+  "specs": {
+   "制程": "4nm",
+   "CPU架构": "4×Cortex-A78 + 4×Cortex-A55，最高 2.5GHz",
+   "GPU": "Mali-G615 MC2",
+   "内存支持": "LPDDR5X",
+   "说明": "未找到天玑7360 Super 的同型号 GeekBench 6、3DMark WLE 或安兔兔 SoC 分项，未套用天玑7360或其他变体分数"
+  },
+  "sources": [
+   {
+    "name": "OPPO Pad Air6 规格",
+    "url": "https://www.opposhop.cn/cn/web/products/58549.html",
+    "checkedAt": "2026-12-20"
+   },
+   {
+    "name": "联发科 天玑 7360",
+    "url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-7360",
+    "checkedAt": "2026-12-20"
+   }
+  ]
+ },
+ {
+  "id": "helio-g100-ultra-plus",
+  "name": "Helio G100-Ultra+",
+  "brand": "联发科 MediaTek",
+  "specs": {
+   "制程": "台积电 6nm",
+   "CPU架构": "八核，最高 2.2GHz",
+   "GPU": "Arm Mali",
+   "内存支持": "LPDDR4X",
+   "说明": "未找到 Helio G100-Ultra+ 的同型号 GeekBench 6、3DMark WLE 或安兔兔 SoC 分项，未套用 Helio G100 或其他变体分数"
+  },
+  "sources": [
+   {
+    "name": "REDMI Pad 3 规格表",
+    "url": "https://img.ithome.com/newsuploadfiles/2026/12/e8e500cf-4acc-4a89-9501-df9871b93fc9.png",
+    "checkedAt": "2026-12-20"
+   },
+   {
+    "name": "REDMI Pad 3 首发配置",
+    "url": "https://www.ithome.com/1/043/893.htm",
+    "checkedAt": "2026-12-20"
+   }
+  ]
+ },
+ {
+  "id": "helio-g300",
+  "name": "Helio G300",
+  "brand": "联发科 MediaTek",
+  "specs": {
+   "制程": "",
+   "CPU架构": "八核",
+   "GPU": "",
+   "说明": "联想商城与 IT之家仅公开八核和型号信息，芯片厂未公开完整 CPU/GPU 规格；未找到同型号 GeekBench 6、3DMark WLE 或安兔兔 SoC 分项"
+  },
+  "sources": [
+   {
+    "name": "联想小新 10.1 规格",
+    "url": "https://item.lenovo.com.cn/product/1058203.html",
+    "checkedAt": "2026-12-20"
+   },
+   {
+    "name": "小新 10.1 首发配置",
+    "url": "https://www.ithome.com/1/021/016.htm",
+    "checkedAt": "2026-12-20"
+   }
+  ]
+ },
+ {
+  "id": "dimensity-7550-super",
+  "name": "天玑7550 SUPER",
+  "brand": "联发科 MediaTek",
+  "specs": {
+   "制程": "4nm",
+   "CPU架构": "4×Arm C1 Pro 2.6GHz + 4×Arm C1 Nano 2.0GHz",
+   "GPU": "Mali-G625 MC2，1200MHz",
+   "内存支持": "LPDDR5X",
+   "说明": "仅发现媒体转述的一加 Turbo 7 工程机 GeekBench 结果，未达到本库同口径可复核条件；未录入分数"
+  },
+  "sources": [
+   {
+    "name": "一加 Turbo 7 规格",
+    "url": "https://www.oneplus.com/cn/turbo-7/specs",
+    "checkedAt": "2026-12-20"
+   },
+   {
+    "name": "联发科 天玑 7550",
+    "url": "https://www.mediatek.com/zh-cn/products/smartphones/mediatek-dimensity-7550",
+    "checkedAt": "2026-12-20"
+   }
+  ]
+ },
+ {
+  "id": "kirin-8020a",
+  "name": "麒麟8020A",
+  "brand": "华为 Huawei",
+  "specs": {
+   "制程": "中芯国际 7nm N+2",
+   "CPU架构": "麒麟灵犀 1×2.29GHz + 2×2.05GHz + 3×1.31GHz",
+   "GPU": "Maleoon 920C 2CU，840MHz",
+   "内存支持": "LPDDR5",
+   "发布日期": "2026-10",
+   "存储支持": "UFS 3.1",
+   "说明": "未找到麒麟8020A 的同型号 GeekBench 6、3DMark WLE 或安兔兔 SoC 分项，未套用麒麟8020分数"
+  },
+  "sources": [
+   {
+    "name": "ReaMEIZU 芯片规格",
+    "url": "https://reameizu.com/huawei-unveils-kirin-8020a/",
+    "checkedAt": "2026-12-20"
+   },
+   {
+    "name": "畅享 100 Pro Max 配置",
+    "url": "https://consumer.huawei.com/cn/phones/changxiang-100-pro-max/specs/",
+    "checkedAt": "2026-12-20"
+   }
+  ]
+ },
+ {
+  "id": "kirin-8000s",
+  "name": "麒麟8000S",
+  "brand": "华为 Huawei",
+  "specs": {
+   "制程": "中芯国际 7nm N+2",
+   "CPU架构": "麒麟灵犀 2×2.05GHz + 3×1.31GHz",
+   "GPU": "Maleoon 920C 1CU，840MHz",
+   "内存支持": "LPDDR5",
+   "发布日期": "2026-10",
+   "存储支持": "UFS 3.1",
+   "说明": "未找到麒麟8000S 的同型号 GeekBench 6、3DMark WLE 或安兔兔 SoC 分项，未套用麒麟8020或其他变体分数"
+  },
+  "sources": [
+   {
+    "name": "ReaMEIZU 芯片规格",
+    "url": "https://reameizu.com/huawei-unveils-kirin-8000s/",
+    "checkedAt": "2026-12-20"
+   },
+   {
+    "name": "华为畅享 100 产品介绍",
+    "url": "https://consumer.huawei.com/cn/phones/changxiang-100/",
+    "checkedAt": "2026-12-20"
+   }
+  ]
+ },
+ {
+  "id": "kirin-9025",
+  "name": "麒麟9025",
+  "brand": "华为 Huawei",
+  "specs": {
+   "制程": "中芯国际 7nm N+2",
+   "CPU架构": "麒麟灵犀 1×2.60GHz + 3×2.15GHz + 4×1.60GHz",
+   "GPU": "Maleoon 920 4CU，840MHz",
+   "内存支持": "LPDDR5X",
+   "发布日期": "2026-10",
+   "存储支持": "UFS 4.0",
+   "NPU": "达芬奇 NPU",
+   "说明": "未找到麒麟9025 的同型号 GeekBench 6、3DMark WLE 或安兔兔 SoC 分项，未套用麒麟9020分数"
+  },
+  "sources": [
+   {
+    "name": "ReaMEIZU 芯片规格",
+    "url": "https://reameizu.com/huawei-unveils-kirin-9025/",
+    "checkedAt": "2026-12-20"
+   },
+   {
+    "name": "华为 Pura 90 Plus 规格",
+    "url": "https://consumer.huawei.com/cn/phones/pura90-plus/specs/",
+    "checkedAt": "2026-12-20"
+   }
+  ]
+ },
+ {
+  "id": "dimensity-7300e",
+  "name": "天玑7300e",
+  "brand": "联发科 MediaTek",
+  "specs": {
+   "制程": "6nm",
+   "CPU架构": "4×2.5GHz + 4×2.0GHz",
+   "GPU": "Mali-G610",
+   "说明": "未找到天玑7300e 的同型号 GeekBench 6、3DMark WLE 或安兔兔 SoC 分项，未套用天玑7300分数"
+  },
+  "sources": [
+   {
+    "name": "vivo Y600 处理器规格",
+    "url": "https://www.vivo.com.cn/vivo/param/y600",
+    "checkedAt": "2026-12-20"
+   }
+  ]
+ },
+ {
+  "id": "dimensity-8550-super",
+  "name": "天玑8550 SUPER",
+  "brand": "联发科 MediaTek",
+  "specs": {
+   "制程": "台积电 4nm",
+   "CPU架构": "1×Cortex-A725 3.4GHz + 3×Cortex-A725 3.2GHz + 4×Cortex-A725 2.2GHz",
+   "GPU": "Mali-G720 MC8，1500MHz",
+   "NPU": "NPU 880",
+   "内存支持": "LPDDR5X",
+   "安兔兔 SoC CPU": "619,753",
+   "安兔兔 SoC GPU": "634,935",
+   "说明": "安兔兔 SoC 天梯榜（2026-12-20），同型号综合分 1,254,688；页面未提供 GeekBench 6 与 3DMark WLE 同口径数据，默认使用方案 C"
+  },
+  "sources": [
+   {
+    "name": "OPPO 商城处理器规格",
+    "url": "https://www.opposhop.cn/cn/web/products/58365.html?download_app=0",
+    "checkedAt": "2026-12-20"
+   },
+   {
+    "name": "Reno17 Pro 核心配置",
+    "url": "https://tech.udn.com/tech/story/123151/9885308",
+    "checkedAt": "2026-12-20"
+   },
+   {
+    "name": "安兔兔 SoC 天梯榜",
+    "url": "https://www.antutu.com/ranking/soc?level=2&order=0",
+    "checkedAt": "2026-12-20"
+   }
+  ]
+ },
+ {
+  "id": "a20-pro-5core",
+  "name": "A20 Pro 五核版",
+  "brand": "苹果 Apple",
+  "specs": {
+   "制程": "2nm",
+   "CPU架构": "2 个超级核心 + 3 个能效核心",
+   "GPU": "7 核 Apple GPU",
+   "NPU": "16 核神经网络引擎",
+   "发布日期": "2026-10",
+   "说明": "苹果只公开五核 CPU 配置，现有跑分为六核 A20 Pro 或其他设备结果；未套用不同核心版本分数"
+  },
+  "sources": [
+   {
+    "name": "苹果技术规格",
+    "url": "https://www.apple.com.cn/ipad-mini/specs/",
+    "checkedAt": "2026-12-20"
+   },
+   {
+    "name": "苹果发布资料",
+    "url": "https://www.apple.com.cn/newsroom/2026/10/apple-gives-ipad-mini-its-biggest-update-ever/",
+    "checkedAt": "2026-12-20"
+   }
+  ]
  }
 ];

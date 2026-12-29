@@ -135,7 +135,7 @@
   --theme-pill-shadow: 0 1px 4px rgba(0,0,0,0.10), 0 0 0 1px rgba(24,95,165,0.12);
   --theme-group-bg: rgba(24,95,165,0.10);
   --theme-group-border: rgba(24,95,165,0.16);
-  --searchbar-clearance:72px;
+  --searchbar-clearance:calc(72px + env(safe-area-inset-bottom, 0px));
 }
 
 .glass{background:rgba(255,255,255,0.08);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px double rgba(255,255,255,0.12);box-shadow:inset 2px -2px 1px -1px rgba(255,255,255,0.7),inset -2px 2px 1px -1px rgba(255,255,255,0.7),inset 6px -6px 1px -6px rgba(255,255,255,0.4),inset -6px 6px 1px -6px rgba(255,255,255,0.4),inset 0 0 2px rgba(0,0,0,0.15),0 4px 16px rgba(0,0,0,0.12);transition:background .3s ease,border-color .3s ease,box-shadow .3s ease}
@@ -275,29 +275,34 @@ html{scrollbar-gutter:stable}
 .search-inner .search-clear:hover{background:rgba(255,255,255,0.25);color:var(--text)}
 .search-inner .search-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.1);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--text);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;box-shadow:inset 1px -1px 1px -1px rgba(255,255,255,0.5),inset -1px 1px 1px -1px rgba(255,255,255,0.5),0 2px 8px rgba(0,0,0,0.1)}
 .search-inner .search-btn:hover{background:rgba(255,255,255,0.18);border-color:rgba(255,255,255,0.25)}
-.device-count{font-size:13px;color:var(--text3);white-space:nowrap}
+.device-count{font-size:13px;color:var(--text2);white-space:nowrap}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;padding-bottom:var(--searchbar-clearance,72px);transition:padding-bottom .35s cubic-bezier(.22,1,.36,1)}
-@media (prefers-reduced-motion:reduce){.grid{transition:none}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;padding-bottom:var(--searchbar-clearance,72px)}
 #grid{position:relative}
 
 /* ===== 卡片（三层叠加：bg → mask → content） ===== */
-.card{position:relative;overflow:hidden;min-height:170px;border-radius:24px;background:var(--card-bg);box-shadow:var(--card-shadow);cursor:pointer;transition:box-shadow .3s ease,transform .3s ease,min-height .15s ease-out;contain:layout style paint;content-visibility:auto;contain-intrinsic-size:260px 170px}
+.card{position:relative;overflow:hidden;min-height:170px;border-radius:24px;background:var(--card-bg);box-shadow:var(--card-shadow);cursor:pointer;transition:box-shadow .3s ease,transform .3s ease,min-height .15s ease-out;contain:layout style paint;content-visibility:auto;contain-intrinsic-size:260px 170px;contain-intrinsic-size:auto 260px auto 170px;touch-action:manipulation}
 .card::after{content:'';position:absolute;right:14px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 3px var(--card-bg);z-index:12;pointer-events:none;opacity:0;transform:scale(0);transition:transform .4s cubic-bezier(.34,1.56,.64,1),opacity .2s ease}
 .card.ex-selected::after{opacity:1;transform:scale(1)}
 .card::before{content:'';position:absolute;inset:0;z-index:0;border-radius:inherit;background:radial-gradient(ellipse 80% 70% at 80% 50%,var(--card-glow),transparent 70%);opacity:0;transition:opacity .6s cubic-bezier(.22,1,.36,1);pointer-events:none;transform:none;width:100%;height:100%;border:none;filter:none}
 .card[data-cat-type="device"].has-img.expanded::before{opacity:0.3}
-.card:hover{transform:translateY(-2px);box-shadow:var(--card-shadow-hover);will-change:transform}
-.card.expanded{min-height:200px;content-visibility:visible}
+.card.expanded,.card.panel-closing{content-visibility:visible;contain:layout style;overflow:visible;z-index:20}
+.card.expanded{min-height:200px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.card.panel-closing{z-index:19}
+@media (hover:hover) and (pointer:fine){
+  .card:hover{transform:translateY(-2px);box-shadow:var(--card-shadow-hover)}
+  .card:hover .card-bg{transform:scale(1.025) translateX(-2px);opacity:0.78}
+  .card[data-cat-type="processor"]:hover .card-bg{transform:scale(1.02) translateX(-2px);opacity:0.22}
+  .card:not(.expanded):hover .card-expand-bar{width:48px;opacity:0.8}
+}
 
 /* Layer 0: 产品图/品牌渐变背景 */
-.card-bg{position:absolute;inset:0;z-index:0;border-radius:inherit;opacity:0.6;background-size:contain;background-repeat:no-repeat;background-position:88% center;transform:translateX(0) scale(1);transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .6s ease,background-position .6s cubic-bezier(.22,1,.36,1),z-index 0s}
+.card-picture{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+.card-bg{position:absolute;inset:0;pointer-events:none;z-index:0;border-radius:inherit;opacity:0.6;background-size:contain;background-repeat:no-repeat;background-position:88% center;transform:translateX(0) scale(1);transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .6s ease,background-position .6s cubic-bezier(.22,1,.36,1),z-index 0s}
 .card-bg.bg-init{opacity:0;transform:translateX(60px) scale(0.9)}
-.card:hover .card-bg{transform:scale(1.025) translateX(-2px);opacity:0.78}
 .card[data-cat-type="device"].has-img.expanded .card-bg{z-index:3;background-position:center center;transform:scale(1.1);opacity:1}
 /* 处理器卡片：logo 水印缩小放角落，避免喧宾夺主 */
 .card[data-cat-type="processor"] .card-bg{background-size:30%;background-position:96% 88%;opacity:0.16}
-.card[data-cat-type="processor"]:hover .card-bg{transform:scale(1.02) translateX(-2px);opacity:0.22}
 .card[data-cat-type="processor"].expanded .card-bg{z-index:0;background-position:96% 88%;transform:none;opacity:0.16}
 
 /* Layer 1: 斜向渐变遮罩 */
@@ -306,7 +311,9 @@ html{scrollbar-gutter:stable}
 
 /* Layer 2: 内容层 */
 .card-head{position:relative;z-index:2;padding:16px 18px 14px;display:flex;align-items:center;gap:12px;background:none;transition:padding .5s cubic-bezier(.22,1,.36,1),opacity .4s cubic-bezier(.22,1,.36,1);filter:drop-shadow(0 1px 2px rgba(0,0,0,0.15))}
-.card[data-cat-type="device"].has-img.expanded .card-head{opacity:0.25}
+.card[data-cat-type="device"].has-img.expanded .card-head{opacity:0}
+.detail-device-name{display:none;margin:0 0 8px;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.card.has-img .detail-device-name{display:block}
 /* 处理器卡片：展开时隐藏背景光晕 */
 .card[data-cat-type="processor"].has-img.expanded::before{opacity:0}
 .card-name{font-size:15px;font-weight:450;margin-bottom:8px;line-height:1.3;flex:1;min-width:0;color:var(--text);text-shadow:var(--card-name-shadow);font-family:'SmileySans',sans-serif}
@@ -319,7 +326,7 @@ html{scrollbar-gutter:stable}
 @keyframes metalShimmer{from{background-position:0 0}to{background-position:120.208px -120.208px}}
 .card-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .card-info{flex:1;min-width:0}
-.card[data-summary="power"] .card-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.card[data-summary] .card-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .power-summary{display:flex;flex-wrap:wrap;gap:8px 14px;margin:10px 0 8px}
 .power-stat{min-width:0;flex:1 1 58px}
 .power-stat.is-primary{flex-basis:100px}
@@ -330,7 +337,7 @@ html{scrollbar-gutter:stable}
 .power-feature{font-size:11px;line-height:1.35;padding:3px 7px;border-radius:7px;background:var(--surface-subtle);color:var(--text2);overflow-wrap:anywhere}
 .power-feature:first-child{background:var(--accent-soft);color:var(--accent-text)}
 
-.meta-badge{display:inline-flex;align-items:center;font-size:11px;line-height:1.35;padding:3px 7px;border-radius:7px;font-weight:500;background:var(--surface-subtle);border:1px solid transparent;color:var(--text2)}
+.meta-badge{max-width:100%;min-width:0;overflow-wrap:anywhere;display:inline-flex;align-items:center;font-size:11px;line-height:1.35;padding:3px 7px;border-radius:7px;font-weight:500;background:var(--surface-subtle);border:1px solid transparent;color:var(--text2)}
 .meta-phone-cpu,.meta-proc-perf{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent-text);font-weight:600}
 .proc-card-meta{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;font-size:11px;line-height:1.5;color:var(--text2)}
 .proc-estimate-mark{margin-left:4px;font-size:11px;font-weight:400;color:var(--text2);vertical-align:super}
@@ -344,26 +351,27 @@ html{scrollbar-gutter:stable}
 .card[data-cat-type="processor"] .perf-slider::-moz-range-thumb{width:10px;height:10px;box-shadow:none}
 
 .perf-slider-wrap{display:flex;align-items:center;gap:8px;margin-top:6px;padding:0 2px}
-.perf-slider{flex:1;-webkit-appearance:none;appearance:none;height:6px;border-radius:3px;background:var(--slider-track);outline:none;cursor:default;pointer-events:none}
+.perf-slider{flex:1;min-width:0;width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:3px;background:var(--slider-track);outline:none;cursor:default;pointer-events:none}
+.perf-slider:focus-visible{outline:2px solid var(--primary);outline-offset:5px}
 .perf-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:50%;background:var(--badge-proc-perf-color);border:2px solid var(--slider-thumb-border);cursor:ew-resize;pointer-events:auto;box-shadow:0 0 6px rgba(134,239,172,0.4);transition:transform .15s,box-shadow .15s}
 .perf-slider::-webkit-slider-thumb:hover{transform:scale(1.2);box-shadow:0 0 10px rgba(134,239,172,0.6)}
 .perf-slider::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--badge-proc-perf-color);border:2px solid var(--slider-thumb-border);cursor:ew-resize;pointer-events:auto;box-shadow:0 0 6px rgba(134,239,172,0.4)}
 
 
-.card-expand-bar{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:24px;height:2px;background:var(--expand-bar-bg);border-radius:1px;opacity:0.5;transition:all .2s ease;z-index:2}
-.card:hover .card-expand-bar{width:48px;opacity:0.8}
-.card.expanded .card-expand-bar,.card-expand-bar.expanding{width:calc(100% - 48px)!important;background:var(--expand-bar-active)!important;opacity:1!important;bottom:4px;border-radius:1px}
+.card-expand-bar{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:24px;height:2px;background:var(--expand-bar-bg);border-radius:1px;opacity:0.5;transition:width .2s ease,opacity .2s ease;z-index:4}
+.card.expanded .card-expand-bar{width:calc(100% - 48px);background:var(--expand-bar-active);opacity:1}
 
-.card-detail-panel{display:none;position:absolute;top:calc(100% + 10px);left:0;background:var(--panel-bg);border:0.5px solid var(--panel-border);border-radius:24px;overflow:hidden;z-index:10;will-change:transform,opacity;box-sizing:border-box;box-shadow:0 4px 16px rgba(0,0,0,0.08)}
-.card-detail-panel.open{display:block;max-height:0;opacity:0;overflow:hidden;transform-origin:top center;transition:max-height .35s cubic-bezier(.22,1,.36,1),opacity .25s ease}
+.card-detail-panel{display:block;position:absolute;top:calc(100% + 10px);left:0;background:var(--panel-bg);border:0.5px solid var(--panel-border);border-radius:24px;overflow:hidden;z-index:10;box-sizing:border-box;box-shadow:0 4px 16px rgba(0,0,0,0.08);max-height:0;opacity:0;pointer-events:none;transition:max-height .25s cubic-bezier(.22,1,.36,1),opacity .15s ease}
+.card-detail-panel.open{max-height:var(--detail-height,none);opacity:1;pointer-events:auto;transition-duration:.35s,.25s}
 .card-detail-panel .detail-inner{padding:14px 16px}
+.detail-panel-actions{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px}
+.detail-collapse{border:0;background:none;font:inherit;font-size:13px;color:var(--text2);padding:0 12px;min-height:36px;cursor:pointer;touch-action:manipulation}
+.detail-collapse:focus-visible{outline:2px solid var(--primary);border-radius:18px}
 .detail-full-link{display:inline-flex;align-items:center;min-height:36px;margin-top:14px;padding:0 16px;border-radius:18px;background:var(--surface-subtle);color:var(--text);font-size:12px;text-decoration:none}
 .detail-full-link:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
-.card-detail-panel.closing{display:block;overflow:hidden;transform-origin:top center;transition:max-height .25s cubic-bezier(.22,1,.36,1),opacity .15s ease;max-height:0;opacity:0}
 
-.card-overlay{position:fixed;top:56px;left:0;right:0;bottom:0;z-index:15;background:rgba(0,0,0,0.5);opacity:0;transition:opacity .25s ease}
-.card-overlay.show{opacity:1}
-.card.overlay-active{z-index:20;position:relative}
+.card-overlay{position:fixed;inset:56px 0 0;z-index:15;background:rgba(0,0,0,0.5);opacity:0;pointer-events:none;touch-action:manipulation;transition:opacity .22s ease}
+.card-overlay.show{opacity:1;pointer-events:auto}
 
 .detail-info{font-size:12px;color:var(--text2);margin-bottom:10px;display:flex;gap:12px;flex-wrap:wrap}
 .detail-info span{color:var(--text);font-weight:500}
@@ -381,7 +389,7 @@ html{scrollbar-gutter:stable}
 .detail-specs li{display:flex;padding:7px 10px;border-bottom:0.5px solid var(--detail-border);gap:10px;align-items:baseline}
 .detail-specs li:nth-last-child(-n+2){border-bottom:none}
 .detail-specs .sk{color:var(--text2);flex-shrink:0;min-width:76px;font-size:11px}
-.detail-specs .sv{color:var(--text);word-break:break-all}
+.detail-specs .sv{min-width:0;color:var(--text);overflow-wrap:anywhere}
 .detail-note{margin-top:10px;font-size:11px;color:var(--detail-note-color);line-height:1.6;font-style:italic;max-width:820px;margin-left:auto;margin-right:auto}
 .proc-phones{margin-top:12px;padding:10px 12px;background:var(--surface-subtle);border-radius:8px}
 .proc-phones-title{font-size:12px;color:var(--detail-label);margin-bottom:6px;font-weight:600}
@@ -414,18 +422,28 @@ html{scrollbar-gutter:stable}
 #sort-buttons{justify-content:flex-end;border-radius:18px}
 .sort-btn{font-size:11px;padding:7px 9px}
 .content{padding:16px}
-.grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px}
-.card{min-height:150px}
-.card.expanded{min-height:180px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px;--card-rest-height:150px}
+.card{min-height:150px;contain-intrinsic-size:160px 150px;contain-intrinsic-size:auto 160px auto 150px}
 .card-head{padding:12px 14px 10px;gap:10px}
 .card-name{font-size:13px;margin-bottom:6px}
 .meta-badge{font-size:10px;padding:1px 5px}
 .power-summary{gap:7px 10px;margin:8px 0 7px}
 .power-stat{flex-basis:52px}
 .power-stat-value{font-size:12px}
+.card-name,.detail-info>div{overflow-wrap:anywhere}
+.card .meta-badge,.card .power-feature{background:color-mix(in srgb,var(--card-bg) 84%,var(--text) 7%);color:var(--text)}
+.card .meta-phone-cpu,.card .power-feature:first-child{background:color-mix(in srgb,var(--card-bg) 85%,var(--primary) 15%);color:var(--accent-text)}
+.card[data-summary] .card-mask{background:linear-gradient(100deg,var(--card-mask-from),var(--card-mask-mid) 32%,var(--card-mask-to) 62%,transparent 90%)}
+.perf-slider-wrap{min-height:24px;margin:0;padding-inline:4px}
+.card[data-cat-type="processor"] .perf-slider{pointer-events:auto;touch-action:pan-y pinch-zoom;cursor:ew-resize;min-height:24px;background-size:100% 5px!important;background-repeat:no-repeat!important;background-position:center!important;box-shadow:none!important}
+.proc-phone-item{display:inline-flex;align-items:center;min-height:32px;max-width:100%;overflow-wrap:anywhere}
+.proc-meta-brand,.proc-meta-release{display:block;line-height:32px}
+.detail-info{gap:6px 12px;line-height:1.5}
 .power-features .power-feature:nth-child(n+3){display:none}
-.detail-specs{font-size:11px;grid-template-columns:1fr}
-.detail-specs .sk{min-width:64px}
+.detail-specs{font-size:12px;grid-template-columns:minmax(0,1fr)}
+.detail-specs .sk{min-width:64px;max-width:38%;overflow-wrap:anywhere}
+.detail-specs li:nth-last-child(2){border-bottom:0.5px solid var(--detail-border)}
+.detail-specs li{padding:8px 4px;line-height:1.55}
 .search-inner{padding:5px 6px}
 .search-inner #search-input{font-size:13px;padding:8px 12px;padding-right:58px}
 .search-inner .search-clear{right:46px}
@@ -435,7 +453,7 @@ html{scrollbar-gutter:stable}
 .fab-toggle:active{transform:scale(0.92)}
 .drawer-mask{display:block;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.4);opacity:0;pointer-events:none;transition:opacity .25s ease}
 .drawer-mask.open{opacity:1;pointer-events:auto}
-.drawer{position:absolute;left:0;top:0;height:100%;width:240px;transform:translateX(-100%);transition:transform .25s cubic-bezier(.22,1,.36,1);padding:20px 0;background:var(--drawer-bg)}
+.drawer{position:absolute;left:0;top:0;height:100%;width:240px;overscroll-behavior:contain;transform:translateX(-100%);transition:transform .25s cubic-bezier(.22,1,.36,1);padding:20px 0;background:var(--drawer-bg)}
 .drawer-mask.open .drawer{transform:translateX(0)}
 .drawer .drawer-title{margin-bottom:12px}
 .drawer-item{min-height:44px;padding:12px 14px;font-size:15px}
@@ -446,6 +464,38 @@ html{scrollbar-gutter:stable}
 }
 @media (prefers-reduced-motion:reduce){.drawer-list::before,.drawer-item,.drawer-item .ico,.drawer-mask,.drawer,.theme-switch-pill,.theme-switch-sub-pill,.theme-option,.theme-manual-summary{transition:none}}
 
+/* 窄屏下多行摘要比普通卡片高，离屏时按分类留位，首次跨行跳转后再沿用实测高度。 */
+@media(max-width:460px){
+  .card[data-cat-type="processor"]{contain-intrinsic-block-size:auto 164px}
+  .card[data-summary="充电宝"]{contain-intrinsic-block-size:auto 186px}
+}
+@media(max-width:374px){
+  .card[data-cat-type="processor"]{contain-intrinsic-block-size:auto 178px}
+  .card[data-summary="充电宝"]{contain-intrinsic-block-size:auto 196px}
+}
+@media (max-width:360px){
+  .proc-detail-info{display:flex;align-items:center}
+  .proc-meta-group{flex:1 0 auto;max-width:100%}
+  .perf-scheme-row{margin-left:auto}
+  .card-head{padding-inline:10px}
+  .content-header{column-gap:8px}
+  .content-title{column-gap:6px}
+}
+/* 触屏保持网格行高，图像和详情只移动、淡入，避免长列表随动画反复布局。 */
+@media (max-width:768px),(pointer:coarse){
+  .card,.card.expanded{min-height:var(--card-rest-height,170px);transition:none}
+  .card-head{filter:none;transition:opacity .2s ease;-webkit-user-select:none;user-select:none}
+  .card:not(.expanded):active .card-expand-bar{transform:translateX(-50%) scaleX(1.6);opacity:.9}
+  .card-mask,.card::before{transition:opacity .22s ease}
+  .card-bg{transition:transform .32s cubic-bezier(.22,1,.36,1),opacity .22s ease}
+  .card[data-cat-type="device"].has-img.expanded .card-bg{background-position:88% center;transform:scale(1.1) translateX(var(--center-shift,0px))}
+  .card-expand-bar{transition:transform .22s cubic-bezier(.22,1,.36,1),opacity .2s ease}
+  .card:not(.expanded):hover .card-expand-bar{width:24px}
+  .card.expanded .card-expand-bar{width:24px;transform:translateX(-50%) scaleX(var(--bar-scale,1))}
+  .card-detail-panel,.card-detail-panel.open{max-height:none;transition:transform .16s ease-in,opacity .15s ease}
+  .card-detail-panel{transform:translateY(-8px)}
+  .card-detail-panel.open{transform:none;transition:transform .26s cubic-bezier(.22,1,.36,1),opacity .2s ease}
+}
 .drawer-page-links{margin:14px 12px;padding-top:10px;border-top:1px solid var(--border)}
 .drawer-page-links a{text-decoration:none}
 /* 图鉴筛选与同类对比 */
@@ -558,7 +608,13 @@ body.has-compare .search-bar-bottom{left:74px}
 @media (min-width:769px){.ex-fab{left:196px}body.has-compare .search-bar-bottom{left:254px}}
 @media (max-width:768px){.ex-fab{left:72px}body.has-compare .search-bar-bottom{left:130px}}
 @media (prefers-reduced-motion:reduce){.search-bar-bottom,.ex-fab,.card::after{transition:none}}
-@media (prefers-reduced-motion:reduce){.card,.card-bg{transition:none}.card:hover{transform:none}.card:hover .card-bg,.card[data-cat-type="processor"]:hover .card-bg{transform:none}.card[data-cat-type="device"].has-img.expanded .card-bg{transform:scale(1.1)}.card.img-loading .card-name{animation:none;background-image:none;-webkit-text-fill-color:var(--text2);color:var(--text2)}}
+@media (prefers-reduced-motion:reduce){
+  .card,.card::before,.card-bg,.card-head,.card-mask,.card-expand-bar,.card-detail-panel,.card-detail-panel.open,.card-overlay{transition:none}
+  .card{animation:none!important}
+  .card:hover,.card:not(.expanded):hover .card-bg{transform:none}
+  .card:not(.expanded):active .card-expand-bar{transform:translateX(-50%)}
+  .card.img-loading .card-name{animation:none;background-image:none;-webkit-text-fill-color:var(--text2);color:var(--text2)}
+}
 .ex-dialog .ex-tray{margin:12px 0;gap:6px}
 .ex-dialog .ex-tray .ex-btn{font-size:12px;padding:6px 9px}
 .ex-context{position:fixed;z-index:300;min-width:150px;padding:5px;border-radius:18px}
@@ -573,8 +629,39 @@ body.has-compare .search-bar-bottom{left:74px}
 .ex-toast:empty{display:none}
 .ex-dialog{width:min(1100px,94vw);max-height:88vh;margin:auto;padding:20px;border:1px solid var(--border);border-radius:24px;color:var(--text);background:var(--card-bg)}
 .ex-dialog::backdrop{background:var(--overlay-bg,rgba(0,0,0,.5));backdrop-filter:blur(5px)}.ex-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.ex-scroll{overflow:auto;max-height:65vh}.ex-table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.6}.ex-table th,.ex-table td{padding:12px;min-width:180px;max-width:300px;border-bottom:1px solid var(--border);vertical-align:top;overflow-wrap:anywhere}.ex-table th:first-child{min-width:110px}.ex-table thead th{position:sticky;top:0;background:var(--card-bg)}.ex-diff{background:var(--primary-bg)}
-@media(max-width:768px){.ex-dialog{padding:14px}}
+html:has(dialog[open]){overflow:hidden}
+#ex-dialog[open]{display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:contain}
+#ex-dialog .ex-heading,#ex-dialog label,#ex-dialog .ex-note{flex:none}
+#ex-dialog .ex-tray{flex:none;max-height:18vh;overflow:auto;overscroll-behavior:contain;padding:3px}
+#ex-dialog .ex-tray .ex-btn{max-width:100%;overflow-wrap:anywhere}
+.ex-scroll{overflow:auto;scrollbar-gutter:stable;max-height:65vh;min-height:0;overscroll-behavior:contain}
+.ex-table{--label-width:110px;--device-width:180px;table-layout:fixed;border-collapse:separate;border-spacing:0;width:100%;min-width:calc(var(--label-width) + var(--device-width) * var(--device-count));font-size:13px;line-height:1.6}
+.ex-table th,.ex-table td{padding:12px;border-bottom:1px solid var(--border);vertical-align:top;overflow-wrap:anywhere}
+.ex-table th:first-child{position:sticky;left:0;z-index:1;width:var(--label-width);background:var(--modal-solid,var(--card-bg));box-shadow:1px 0 var(--border)}
+.ex-table thead th{position:sticky;top:0;z-index:2;background:var(--card-bg)}
+.ex-table thead th:first-child{z-index:3}
+.ex-diff{background:var(--primary-bg)}
+.ex-diff th:first-child{background-image:linear-gradient(var(--primary-bg),var(--primary-bg))}
+@media(max-width:768px){
+  .ex-dialog{padding:14px}
+  .ex-table{--label-width:84px;--device-width:124px;font-size:12px}
+  @supports (width:1cqw){
+    .ex-scroll{container-type:inline-size}
+    .ex-table{--device-width:max(116px, (100cqw - var(--label-width)) / 2)}
+  }
+  .ex-table th,.ex-table td{padding:10px 8px}
+}
+@media(min-width:769px) and (max-width:1024px){
+  .ex-table{--label-width:96px;--device-width:132px}
+}
+@media(max-height:520px){
+  #ex-dialog[open]{max-height:96vh;max-height:96dvh;overflow:auto}
+  #ex-dialog .ex-heading{margin-bottom:4px}
+  #ex-dialog .ex-tray{flex-wrap:nowrap;margin-block:4px;max-height:none}
+  #ex-dialog .ex-tray .ex-btn{flex:none;white-space:nowrap;max-width:none}
+  #ex-dialog .ex-note{margin-block:4px}
+  .ex-scroll{min-height:100px}
+}
 </style>
 <link rel="stylesheet" href="themes/dark.css">
 <link rel="stylesheet" href="themes/default.css">
@@ -690,12 +777,12 @@ body.has-compare .search-bar-bottom{left:74px}
     </footer>
   </main>
 </div>
-<button type="button" class="fab-toggle glass" id="drawer-toggle" aria-label="打开分类"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+<button type="button" class="fab-toggle glass" id="drawer-toggle" aria-controls="drawer-mask" aria-expanded="false" aria-label="打开分类"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
 <button type="button" class="ex-fab glass" id="ex-compare" aria-label="对比清单，已选 0 款" aria-hidden="true" tabindex="-1"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16M17 4v16M3 8h8M13 16h8"/></svg><span class="ex-fab-count" id="ex-count">0</span></button>
 
 <div class="search-bar-bottom glass" id="search-bar-bottom">
   <div class="search-inner">
-    <input type="text" id="search-input" placeholder="搜索设备或参数..." aria-label="搜索设备或参数" maxlength="100">
+    <input type="text" id="search-input" enterkeyhint="search" placeholder="搜索设备或参数" aria-label="搜索设备或参数" maxlength="100">
     <button type="button" id="search-clear" class="search-clear" aria-label="清除搜索">&times;</button>
     <button type="button" id="search-btn" class="search-btn" aria-label="搜索"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></button>
   </div>
@@ -729,7 +816,7 @@ body.has-compare .search-bar-bottom{left:74px}
   </div>
 </div>
 
-<dialog class="ex-dialog" id="ex-dialog" aria-labelledby="ex-compare-title"><div class="ex-heading"><h2 id="ex-compare-title">设备对比</h2><button type="button" class="ex-btn" id="ex-close">关闭</button></div><div class="ex-tray" id="ex-tray" aria-label="已选对比设备"></div><label><input type="checkbox" id="ex-differences"> 只看差异</label><p class="ex-note">最多对比 4 款同类设备。底色标出差异；“未收录”不表示不支持。</p><div class="ex-scroll" id="ex-table" tabindex="0" aria-label="对比参数表，可横向滚动"></div></dialog>
+<dialog class="ex-dialog" id="ex-dialog" aria-labelledby="ex-compare-title"><div class="ex-heading"><h2 id="ex-compare-title">设备对比</h2><button type="button" class="ex-btn" id="ex-close">关闭</button></div><div class="ex-tray" id="ex-tray" aria-label="已选对比设备"></div><label><input type="checkbox" id="ex-differences"> 只看差异</label><p class="ex-note">最多对比 4 款同类设备，底色标出差异。</p><div class="ex-scroll" id="ex-table" tabindex="0" aria-label="对比参数表，可横向滚动"></div></dialog>
 <dialog class="ex-dialog ex-copy-dialog" id="ex-copy-dialog" aria-labelledby="ex-copy-title"><div class="ex-heading"><h2 id="ex-copy-title">复制参数</h2><button type="button" class="ex-btn" id="ex-copy-close">关闭</button></div><p class="ex-note">浏览器未能自动复制。可按 Ctrl+C、⌘C，或长按下方文字复制。</p><textarea class="ex-copy-text" id="ex-copy-text" readonly aria-label="设备参数，已选中待复制"></textarea></dialog>
 <script src="db/processors.js"></script>
 <script src="db/phones.js"></script>
@@ -848,7 +935,11 @@ function applyThemeState(refresh) {
   root.setAttribute('data-theme-mode', themeMode);
   root.setAttribute('data-theme-preset', themePreset);
   updateThemeIcon();
-  if (refresh !== false) refreshAllSliders();
+  if (refresh !== false) {
+    refreshAllSliders();
+    updatePanelPosition();
+    updateCategoryIndicator();
+  }
 }
 function cancelThemeTransition() {
   if (themeTransition) { themeTransition.skipTransition(); themeTransition = null; }
@@ -924,7 +1015,7 @@ window._hmt = window._hmt || [];
 })();
 
 var IMG_V = '20261220-1';
-var imgCache = {};
+const imgCache = new WeakMap();
 var devices = [];
 var processorsMap = {};
 var sortCache = new Map();
@@ -952,33 +1043,26 @@ initDatabase();
 function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/`/g,'&#96;'); }
 
 let searchQuery = '';
-var searchBar = document.getElementById('search-bar-bottom');
-
-document.addEventListener('click', function(e) {
-  if (!searchBar.contains(e.target)) document.getElementById('search-input').blur();
-});
-
+let sortByMatch = false;
+const searchBar = document.getElementById('search-bar-bottom');
+const searchInput = document.getElementById('search-input');
 searchBar.addEventListener('click', function(e) {
-  document.getElementById('search-input').focus();
+  if (!e.target.closest('button, input')) searchInput.focus();
 });
 
 function handleSearch() {
-    const input = document.getElementById('search-input');
-    if (!input) return;
-    searchQuery = input.value.toLowerCase().trim();
-    toggleClearBtn();
-    if (currentCat === '处理器') renderProcessors(); else render();
-    document.getElementById('search-input').blur();
+  searchQuery = searchInput.value.toLowerCase().trim();
+  sortByMatch = Boolean(searchQuery);
+  searchInput.blur();
+  toggleClearBtn();
+  window.scrollTo(0, 0);
+  updateSortButtons();
+  exRender();
 }
 
 function clearSearch() {
-    const input = document.getElementById('search-input');
-    if (!input) return;
-    input.value = '';
-    searchQuery = '';
-    toggleClearBtn();
-    if (currentCat === '处理器') renderProcessors(); else render();
-    document.getElementById('search-input').blur();
+  searchInput.value = '';
+  handleSearch();
 }
 
 function toggleClearBtn() {
@@ -1114,16 +1198,25 @@ function brandMatch(brandField, searchBrands) {
   return false;
 }
 
-function smartSearch(d) {
+function prepareSearch() {
+  const brandParts = extractBrandFromQuery(searchQuery);
+  return {
+    brandParts,
+    brands: brandParts && brandParts.brand ? getBrandNames(brandParts.brand) : [],
+    tokens: tokenize(searchQuery),
+    normalized: searchQuery.replace(/[\s\-_]/g, '')
+  };
+}
+
+function smartSearch(d, query) {
   if (!searchQuery) return 100;
   let score = 0; const sq = searchQuery;
   const useLite = currentCat === '全部';
   const indexMap = useLite ? _searchIndexLite : _searchIndex;
   const index = indexMap.get(d);
   if (!index) return 0;
-  const brandParts = extractBrandFromQuery(sq);
+  const {brandParts, brands: searchBrands} = query;
   if (brandParts && brandParts.brand) {
-    const searchBrands = getBrandNames(brandParts.brand);
     if (!brandMatch(d.brand, searchBrands) && !brandMatch(d.name, searchBrands)) return 0;
     if (brandParts.rest) {
       const restNorm = brandParts.rest.replace(/[\s\-_]/g, '').toLowerCase();
@@ -1135,8 +1228,8 @@ function smartSearch(d) {
     }
     return score;
   }
-  if (index.text.indexOf(sq) !== -1 || index.textNorm.indexOf(sq.replace(/[\s\-_]/g, '')) !== -1) score = Math.max(score, 90);
-  const tokens = tokenize(sq);
+  if (index.text.indexOf(sq) !== -1 || index.textNorm.indexOf(query.normalized) !== -1) score = Math.max(score, 90);
+  const tokens = query.tokens;
   if (tokens.length > 1) {
     let allHit = true;
     for (let i = 0; i < tokens.length; i++) { if (!tokenInIndex(d, tokens[i], indexMap)) { allHit = false; break; } }
@@ -1156,13 +1249,12 @@ function smartSearch(d) {
   return score;
 }
 
-function smartProcSearch(p) {
+function smartProcSearch(p, query) {
   if (!searchQuery) return 100;
   let score = 0; const sq = searchQuery; const index = _procSearchIndex.get(p);
   if (!index) return 0;
-  const brandParts = extractBrandFromQuery(sq);
+  const {brandParts, brands: searchBrands} = query;
   if (brandParts && brandParts.brand) {
-    const searchBrands = getBrandNames(brandParts.brand);
     if (!brandMatch(p.brand, searchBrands) && !brandMatch(p.name, searchBrands)) return 0;
     if (brandParts.rest) {
       const restNorm = brandParts.rest.replace(/[\s\-_]/g, '');
@@ -1174,8 +1266,8 @@ function smartProcSearch(p) {
     }
     return score;
   }
-  if (index.text.indexOf(sq) !== -1 || index.textNorm.indexOf(sq.replace(/[\s\-_]/g, '')) !== -1) score = Math.max(score, 90);
-  const tokens = tokenize(sq);
+  if (index.text.indexOf(sq) !== -1 || index.textNorm.indexOf(query.normalized) !== -1) score = Math.max(score, 90);
+  const tokens = query.tokens;
   if (tokens.length > 1) {
     let allHit = true;
     for (let i = 0; i < tokens.length; i++) { if (!tokenInIndex(p, tokens[i])) { allHit = false; break; } }
@@ -1213,8 +1305,33 @@ function sortKeysByCategory(keys, category) {
   return ordered.concat(rest);
 }
 
-function toggleModal(mask, onOpen) { if (onOpen && !mask.classList.contains('open')) onOpen(); mask.classList.toggle('open'); if (mask.classList.contains('open')) { document.body.style.overflow = 'hidden'; requestAnimationFrame(function() { void mask.offsetWidth; }); } else { document.body.style.overflow = ''; } }
-function toggleChangelog() { toggleModal(document.getElementById('changelog-mask')); }
+function trapTab(event, container) {
+  const controls = [...container.querySelectorAll('a[href], button:not(:disabled):not([tabindex="-1"]), [tabindex="0"]')];
+  const current = controls.indexOf(document.activeElement);
+  if (!controls.length) return;
+  if (current < 0 || (event.shiftKey ? current === 0 : current === controls.length - 1)) {
+    event.preventDefault();
+    controls[event.shiftKey ? controls.length - 1 : 0].focus();
+  }
+}
+
+let modalTrigger = null;
+function toggleModal(mask, onOpen) {
+  if (mask.classList.contains('open')) {
+    mask.classList.remove('open');
+    document.body.style.overflow = '';
+    if (modalTrigger && modalTrigger.isConnected) modalTrigger.focus({ preventScroll: true });
+    modalTrigger = null;
+    return;
+  }
+  modalTrigger = document.activeElement;
+  if (onOpen) onOpen();
+  mask.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  mask.querySelector('.modal-scroll').scrollTop = 0;
+  mask.querySelector('button').focus({ preventScroll:true });
+}
+function toggleChangelog() { toggleModal(document.getElementById('changelog-mask'), renderChangelog); }
 function toggleAbout() { toggleModal(document.getElementById('about-mask'), renderPerfTable); }
 
 function renderPerfTable() {
@@ -1232,7 +1349,9 @@ function renderPerfTable() {
 }
 
 function renderChangelog() {
-  const list = document.getElementById('changelog-list'); let html = '';
+  const list = document.getElementById('changelog-list');
+  if (list.childElementCount) return;
+  let html = '';
   for (let i = 0; i < changelogs.length; i++) {
     const c = changelogs[i];
     html += '<li><div class="changelog-date">' + esc(c.date) + ' · ' + esc(c.ver) + '</div>' + esc(c.text);
@@ -1297,67 +1416,110 @@ function setProcessorPerfScheme(id, scheme) {
   const p = getProcById(id);
   if (!p || !Object.prototype.hasOwnProperty.call(getPerfSchemes(p.specs), scheme)) return false;
   selectedPerfSchemes.set(id, scheme);
-  precomputeSortKeys();
-  detailCache = {};
+  // 仅该芯片及其搭载机型的相对性能和详情依赖这次切换。
+  const score = getProcessorPerfResult(p).value;
+  sortCache.get(p).perf = score;
+  delete detailCache['processor-' + id];
+  for (const device of devices) {
+    if (device.processor_id !== id) continue;
+    sortCache.get(device).perf = score;
+    delete detailCache['device-' + device.id];
+  }
   return true;
 }
 
 var detailCache = {};
 let activePanel = null;
-function closeActivePanel() {
-  if (!activePanel) return;
-  const grid = document.getElementById('grid'), old = activePanel;
-  var parentCard = old.parentNode;
-  if (parentCard && parentCard.classList.contains('card')) {
-    parentCard.classList.remove('expanded');
-    parentCard.setAttribute('aria-expanded', 'false');
-    parentCard.classList.remove('overlay-active');
-    panelObserver.unobserve(parentCard);
-    panelObserver.unobserve(old);
-    var idx = parentCard.dataset.idx;
-    if (idx && _observeMap[idx]) delete _observeMap[idx];
-    var bar = parentCard.querySelector('.card-expand-bar');
-    if (bar) bar.classList.remove('expanding');
-  }
-  removeOverlay();
-  activePanel = null;
-  document.querySelectorAll('.card').forEach(function(card) { card.style.contentVisibility = ''; });
-  grid.style.paddingBottom = '';
-  old.style.maxHeight = old.scrollHeight + 'px';
-  old.classList.add('closing');
-  void old.offsetHeight;
-  old.classList.remove('open'); old.style.maxHeight = '0'; old.style.opacity = '0';
-  setTimeout(function() {
-    if (old.parentNode) old.parentNode.removeChild(old);
-    if (parentCard && (!activePanel || activePanel.parentNode !== parentCard)) {
-      parentCard.style.overflow = '';
-      parentCard.style.contain = '';
-      parentCard.style.zIndex = '';
-      parentCard.style.borderRadius = '';
-      parentCard.style.boxShadow = '';
-    }
-  }, 300);
+let closingPanel = null;
+let panelCloseTimer;
+const panelGrid = document.getElementById('grid');
+const panelHeader = document.querySelector('.topbar');
+const mobileCardMotion = matchMedia('(max-width:768px), (pointer:coarse)');
+
+function finishPanelClose() {
+  if (!closingPanel) return;
+  clearTimeout(panelCloseTimer);
+  const card = closingPanel.parentElement;
+  closingPanel.remove();
+  closingPanel = null;
+  if (card) card.classList.remove('panel-closing');
 }
-let resizeTick = false;
-window.addEventListener('resize', function() {
-  if (resizeTick) return;
-  resizeTick = true;
-  requestAnimationFrame(function() {
-    updatePanelPosition();
-    updateCategoryIndicator();
-    resizeTick = false;
-  });
-}, { passive: true });
+
+function closeActivePanel(immediate = false) {
+  finishPanelClose();
+  if (!activePanel) return;
+  const panel = activePanel, card = panel.parentElement;
+  activePanel = null;
+  panelObserver.unobserve(card);
+  panelObserver.unobserve(panel);
+  if (detailSizeObserver) detailSizeObserver.disconnect();
+  delete _observeMap[card.dataset.idx];
+  card.setAttribute('aria-expanded', 'false');
+  card.classList.replace('expanded', 'panel-closing');
+  card.querySelector('.card-expand-bar').classList.remove('expanding');
+  panel.inert = true;
+  panel.classList.replace('open', 'closing');
+  panelGrid.style.paddingBottom = '';
+  removeOverlay();
+  closingPanel = panel;
+  if (immediate || springPreference.matches || document.hidden) finishPanelClose();
+  else panelCloseTimer = setTimeout(finishPanelClose, mobileCardMotion.matches ? 180 : 270);
+}
+
+// 在改动卡片前一次读取几何信息。方形实图由 88% 锚点平移到卡片中心。
+function positionPanel(panel, card) {
+  const gridRect = panelGrid.getBoundingClientRect();
+  const cardRect = card.getBoundingClientRect();
+  const border = card.clientLeft;
+  panel.style.left = (gridRect.left - cardRect.left - border) + 'px';
+  panel.style.width = gridRect.width + 'px';
+  panel.style.top = 'calc(100% + ' + (10 + border) + 'px)';
+  if (!mobileCardMotion.matches) return cardRect;
+  const bg = card.querySelector('.card-bg');
+  const bar = card.querySelector('.card-expand-bar');
+  if (bg) bg.style.setProperty('--center-shift', (-.38 * Math.max(0, cardRect.width - cardRect.height)) + 'px');
+  bar.style.setProperty('--bar-scale', String(Math.max(1, (cardRect.width - border * 2 - 48) / 24)));
+  return cardRect;
+}
+
+let panelContentHeight = 0;
+function sizePanel(panel) {
+  // 该读取同步建立初态，展开不依赖下一帧。收起直接使用已测量的高度。
+  const height = panel.scrollHeight;
+  panelContentHeight = height;
+  const fullHeight = height + 2 * panel.clientTop;
+  if (!mobileCardMotion.matches) panel.style.setProperty('--detail-height', fullHeight + 'px');
+  panelGrid.style.paddingBottom = 'calc(' + fullHeight + 'px + var(--searchbar-clearance, 72px) + 10px)';
+}
+
 function updatePanelPosition() {
   if (!activePanel) return;
-  const expandedCard = document.querySelector('.card.expanded');
-  if (!expandedCard) return;
-  const grid = document.getElementById('grid');
-  const gridRect = grid.getBoundingClientRect(), cardRect = expandedCard.getBoundingClientRect();
-  activePanel.style.left = -(cardRect.left - gridRect.left) + 'px';
-  activePanel.style.width = gridRect.width + 'px';
-  grid.style.paddingBottom = 'calc(' + activePanel.scrollHeight + 'px + var(--searchbar-clearance, 72px) + 10px)';
+  const headerHeight = panelHeader.offsetHeight;
+  positionPanel(activePanel, activePanel.parentElement);
+  if (cardOverlay) cardOverlay.style.top = headerHeight + 'px';
+  sizePanel(activePanel);
 }
+
+const detailSizeObserver = typeof ResizeObserver === 'function' ? new ResizeObserver(entries => {
+  if (!activePanel) return;
+  for (const entry of entries) {
+    if (entry.target !== activePanel.firstElementChild) continue;
+    const size = entry.borderBoxSize && entry.borderBoxSize[0];
+    if (!size || Math.round(size.blockSize) !== panelContentHeight) sizePanel(activePanel);
+  }
+}) : null;
+let previousWidth = window.innerWidth;
+let resizeTick = false;
+window.addEventListener('resize', function() {
+  if (resizeTick || previousWidth === window.innerWidth) return;
+  resizeTick = true;
+  requestAnimationFrame(function() {
+    resizeTick = false;
+    previousWidth = window.innerWidth;
+    updatePanelPosition();
+    updateCategoryIndicator();
+  });
+}, { passive: true });
 
 function parseMaxPower(d) { const pw = (d.specs || {})['最大功率'] || ''; const m = pw.match(/(\d+(?:\.\d+)?)\s*W/i); return m ? Number(m[1]) : null; }
 function parseSinglePortPower(d) {
@@ -1397,13 +1559,13 @@ function parseCapacity(d) { const cap = (d.specs || {})['电池容量'] || ''; c
 function precomputeSortKeys() {
   for (let i = 0; i < devices.length; i++) {
     const d = devices[i];
-    sortCache.set(d, { total_power: parseMaxPower(d), single_power: parseSinglePortPower(d), capacity: parseCapacity(d), perf: calculatePerfRatio(d), release_date: d.release_date || '', earBattery: exValue(d,'earBattery'), totalBattery: exValue(d,'totalBattery') });
+    sortCache.set(d, { total_power: parseMaxPower(d), single_power: parseSinglePortPower(d), capacity: parseCapacity(d), perf: calculatePerfRatio(d), release_date: d.release_date || null, earBattery: exValue(d,'earBattery'), totalBattery: exValue(d,'totalBattery') });
   }
   if (typeof processors !== 'undefined') {
     for (let i = 0; i < processors.length; i++) {
       const p = processors[i];
       const perf = getProcessorPerfResult(p);
-      sortCache.set(p, { perf: perf ? perf.value : null, release_date: (p.specs || {})['发布日期'] || '', name: p.name || '' });
+      sortCache.set(p, { perf: perf ? perf.value : null, release_date: (p.specs || {})['发布日期'] || null, name: p.name || '' });
     }
   }
 }
@@ -1426,9 +1588,9 @@ function updateSortButtons() {
   if (!hasField) { currentSortField = 'release_date'; currentSortDir = 'desc'; }
   let html = '';
   for (let j = 0; j < list.length; j++) {
-    const b = list[j], active = currentSortField === b.f;
+    const b = list[j], active = !sortByMatch && currentSortField === b.f;
     const arrow = active ? (currentSortDir === 'desc' ? ' ↓' : ' ↑') : '';
-    html += '<button type="button" class="sort-btn' + (active ? ' active' : '') + '" data-sort-field="' + b.f + '">' + b.l + (active ? '<span>' + arrow + '</span>' : '') + '</button>';
+    html += '<button type="button" class="sort-btn' + (active ? ' active' : '') + '" data-sort-field="' + b.f + '" aria-pressed="' + active + '">' + b.l + (active ? '<span>' + arrow + '</span>' : '') + '</button>';
   }
   const container = document.getElementById('sort-buttons');
   if (container) container.innerHTML = html;
@@ -1437,10 +1599,14 @@ function updateSortButtons() {
 let currentCat = '全部', currentSortField = 'release_date', currentSortDir = 'desc';
 
 function toggleSort(field) {
-  if (currentSortField === field) currentSortDir = currentSortDir === 'desc' ? 'asc' : 'desc';
+  const restoreFocus = document.activeElement.matches('.sort-btn');
+  if (!sortByMatch && currentSortField === field) currentSortDir = currentSortDir === 'desc' ? 'asc' : 'desc';
   else { currentSortField = field; currentSortDir = 'desc'; }
+  sortByMatch = false;
+  window.scrollTo(0, 0);
   updateSortButtons();
-  if (currentCat === '处理器') renderProcessors(); else render();
+  exRender();
+  if (restoreFocus) document.querySelector('.sort-btn.active').focus({preventScroll:true});
 }
 
 function sortDevices(list) {
@@ -1487,7 +1653,7 @@ let detailData = [];
 
 function buildDeviceDetail(d, i) {
   const isMobileDevice = d.category === '手机' || d.category === '平板';
-  let detailHtml = '', detailInfo = '';
+  let detailHtml = '<h3 class="detail-device-name">' + esc(d.name) + '</h3>', detailInfo = '';
   if (d.brand) detailInfo += '<div>品牌：<span>' + esc(d.brand) + '</span></div>';
   if (d.model) detailInfo += '<div>型号：<span>' + esc(d.model) + '</span></div>';
   if (d.price) detailInfo += '<div>价格：<span>' + esc(d.price) + '</span></div>';
@@ -1523,106 +1689,81 @@ function buildDeviceDetail(d, i) {
   return detailHtml;
 }
 
-function buildCardBg(item, isProcessor) {
-  var bg, mask = '<div class="card-mask"></div>';
-  var catMap = {'手机':'phones','平板':'tablets','充电器':'chargers','充电宝':'powerbanks','耳机':'earphones'};
-  var cat = catMap[item.category] || '';
-  var exts = ['.webp'];
-  var brand = item.brand || '';
-  var candidates = [];
-  if (item.image) candidates.push(item.image);
-  if (cat) {
-    var names = [];
-    if (item.id) names.push(item.id);
-    if (item.model) names.push(item.model);
-    if (item.name) names.push(item.name.replace(/\s+/g, ''));
-    // 生成多种命名风格的候选路径
-    for (var n = 0; n < names.length; n++) {
-      var rawName = names[n];
-      for (var e = 0; e < exts.length; e++) {
-        var ext = exts[e];
-        var path = 'db/images/' + cat + '/' + rawName + ext;
-        if (candidates.indexOf(path) === -1) candidates.push(path);
-        var noHyphen = rawName.replace(/-/g, '');
-        if (noHyphen !== rawName) {
-          var path2 = 'db/images/' + cat + '/' + noHyphen + ext;
-          if (candidates.indexOf(path2) === -1) candidates.push(path2);
-        }
-        var capitalized = rawName.replace(/(^|-)([a-z])/g, function(m, p1, p2) { return (p1 || '') + p2.toUpperCase(); });
-        if (capitalized !== rawName) {
-          var path3 = 'db/images/' + cat + '/' + capitalized + ext;
-          if (candidates.indexOf(path3) === -1) candidates.push(path3);
-        }
-        var capNoHyphen = capitalized.replace(/-/g, '');
-        if (capNoHyphen !== rawName) {
-          var path4 = 'db/images/' + cat + '/' + capNoHyphen + ext;
-          if (candidates.indexOf(path4) === -1) candidates.push(path4);
-        }
+const processorLogos = {
+  '高通': 'logo/高通logo.png', '联发科': 'logo/联发科logo.png', '苹果': 'logo/苹果logo.png',
+  '华为': 'logo/海思logo.png', '小米': 'logo/小米logo.svg'
+};
+function imageCandidates(item, isProcessor) {
+  const paths = new Set();
+  if (item.image) paths.add(item.image);
+  if (isProcessor) {
+    const logo = processorLogos[(item.brand || '').split(' ')[0]];
+    if (logo) paths.add(logo);
+  } else {
+    const folder = exCategoryNames[item.category];
+    if (!folder) return [];
+    const name = (item.name || '').replace(/\s+/g, '');
+    const preferred = item.category === '手机' || item.category === '平板' ? name : item.model;
+    const names = [preferred, item.id, item.model, name].filter(Boolean);
+    for (const raw of new Set(names)) {
+      const capitalized = raw.replace(/(^|-)([a-z])/g, (_, prefix, ch) => prefix + ch.toUpperCase());
+      for (const variant of [raw, raw.replace(/-/g, ''), capitalized, capitalized.replace(/-/g, '')]) {
+        paths.add('db/images/' + folder + '/' + variant + '.webp');
       }
     }
   }
-  // 处理器使用品牌标识；手机、充电器和充电宝只使用设备实图。
-  if (isProcessor) {
-    var processorLogos = {
-      '高通': 'logo/高通logo.png',
-      '联发科': 'logo/联发科logo.png',
-      '苹果': 'logo/苹果logo.png',
-      '华为': 'logo/海思logo.png',
-      '小米': 'logo/小米logo.svg'
-    };
-    var logoPath = processorLogos[brand.split(' ')[0]];
-    if (logoPath && candidates.indexOf(logoPath) === -1) candidates.push(logoPath);
-  }
-  if (candidates.length) {
-    bg = '<div class="card-bg bg-init" data-img-candidates="' + esc(JSON.stringify(candidates)) + '"></div>';
-  } else {
-    bg = '<div class="card-bg"></div>';
-  }
-  return bg + mask;
+  return [...paths];
 }
 
-function tryLoadImage(bg, candidates, idx, card) {
-  if (idx >= candidates.length) {
-    // 所有图片都失败，留空白背景
-    stopImgShimmer(card);
-    bg.classList.remove('bg-init');
+const cardBackground = '<div class="card-picture"><div class="card-bg bg-init"></div></div><div class="card-mask"></div>';
+
+function showCardImage(card, bg, url) {
+  stopImgShimmer(card);
+  if (url) {
+    bg.style.backgroundImage = 'url(' + JSON.stringify(url) + ')';
+    card.classList.add('has-img');
+  }
+  bg.classList.remove('bg-init');
+}
+
+function loadImageForCard(card) {
+  if (!card.isConnected) return;
+  const entry = detailData[card.dataset.idx];
+  if (!entry) return;
+  const bg = card.querySelector('.card-bg');
+  const item = entry.ref;
+  const cached = imgCache.get(item);
+  if (cached) {
+    showCardImage(card, bg, cached);
     return;
   }
-  var src = candidates[idx];
-  var srcV = src + '?v=' + IMG_V;
-  // JS内存缓存：已加载过的图片直接使用，跳过网络请求
-  if (imgCache[srcV]) {
-    stopImgShimmer(card);
-    bg.style.backgroundImage = 'url(' + imgCache[srcV] + ')';
-    if (card && card.isConnected) card.classList.add('has-img');
-    bg.classList.remove('bg-init');
-    requestAnimationFrame(function() { bg.classList.add('bg-init'); requestAnimationFrame(function() { bg.classList.remove('bg-init'); }); });
-    return;
+  const candidates = imageCandidates(item, entry.type === 'processor');
+  let index = 0;
+  function tryNext() {
+    if (!card.isConnected) return;
+    if (index === candidates.length) {
+      showCardImage(card, bg, '');
+      return;
+    }
+    const url = candidates[index++] + '?v=' + IMG_V;
+    const img = new Image();
+    img.decoding = 'async';
+    // 超时后解除旧请求的回调，迟到的响应不能覆盖下一个候选。
+    const timer = setTimeout(() => finish(false), 5000);
+    function finish(ok) {
+      clearTimeout(timer);
+      img.onload = img.onerror = null;
+      if (!ok) { tryNext(); return; }
+      imgCache.set(item, url);
+      if (card.isConnected) showCardImage(card, bg, url);
+    }
+    img.onload = () => finish(true);
+    img.onerror = () => finish(false);
+    img.src = url;
+    if (img.complete && img.naturalWidth) finish(true);
   }
-  var img = new Image();
-  img.decoding = 'async';
-  var done = false;
-  var timer = setTimeout(function() { if (!done && !img.complete) img.onerror && img.onerror(); }, 5000);
-  function onSuccess() {
-    if (done) return; done = true;
-    clearTimeout(timer);
-    stopImgShimmer(card);
-    if (!bg.isConnected) return;
-    imgCache[srcV] = srcV;
-    bg.style.backgroundImage = 'url(' + srcV + ')';
-    if (card && card.isConnected) card.classList.add('has-img');
-    bg.classList.remove('bg-init');
-    requestAnimationFrame(function() { bg.classList.add('bg-init'); requestAnimationFrame(function() { bg.classList.remove('bg-init'); }); });
-  }
-  img.onload = onSuccess;
-  img.onerror = function() {
-    if (done) return;
-    clearTimeout(timer);
-    // 首个候选常因命名风格不匹配而失败（后续变体仍可能命中），扫光维持到全部候选用完
-    tryLoadImage(bg, candidates, idx + 1, card);
-  };
-  img.src = srcV;
-  if (img.complete) onSuccess();
+  if (candidates.length) startImgShimmer(card);
+  tryNext();
 }
 
 var _imgIO = null;
@@ -1645,52 +1786,96 @@ function stopImgShimmer(card) {
   }
   card.classList.remove('img-loading');
 }
-function bindImgErrors(container) {
-  var els = container.querySelectorAll('.card-bg[data-img-candidates]');
-  if (!els.length) return;
-  if ('IntersectionObserver' in window) {
-    if (_imgIO) _imgIO.disconnect();
-    _imgIO = new IntersectionObserver(function(entries) {
-      for (var i = 0; i < entries.length; i++) {
-        if (entries[i].isIntersecting) {
-          _imgIO.unobserve(entries[i].target);
-          loadImageForBg(entries[i].target);
-        }
+function observeCardImages(grid) {
+  // 观察卡片外框，在临近视口时再解析图片路径，避免唤醒屏幕外的内容。
+  if ('IntersectionObserver' in window && !_imgIO) {
+    _imgIO = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        _imgIO.unobserve(entry.target);
+        loadImageForCard(entry.target);
       }
     }, { rootMargin: '300px' });
-    els.forEach(function(el) { _imgIO.observe(el); });
-  } else {
-    els.forEach(function(el) { loadImageForBg(el); });
+  }
+  for (const card of grid.children) {
+    if (_imgIO) _imgIO.observe(card);
+    else loadImageForCard(card);
   }
 }
 
-function loadImageForBg(bg) {
-  var raw = bg.getAttribute('data-img-candidates');
-  if (!raw) return;
-  var candidates;
-  try { candidates = JSON.parse(raw); } catch(e) { return; }
-  if (!candidates || !candidates.length) return;
-  var card = bg.closest('.card');
-  startImgShimmer(card);
-  tryLoadImage(bg, candidates, 0, card);
+const deviceSummaries = new WeakMap();
+function deviceSummary(d) {
+  if (deviceSummaries.has(d)) return deviceSummaries.get(d);
+  let html = '';
+  if (d.category === '手机' || d.category === '平板') {
+    html = '<div class="card-meta">';
+    for (const tag of getPhoneSummary(d)) {
+      html += '<span class="meta-badge ' + tag.cls + '">' + esc(tag.text) + '</span>';
+    }
+    html += '</div>';
+  } else {
+    const summary = getSummary(d);
+    const stats = [];
+    if (d.category === '耳机') {
+      for (const [label,unit] of [['单耳续航','小时'], ['总续航','小时'], ['降噪深度','dB']]) {
+        const value = exNumber(d.specs[label], unit);
+        if (value !== null) stats.push([value + unit, label]);
+      }
+    }
+    if (d.category === '充电宝' && summary.capacity) {
+      const capacity = summary.capacity.match(/\d+\s*mAh/i);
+      stats.push([capacity ? capacity[0] : summary.capacity, '容量']);
+    }
+    if (summary.power) stats.push([summary.power, '最大功率']);
+    if (d.category === '充电宝' && summary.weight) stats.push([summary.weight, '重量']);
+    if (d.category === '充电器' && summary.port) stats.push([summary.port, '接口配置']);
+    if (stats.length) {
+      html += '<div class="power-summary">';
+      for (const [value,label] of stats) {
+        html += '<div class="power-stat' + (label === '最大功率' ? ' is-primary' : '') +
+          '"><span class="power-stat-value">' + esc(value) + '</span><span class="power-stat-label">' + label + '</span></div>';
+      }
+      html += '</div>';
+    }
+    if (summary.features.length) {
+      html += '<div class="power-features">';
+      for (const feature of summary.features) html += '<span class="power-feature">' + esc(feature) + '</span>';
+      html += '</div>';
+    }
+  }
+  deviceSummaries.set(d, html);
+  return html;
 }
 
 function renderCards(items, type) {
   const grid = document.getElementById('grid');
   document.getElementById('device-count').textContent = items.length + ' 款';
   exSyncFilters();
+  closeActivePanel(true);
+  if (type === 'device' && items.length && detailData.length === items.length &&
+      items.every((item, i) => detailData[i].ref === item)) return;
+  if (_imgIO) _imgIO.disconnect();
+  detailData = [];
   if (items.length === 0) {
-    closeActivePanel(); detailData = [];
     const label = type === 'processor' ? '处理器' : '设备';
     const emptyMsg = searchQuery ? '未找到与「' + esc(searchQuery) + '」相关的' + label : '暂无' + label;
     grid.innerHTML = '<div class="empty" role="status"><svg class="ico" aria-hidden="true"><use href="#i-empty"/></svg><p>' + emptyMsg + '</p></div>';
     return;
   }
-  closeActivePanel(); detailData = [];
+
+  const firstPaint = !grid.firstElementChild && !springPreference.matches;
   let html = '';
   for (let i = 0; i < items.length; i++) {
-    const item = items[i];
-    const delaySec = i < 12 ? Math.min(i * 0.04, 0.6) : -1;
+    const item = items[i], key = exKey(item);
+    detailData[i] = { type, ref:item };
+    const selected = exSelected.has(key) ? ' ex-selected' : '';
+    const power = type === 'device' && item.category !== '手机' && item.category !== '平板';
+    const summary = power ? ' data-summary="' + esc(item.category) + '"' : '';
+    const entry = firstPaint && i < 12 ? ' style="animation:fadeIn .26s ease ' + i * .024 + 's backwards"' : '';
+    html += '<div class="card' + selected + '" role="listitem" tabindex="0" aria-expanded="false" data-id="' +
+      esc(item.id) + '" data-idx="' + i + '" data-cat-type="' + type + '" data-compare-key="' +
+      esc(key) + '"' + summary + entry + '>' + cardBackground +
+      '<div class="card-head"><div class="card-info"><div class="card-name">' + esc(item.name);
     if (type === 'processor') {
       const p = item, s = p.specs || {};
       const cached = sortCache.get(p) || {};
@@ -1698,88 +1883,49 @@ function renderCards(items, type) {
       const perfPct = cached.perf !== undefined ? cached.perf : (perf ? perf.value : null);
       const brandShort = (p.brand || '').split(' ')[0];
       const processNode = s['制程'] || '';
-      detailData[i] = { type: 'processor', ref: p };
       const sliderVal = perfPct !== null ? Math.round(perfPct) : 0;
       const sliderColor = getPerfColor(sliderVal);
-      html += '<div class="card" role="listitem" tabindex="0" data-id="' + esc(p.id) + '" data-idx="' + i + '" data-cat-type="processor"' + (delaySec >= 0 ? ' style="animation:fadeIn .3s ease ' + delaySec + 's both"' : '') + '>'
-        + buildCardBg(p, true)
-        + '<div class="card-head"><div class="card-info"><div class="card-name">' + esc(p.name) + (perf && perf.estimated ? '<span class="proc-estimate-mark" role="img" aria-label="评分含估算或拟合数据" title="评分含估算或拟合数据">◇</span>' : '') + '</div><div class="proc-card-meta">'
-        + '<span>' + esc(brandShort) + '</span>';
+      if (perf && perf.estimated) html += '<span class="proc-estimate-mark" role="img" aria-label="评分含估算或拟合数据" title="评分含估算或拟合数据">◇</span>';
+      html += '</div><div class="proc-card-meta"><span>' + esc(brandShort) + '</span>';
       if (processNode) html += '<span>' + esc(processNode) + '</span>';
       if (s['发布日期']) html += '<time>' + esc(s['发布日期']) + '</time>';
       html += '</div>';
       if (perfPct !== null) html += '<div class="proc-performance" data-real="' + perfPct + '"><span>相对性能</span><span class="perf-dyn-val">' + Math.round(perfPct) + '</span><span class="perf-unit">%</span></div>';
-      if (perfPct !== null) html += '<div class="perf-slider-wrap"><input type="range" class="perf-slider" aria-label="性能评分" readonly min="0" max="200" step="5" value="' + sliderVal + '" data-real="' + perfPct + '" style="background:linear-gradient(to right,' + sliderColor + ' ' + (sliderVal/200*100) + '%,var(--slider-track) ' + (sliderVal/200*100) + '%)"></div>';
+      if (perfPct !== null) html += '<div class="perf-slider-wrap"><input type="range" class="perf-slider" aria-label="性能评分" min="0" max="200" step="5" value="' + sliderVal + '" data-real="' + perfPct + '" style="background:linear-gradient(to right,' + sliderColor + ' ' + (sliderVal/200*100) + '%,var(--slider-track) ' + (sliderVal/200*100) + '%)"></div>';
       var procSum = [];
       if (s['GPU']) procSum.push(s['GPU']);
       var coreTotal = 0, cm, coreRe = /(\d+)\s*×/g;
       while ((cm = coreRe.exec(s['CPU架构'] || '')) !== null) coreTotal += parseInt(cm[1]);
       if (coreTotal > 0) procSum.push(coreTotal + '核');
       if (procSum.length) html += '<div class="proc-card-summary">' + esc(procSum.join(' · ')) + '</div>';
-      html += '</div></div><div class="card-expand-bar"></div></div>';
     } else {
-      const d = item; detailData[i] = { type: 'device', ref: d };
-      const isMobileDevice = d.category === '手机' || d.category === '平板';
-      html += '<div class="card" role="listitem" tabindex="0" data-id="' + esc(d.id || '') + '" data-idx="' + i + '" data-cat-type="device"' + (!isMobileDevice ? ' data-summary="power"' : '') + (delaySec >= 0 ? ' style="animation:fadeIn .3s ease ' + delaySec + 's both"' : '') + '>'
-        + buildCardBg(d)
-        + '<div class="card-head"><div class="card-info"><div class="card-name">' + esc(d.name) + '</div>';
-      if (isMobileDevice) {
-        html += '<div class="card-meta">';
-        const phoneTags = getPhoneSummary(d);
-        for (let ti = 0; ti < phoneTags.length; ti++) html += '<span class="meta-badge ' + phoneTags[ti].cls + '">' + esc(phoneTags[ti].text) + '</span>';
-        html += '</div>';
-      } else {
-        const sm = getSummary(d);
-        const stats = [];
-        if (d.category === '耳机') { const s=d.specs || {}; [['单耳续航','单耳续航'],['总续航','总续航'],['降噪深度','降噪深度']].forEach(([key,label])=>{const n=exNumber(s[key],key==='降噪深度'?'dB':'小时');if(n!==null)stats.push([n+(key==='降噪深度'?'dB':'小时'),label]);}); }
-        if (d.category === '充电宝' && sm.capacity) { const cap = sm.capacity.match(/\d+\s*mAh/i); stats.push([cap ? cap[0] : sm.capacity, '容量']); }
-        if (sm.power) stats.push([sm.power, '最大功率']);
-        if (d.category === '充电宝' && sm.weight) stats.push([sm.weight, '重量']);
-        if (d.category === '充电器' && sm.port) stats.push([sm.port, '接口配置']);
-        if (stats.length) { html += '<div class="power-summary">'; stats.forEach(function(stat) { html += '<div class="power-stat' + (stat[1] === '最大功率' ? ' is-primary' : '') + '"><span class="power-stat-value">' + esc(stat[0]) + '</span><span class="power-stat-label">' + esc(stat[1]) + '</span></div>'; }); html += '</div>'; }
-        if (sm.features.length) { html += '<div class="power-features">'; sm.features.forEach(function(feature) { html += '<span class="power-feature">' + esc(feature) + '</span>'; }); html += '</div>'; }
-      }
-      html += '</div></div><div class="card-expand-bar"></div></div>';
+      html += '</div>' + deviceSummary(item);
     }
+    html += '</div></div><div class="card-expand-bar"></div></div>';
   }
   grid.innerHTML = html;
-  bindImgErrors(grid);
-  exAddButtons(items);
+  observeCardImages(grid);
+}
+
+function filteredResults(items, score) {
+  const matches = exFilterItems(items);
+  if (!searchQuery) return sortDevices(matches);
+  const query = prepareSearch();
+  const scores = new Map();
+  for (const item of matches) {
+    const value = score(item, query);
+    if (value) scores.set(item, value);
+  }
+  const results = [...scores.keys()];
+  return sortByMatch ? results.sort((a, b) => scores.get(b) - scores.get(a)) : sortDevices(results);
 }
 
 function getFilteredDevices() {
-  let filtered = [];
-  if (currentCat === '全部') { for (let fi = 0; fi < devices.length; fi++) filtered.push(devices[fi]); }
-  else { for (let fi = 0; fi < devices.length; fi++) { if (devices[fi].category === currentCat) filtered.push(devices[fi]); } }
-  filtered = filtered.filter(exMatches);
-  if (searchQuery) {
-    const scoreMap = new Map(), searchFiltered = [];
-    for (let fi = 0; fi < filtered.length; fi++) { const sc = smartSearch(filtered[fi]); if (sc) { scoreMap.set(filtered[fi], sc); searchFiltered.push(filtered[fi]); } }
-    filtered = searchFiltered;
-    filtered.sort(function(a, b) { return scoreMap.get(b) - scoreMap.get(a); });
-    return filtered;
-  }
-  return sortDevices(filtered);
+  return filteredResults(currentCat === '全部' ? devices : devices.filter(item => item.category === currentCat), smartSearch);
 }
 
 function getSortedProcessors() {
-  if (typeof processors === 'undefined') return [];
-  let sorted = processors.slice();
-  if (searchQuery) {
-    const scoreMap = new Map(), filtered = [];
-    for (let si = 0; si < processors.length; si++) { const sc = smartProcSearch(processors[si]); if (sc) { scoreMap.set(processors[si], sc); filtered.push(processors[si]); } }
-    sorted = filtered;
-    sorted.sort(function(a, b) { return scoreMap.get(b) - scoreMap.get(a); });
-  } else {
-    sorted.sort(function(a, b) {
-      let va, vb;
-      if (currentSortField === 'perf') { const ca = sortCache.get(a) || {}, cb = sortCache.get(b) || {}; va = ca.perf; vb = cb.perf; if (va == null) return vb == null ? 0 : 1; if (vb == null) return -1; }
-      else if (currentSortField === 'release_date') { va = (a.specs || {})['发布日期'] || ''; vb = (b.specs || {})['发布日期'] || ''; }
-      else { va = a.name || ''; vb = b.name || ''; }
-      if (va < vb) return currentSortDir === 'asc' ? -1 : 1; if (va > vb) return currentSortDir === 'asc' ? 1 : -1; return 0;
-    });
-  }
-  return sorted.filter(exMatches);
+  return typeof processors === 'undefined' ? [] : filteredResults(processors, smartProcSearch);
 }
 
 function render() { document.getElementById('cat-title').textContent = currentCat === '全部' ? '全部设备' : currentCat; renderCards(getFilteredDevices(), 'device'); }
@@ -1805,7 +1951,7 @@ function changeProcessorPerfScheme(button) {
   const id = button.dataset.procId, scheme = button.dataset.perfScheme;
   if (!setProcessorPerfScheme(id, scheme)) return;
   const grid = document.getElementById('grid');
-  if (currentSortField === 'perf' && !searchQuery) {
+  if (currentSortField === 'perf' && !sortByMatch) {
     renderProcessors();
     const card = grid.querySelector('.card[data-id="' + CSS.escape(id) + '"]');
     if (card) {
@@ -1815,6 +1961,7 @@ function changeProcessorPerfScheme(button) {
   } else {
     // Refresh scores from the selected schemes, including any manually rescaled sliders.
     grid.querySelectorAll('.card[data-cat-type="processor"]').forEach(function(card) {
+      if (card.dataset.id !== id && !card.querySelector('.perf-slider')) return;
       const result = getProcessorPerfResult(getProcById(card.dataset.id));
       if (!result) return;
       const value = Math.round(result.value), slider = card.querySelector('.perf-slider');
@@ -1860,113 +2007,105 @@ function buildProcDetail(p) {
 }
 
 function toggleCard(el, idx) {
-  var detailHtml = '';
-  var detailRef = detailData[idx];
-  if (detailRef) {
-    var cacheKey = detailRef.type + '-' + (detailRef.ref.id || idx);
-    if (!detailCache[cacheKey]) {
-      if (detailRef.type === 'processor') {
-        detailCache[cacheKey] = buildProcDetail(detailRef.ref);
-      } else {
-        detailCache[cacheKey] = buildDeviceDetail(detailRef.ref, idx);
-      }
-    }
-    detailHtml = detailCache[cacheKey];
+  if (activePanel && activePanel.parentElement === el) {
+    closeActivePanel();
+    return;
   }
-  const wasExpanded = el.classList.contains('expanded');
-  const grid = document.getElementById('grid');
-  const bar = el.querySelector('.card-expand-bar');
+  const detailRef = detailData[idx];
+  if (!detailRef) return;
+  const returning = closingPanel && closingPanel.parentElement === el;
+  const panel = returning ? closingPanel : document.createElement('div');
+  if (returning) {
+    clearTimeout(panelCloseTimer);
+    closingPanel = null;
+    panel.inert = false;
+    panel.classList.remove('closing');
+    el.classList.remove('panel-closing');
+  } else {
+    closeActivePanel(true);
+  }
+  const item = detailRef.ref;
+  const cacheKey = detailRef.type + '-' + (item.id || idx);
+  if (!detailCache[cacheKey]) {
+    detailCache[cacheKey] = detailRef.type === 'processor' ? buildProcDetail(item) : buildDeviceDetail(item, idx);
+  }
+  if (!returning) {
+    panel.className = 'card-detail-panel';
+    panel.innerHTML = '<div class="detail-inner">' + detailCache[cacheKey] +
+      '<div class="detail-panel-actions"><a class="detail-full-link" href="' + esc(exDetailUrl(item)) +
+      '">查看完整详情 →</a><button class="detail-collapse" type="button">收起</button></div></div>';
+  }
+  const headerHeight = panelHeader.offsetHeight;
+  const searchTop = searchBar.getBoundingClientRect().top;
+  const cardRect = positionPanel(panel, el);
+  el.style.animation = '';
+  el.classList.add('expanded');
+  el.setAttribute('aria-expanded', 'true');
+  el.querySelector('.card-expand-bar').classList.add('expanding');
+  if (!returning) el.appendChild(panel);
+  createOverlay(headerHeight);
+  activePanel = panel;
+  sizePanel(panel);
+  panel.classList.add('open');
+  cardOverlay.classList.add('show');
+  observePanel(panel, el);
+  if (detailSizeObserver) detailSizeObserver.observe(panel.firstElementChild);
+
+  // 底排展开时让出标题和首行参数，只滚动必要的距离，避免整块内容被悬浮栏挡住。
+  if (!returning && mobileCardMotion.matches && cardRect.top < searchTop) {
+    const distance = Math.min(cardRect.top - headerHeight - 8, cardRect.bottom + 10 + 128 - searchTop);
+    if (distance > 0) window.scrollBy({top:distance, behavior:springPreference.matches ? 'instant' : 'smooth'});
+  }
+}
+
+function collapseToCard() {
+  if (!activePanel) return;
+  const card = activePanel.parentElement;
+  const above = card.getBoundingClientRect().top < panelHeader.offsetHeight;
   closeActivePanel();
-  if (!wasExpanded) {
-    if (bar) bar.classList.add('expanding');
-    el.classList.add('expanded');
-    el.classList.add('overlay-active');
-    el.style.zIndex = '20';
-    el.style.borderRadius = '24px';
-    el.style.boxShadow = '0 2px 8px rgba(0,0,0,0.25)';
-    var allCards = Array.prototype.slice.call(document.querySelectorAll('.card'));
-    var currentIndex = allCards.indexOf(el);
-    var belowCards = allCards.slice(currentIndex + 1);
-    belowCards.forEach(function(card) { card.style.opacity = '0.99'; });
-    const np = document.createElement('div');
-    np.className = 'card-detail-panel';
-    np.innerHTML = '<div class="detail-inner">' + detailHtml + '<a class="detail-full-link" href="' + esc(exDetailUrl(detailRef.ref)) + '">查看完整详情 →</a></div>';
-    el.style.overflow = 'visible';
-    el.style.contain = 'layout style';
-    el.appendChild(np);
-    createOverlay();
-    var gridRect = grid.getBoundingClientRect();
-    var cardRect = el.getBoundingClientRect();
-    np.style.left = -(cardRect.left - gridRect.left) + 'px';
-    np.style.width = gridRect.width + 'px';
-    np.classList.add('open');
-    void np.offsetHeight; /* 同步确立起始态后再过渡 */
-    np.style.opacity = '1';
-    np.style.maxHeight = np.scrollHeight + 'px';
-    setTimeout(function() { if (activePanel === np) np.style.maxHeight = 'none'; }, 360);
-    activePanel = np;
-    grid.style.paddingBottom = 'calc(' + np.scrollHeight + 'px + var(--searchbar-clearance, 72px) + 10px)';
-    setTimeout(function() {
-      belowCards.forEach(function(card) { card.style.opacity = ''; });
-    }, 300);
-    el.setAttribute('aria-expanded', 'true');
-    observePanel(np, el);
+  card.focus({preventScroll:true});
+  if (above) card.scrollIntoView({block:'center', behavior:springPreference.matches ? 'instant' : 'smooth'});
+}
+
+let cardOverlay = null;
+let overlayTimer;
+function createOverlay(headerHeight) {
+  clearTimeout(overlayTimer);
+  if (!cardOverlay) {
+    cardOverlay = document.createElement('div');
+    cardOverlay.className = 'card-overlay';
+    cardOverlay.addEventListener('click', () => closeActivePanel());
+    document.body.appendChild(cardOverlay);
   }
+  cardOverlay.style.top = headerHeight + 'px';
 }
-
-var overlayTimer = null;
-function createOverlay() {
-  var existing = document.querySelector('.card-overlay');
-  if (existing) { clearTimeout(overlayTimer); existing.classList.add('show'); return; }
-  var overlay = document.createElement('div');
-  overlay.className = 'card-overlay';
-  document.body.appendChild(overlay);
-  requestAnimationFrame(function() {
-    if (activePanel) overlay.classList.add('show');
-  });
-  overlay.addEventListener('click', function() {
-    var expandedCard = document.querySelector('.card.expanded');
-    if (expandedCard) {
-      toggleCard(expandedCard, parseInt(expandedCard.dataset.idx));
-    }
-  });
-}
-
 function removeOverlay() {
-  var overlay = document.querySelector('.card-overlay');
-  if (overlay) {
-    overlay.classList.remove('show');
-    clearTimeout(overlayTimer);
-    overlayTimer = setTimeout(function() { overlay.remove(); overlayTimer = null; }, 250);
+  if (!cardOverlay) return;
+  cardOverlay.classList.remove('show');
+  function remove() {
+    cardOverlay.remove();
+    cardOverlay = null;
   }
+  if (springPreference.matches || document.hidden) remove();
+  else overlayTimer = setTimeout(remove, 240);
 }
 
 var _observeMap = {};
 var panelObserver = new IntersectionObserver(function(entries) {
-  entries.forEach(function(entry) {
-    var el = entry.target;
-    if (!activePanel || (el !== activePanel && el !== activePanel.parentNode)) return;
-    var idx = el.dataset.observeIdx;
-    var type = el.dataset.observeType;
-    if (!idx || !type) return;
-    if (!_observeMap[idx]) _observeMap[idx] = {};
-    _observeMap[idx][type] = entry.isIntersecting;
-    var map = _observeMap[idx];
-    if (map.card === false && map.panel === false) {
-      var card = document.querySelector('.card[data-idx="' + CSS.escape(idx) + '"]');
-      if (card && card.classList.contains('expanded')) {
-        toggleCard(card, parseInt(idx));
-      }
-    }
-  });
+  if (!activePanel) return;
+  const card = activePanel.parentElement;
+  const visible = _observeMap[card.dataset.idx];
+  if (!visible) return;
+  for (const entry of entries) {
+    if (entry.target === card) visible.card = entry.isIntersecting;
+    if (entry.target === activePanel) visible.panel = entry.isIntersecting;
+  }
+  // 同一批回调里卡片可能刚离开视口，而面板刚进入。
+  if (!visible.card && !visible.panel) closeActivePanel();
 }, { threshold: 0 });
 
 function observePanel(panel, card) {
   var idx = card.dataset.idx;
-  card.dataset.observeIdx = idx;
-  card.dataset.observeType = 'card';
-  panel.dataset.observeIdx = idx;
-  panel.dataset.observeType = 'panel';
   _observeMap[idx] = { card: true, panel: true };
   panelObserver.observe(card);
   panelObserver.observe(panel);
@@ -1974,15 +2113,46 @@ function observePanel(panel, card) {
 
 function jumpToDevice(category, id) {
   searchQuery = '';
-  document.getElementById('search-input').value = '';
+  sortByMatch = false;
+  searchInput.value = '';
   toggleClearBtn();
   filterCat(category);
-  setTimeout(function() { var t = document.querySelector('.card[data-id="' + CSS.escape(id) + '"]'); if (t) { t.scrollIntoView({ behavior: 'auto', block: 'center' }); t.click(); t.focus({ preventScroll: true }); } }, 100);
+  const card = panelGrid.querySelector('.card[data-id="' + CSS.escape(id) + '"]');
+  if (!card) return;
+  card.scrollIntoView({block:'center'});
+  toggleCard(card, Number(card.dataset.idx));
+  card.focus({preventScroll:true});
 }
 
-var drawerMask = document.getElementById('drawer-mask');
-function openDrawer() { drawerMask.classList.add('open'); }
-function closeDrawer() { drawerMask.classList.remove('open'); }
+const drawerMask = document.getElementById('drawer-mask');
+const drawerToggle = document.getElementById('drawer-toggle');
+const compactNavigation = matchMedia('(max-width:768px)');
+function openDrawer() {
+  if (!compactNavigation.matches || drawerMask.classList.contains('open')) return;
+  drawerMask.inert = false;
+  drawerMask.setAttribute('role', 'dialog');
+  drawerMask.setAttribute('aria-modal', 'true');
+  drawerMask.setAttribute('aria-label', '分类');
+  drawerMask.classList.add('open');
+  drawerToggle.setAttribute('aria-expanded', 'true');
+  document.body.style.overflow = 'hidden';
+  drawerMask.querySelector('.drawer-item.active').focus({preventScroll:true});
+}
+function closeDrawer() {
+  const wasOpen = drawerMask.classList.contains('open');
+  drawerMask.classList.remove('open');
+  drawerMask.inert = compactNavigation.matches;
+  drawerMask.removeAttribute('role');
+  drawerMask.removeAttribute('aria-modal');
+  drawerMask.removeAttribute('aria-label');
+  drawerToggle.setAttribute('aria-expanded', 'false');
+  if (wasOpen) {
+    document.body.style.overflow = '';
+    if (compactNavigation.matches) drawerToggle.focus({preventScroll:true});
+  }
+}
+drawerMask.inert = compactNavigation.matches;
+compactNavigation.addEventListener('change', closeDrawer);
 
 let categoryIndicatorSpring;
 function updateCategoryIndicator() {
@@ -1996,18 +2166,22 @@ function updateCategoryIndicator() {
   list.style.setProperty('--category-height', active.offsetHeight + 'px');
 }
 
-function filterCat(cat) {
+function configureCategory(cat) {
   currentCat = cat;
   exReset(); exConfigure();
   const catOptions = CATEGORY_SORT_OPTIONS[cat];
   if (catOptions) { let hasField = false; for (let i = 0; i < catOptions.length; i++) { if (catOptions[i].f === currentSortField) { hasField = true; break; } } if (!hasField) { currentSortField = 'release_date'; currentSortDir = 'desc'; } }
   else { currentSortField = 'release_date'; currentSortDir = 'desc'; }
-  updateSortButtons();
   const drawerItems = document.querySelectorAll('.drawer-item');
   drawerItems.forEach(function(d) { var active = d.dataset.cat === cat; d.classList.toggle('active', active); if (active) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
   updateCategoryIndicator();
+}
+function filterCat(cat) {
   closeDrawer();
-  if (cat === '处理器') renderProcessors(); else render();
+  window.scrollTo(0, 0);
+  configureCategory(cat);
+  updateSortButtons();
+  exRender();
 }
 
 function validateData() {
@@ -2020,12 +2194,14 @@ function validateData() {
 function setupEventDelegation() {
   const grid = document.getElementById('grid');
   grid.addEventListener('click', function(e) {
+    if (e.target.closest('.detail-collapse')) { collapseToCard(); return; }
     const fullLink = e.target.closest('.detail-full-link');
     if (fullLink) { const card = fullLink.closest('.card'); const ref = card && detailData[Number(card.dataset.idx)]; if (ref) exSaveReturn(ref.ref); return; }
     const schemeButton = e.target.closest('.perf-scheme-button');
     if (schemeButton) {
       e.stopPropagation();
-      if (sliderRafId) { cancelAnimationFrame(sliderRafId); sliderRafId = null; }
+      if (sliderRafId) { cancelAnimationFrame(sliderRafId); sliderRafId = 0; }
+      drag = null;
       changeProcessorPerfScheme(schemeButton);
       return;
     }
@@ -2041,11 +2217,15 @@ function setupEventDelegation() {
   });
   grid.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === ' ') { const link = e.target.closest('.proc-link, .proc-phone-item'); if (link) { e.preventDefault(); link.click(); return; } const card = e.target.closest('.card'); if (card && e.target === card) { e.preventDefault(); card.click(); } } });
   document.getElementById('sort-buttons').addEventListener('click', function(e) { const btn = e.target.closest('.sort-btn'); if (btn && btn.dataset.sortField) toggleSort(btn.dataset.sortField); });
-  document.getElementById('drawer-toggle').addEventListener('click', openDrawer);
+  drawerToggle.addEventListener('click', openDrawer);
   drawerMask.addEventListener('click', function(e) { if (e.target === drawerMask) closeDrawer(); });
   document.querySelector('.drawer-list').addEventListener('click', function(e) { const item = e.target.closest('.drawer-item'); if (item && item.dataset.cat) filterCat(item.dataset.cat); });
   document.querySelector('.drawer-list').addEventListener('keydown', function(e) { const item = e.target.closest('.drawer-item'); if (item && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); item.click(); } });
-  document.getElementById('search-input').addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); handleSearch(); } if (e.key === 'Escape') { document.getElementById('search-input').blur(); } });
+  searchInput.addEventListener('keydown', function(e) {
+    if (e.isComposing || e.keyCode === 229) return;
+    if (e.key === 'Enter') { e.preventDefault(); handleSearch(); }
+    if (e.key === 'Escape') searchInput.blur();
+  });
   var easterEggLoading = false;
   document.getElementById('search-input').addEventListener('input', function() {
     toggleClearBtn();
@@ -2098,7 +2278,7 @@ function setupEventDelegation() {
   bindThemeRadioGroup('theme-presets', '.theme-preset-option', 'data-preset', switchThemePreset);
   document.querySelector('.site-footer').addEventListener('click', function(e) {
     var category = e.target.closest('[data-footer-cat]');
-    if (category) { filterCat(category.dataset.footerCat); window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return; }
+    if (category) { filterCat(category.dataset.footerCat); return; }
     var action = e.target.closest('[data-footer-action]');
     if (action && action.dataset.footerAction === 'about') toggleAbout();
     else if (action && action.dataset.footerAction === 'changelog') toggleChangelog();
@@ -2108,33 +2288,74 @@ function setupEventDelegation() {
   document.getElementById('changelog-mask').addEventListener('click', function(e) { if (e.target === this) toggleChangelog(); });
   document.getElementById('about-mask').addEventListener('click', function(e) { if (e.target === this) toggleAbout(); });
   document.getElementById('changelog-list').addEventListener('click', function(e) { const t = e.target.closest('.changelog-toggle'); if (t) { const dd = t.nextElementSibling; if (dd) { dd.classList.toggle('open'); t.textContent = dd.classList.contains('open') ? '收起设备▼' : '查看新增设备 ▶'; } } });
-  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { const cl = document.getElementById('changelog-mask'), ab = document.getElementById('about-mask'); if (cl.classList.contains('open')) toggleChangelog(); else if (ab.classList.contains('open')) toggleAbout(); else if (activePanel) { var card = activePanel.parentNode; closeActivePanel(); if (card) card.focus({ preventScroll: true }); } } });
-  var sliderRafId = null;
-  grid.addEventListener('input', function(e) {
-    const slider = e.target.closest('.perf-slider');
-    if (!slider) return;
-    const val = parseInt(slider.value);
-    const realVal = parseFloat(slider.dataset.real) || 1;
-    const card = slider.closest('.card');
-    const trackColor = getPerfColor(val);
-    slider.style.background = 'linear-gradient(to right, ' + trackColor + ' ' + (val/200*100) + '%, var(--slider-track) ' + (val/200*100) + '%)';
-    if (card) { const badgeVal = card.querySelector('.perf-dyn-val'); if (badgeVal) badgeVal.textContent = val; }
+  document.addEventListener('keydown', function(e) {
+    if (e.defaultPrevented || (e.key !== 'Tab' && e.key !== 'Escape')) return;
+    const modal = document.querySelector('.changelog-mask.open, .about-mask.open, .drawer-mask.open');
+    if (e.key === 'Tab') {
+      if (modal) trapTab(e, modal);
+      return;
+    }
+    if (modal) {
+      e.preventDefault();
+      if (modal === drawerMask) closeDrawer();
+      else toggleModal(modal);
+    } else if (activePanel) {
+      collapseToCard();
+    }
+  });
+  let sliderRafId = 0, drag = null;
+  function displayScore(slider, value) {
+    const label = slider.closest('.card').querySelector('.perf-dyn-val');
+    if (label && label.textContent === String(value)) return;
+    if (label) label.textContent = value;
+    slider.value = value;
+    const fill = Math.min(100, value / 2) + '%';
+    slider.style.background = 'linear-gradient(to right,' + getPerfColor(value) + ' ' + fill + ',var(--slider-track) ' + fill + ')';
+  }
+
+  function scaleScores(source, sliders) {
+    const scale = Number(source.value) / Number(source.dataset.real);
+    for (const other of sliders) {
+      if (other !== source) displayScore(other, Math.round(Number(other.dataset.real) * scale));
+    }
+  }
+
+  // 每次拖动只在按下时取一次可见范围。松手时统一同步离屏分数。
+  grid.addEventListener('pointerdown', e => {
+    const source = e.target.closest('.perf-slider');
+    if (!source || !e.isPrimary) return;
+    const all = grid.querySelectorAll('.perf-slider');
+    const nearby = [...all].filter(slider => {
+      const rect = slider.closest('.card').getBoundingClientRect();
+      return rect.bottom >= -200 && rect.top <= innerHeight + 200;
+    });
+    drag = {source, all, nearby, pointerId:e.pointerId, moved:false};
+  }, {passive:true});
+
+  function finishScale(e) {
+    if (!drag || drag.pointerId !== e.pointerId) return;
+    const {source, all, moved} = drag;
+    drag = null;
+    if (!moved || !source.isConnected) return;
+    cancelAnimationFrame(sliderRafId);
+    sliderRafId = 0;
+    scaleScores(source, all);
+  }
+  window.addEventListener('pointerup', finishScale, {passive:true});
+  window.addEventListener('pointercancel', finishScale, {passive:true});
+  grid.addEventListener('input', e => {
+    const source = e.target.closest('.perf-slider');
+    if (!source) return;
+    displayScore(source, Number(source.value));
+    if (drag && drag.source === source) drag.moved = true;
     if (sliderRafId) cancelAnimationFrame(sliderRafId);
-    sliderRafId = requestAnimationFrame(function() {
-      sliderRafId = null;
-      grid.querySelectorAll('.perf-slider').forEach(function(other) {
-        if (other === slider) return;
-        var otherNew = Math.round((parseFloat(other.dataset.real) || 1) / realVal * val);
-        other.value = otherNew;
-        var otherCard = other.closest('.card');
-        if (otherCard) { var b = otherCard.querySelector('.perf-dyn-val'); if (b) b.textContent = otherNew; }
-        other.style.background = 'linear-gradient(to right, ' + getPerfColor(otherNew) + ' ' + (otherNew/200*100) + '%, var(--slider-track) ' + (otherNew/200*100) + '%)';
-      });
+    sliderRafId = requestAnimationFrame(() => {
+      sliderRafId = 0;
+      if (!source.isConnected) return;
+      const targets = drag && drag.source === source ? drag.nearby : grid.querySelectorAll('.perf-slider');
+      scaleScores(source, targets);
     });
   });
-  grid.addEventListener('mousedown', function(e) { if (e.target.closest('.perf-slider')) e.stopPropagation(); });
-  grid.addEventListener('touchstart', function(e) { if (e.target.closest('.perf-slider')) e.stopPropagation(); }, { passive: true });
-  grid.addEventListener('click', function(e) { if (e.target.closest('.perf-slider')) e.stopPropagation(); });
   grid.addEventListener('dblclick', function(e) {
     var slider = e.target.closest('.perf-slider');
     if (!slider) return;
@@ -2171,7 +2392,7 @@ function exLoadComparison() {
 function exSaveReturn(d) {
   const filters = {};
   ['brand','metric','price-min','price-max','min','max'].forEach(k=>{filters[k]=exEl(k).value;});
-  const state = {version:1,category:currentCat,search:searchQuery,searchInput:document.getElementById('search-input').value,sortField:currentSortField,sortDir:currentSortDir,filters,scrollY:window.scrollY,deviceId:d.id,deviceCategory:exCat(d)};
+  const state = {version:1,category:currentCat,search:searchQuery,sortByMatch,searchInput:document.getElementById('search-input').value,sortField:currentSortField,sortDir:currentSortDir,filters,scrollY:window.scrollY,deviceId:d.id,deviceCategory:exCat(d)};
   try { sessionStorage.setItem('atlas-detail-return',JSON.stringify(state)); } catch(e) {}
   exSaveComparison();
 }
@@ -2180,17 +2401,30 @@ function exRestoreReturn() {
   try {
     const state=JSON.parse(sessionStorage.getItem('atlas-detail-return') || 'null');
     if (!state || state.version!==1 || !['全部','手机','平板','处理器','充电器','充电宝','耳机'].includes(state.category)) return;
-    filterCat(state.category);
+    configureCategory(state.category);
     if ((CATEGORY_SORT_OPTIONS[currentCat] || []).some(option=>option.f===state.sortField)) currentSortField=state.sortField;
     currentSortDir=state.sortDir==='asc'?'asc':'desc';
     searchQuery=typeof state.search==='string'?state.search:'';
+    sortByMatch=Boolean(searchQuery) && state.sortByMatch !== false;
     document.getElementById('search-input').value=typeof state.searchInput==='string'?state.searchInput:searchQuery;
     toggleClearBtn();
     const filters=state.filters || {};
     ['brand','metric','price-min','price-max','min','max'].forEach(k=>{if(typeof filters[k]==='string') exEl(k).value=filters[k];});
     updateSortButtons(); exRender();
-    requestAnimationFrame(()=>{window.scrollTo(0,Number.isFinite(state.scrollY)?state.scrollY:0);const card=[...document.querySelectorAll('#grid > .card')].find(el=>el.dataset.id===state.deviceId && el.dataset.compareKey===state.deviceCategory+':'+state.deviceId);if(card)card.focus({preventScroll:true});else exEl('filter-toggle').focus({preventScroll:true});});
+    requestAnimationFrame(() => {
+      window.scrollTo(0, Number.isFinite(state.scrollY) ? state.scrollY : 0);
+      const key = state.deviceCategory + ':' + state.deviceId;
+      const card = panelGrid.querySelector('[data-compare-key="' + CSS.escape(key) + '"]');
+      if (!card) { exEl('filter-toggle').focus({preventScroll:true}); return; }
+      card.focus({preventScroll:true});
+      // 从长面板末尾返回时，原滚动量包含面板留白，先保证设备本身在可读区域。
+      const rect = card.getBoundingClientRect();
+      if (rect.top < panelHeader.offsetHeight || rect.bottom > searchBar.getBoundingClientRect().top) {
+        card.scrollIntoView({block:'center', behavior:'instant'});
+      }
+    });
     const url=new URL(location.href);url.searchParams.delete('restore');history.replaceState(history.state,'',url);
+    return true;
   } catch(e) {}
 }
 const exMetrics = {earBattery:['单耳续航','小时'],totalBattery:['总续航','小时'],anc:['降噪深度','dB'],driver:['发声单元直径','mm'],earWeight:['单耳重量','g'],price:['参考价','元'],capacity:['电池容量','mAh'],power:['最大功率','W'],perf:['相对性能','%'],single:['GeekBench 6 单核','分'],multi:['GeekBench 6 多核','分'],weight:['重量','g']};
@@ -2222,13 +2456,13 @@ function exConfigure(){
   ['price-min','price-max'].forEach(k=>exEl(k).disabled=currentCat==='处理器');
   exEl('price-group').hidden=currentCat==='处理器';
 }
-let exFilterInputTimer, exFilterSpring;
+let exFilterInputTimer, exFilterSpring, exFilterHeight = 0;
 function exSetFilterOpen(open){
   const panel = exEl('filters'), toggle = exEl('filter-toggle');
   const inner = panel.querySelector('.ex-panel-inner');
   if (!exFilterSpring) {
     exFilterSpring = new SpringMotion(0, height => {
-      const progress = Math.max(0, Math.min(1, height / Math.max(1, inner.scrollHeight)));
+      const progress = Math.max(0, Math.min(1, height / Math.max(1, exFilterHeight)));
       panel.style.height = Math.max(0, height) + 'px';
       panel.style.opacity = String(progress);
       panel.style.marginBottom = 20 * progress + 'px';
@@ -2238,21 +2472,23 @@ function exSetFilterOpen(open){
       panel.classList.toggle('is-settled', expanded);
       if (expanded) panel.style.height = 'auto';
     });
-    new ResizeObserver(() => {
-      if (panel.classList.contains('is-open') && runningSprings.has(exFilterSpring)) exFilterSpring.to(inner.scrollHeight);
+    if ('ResizeObserver' in window) new ResizeObserver(([entry]) => {
+      const height = entry.contentRect.height;
+      if (!height || height === exFilterHeight) return;
+      exFilterHeight = height;
+      if (panel.classList.contains('is-open') && runningSprings.has(exFilterSpring)) exFilterSpring.to(height);
     }).observe(inner);
   }
   if (!runningSprings.has(exFilterSpring)) exFilterSpring.position = panel.hidden ? 0 : panel.getBoundingClientRect().height;
   toggle.setAttribute('aria-expanded', String(open));
   panel.classList.remove('is-settled');
   panel.classList.toggle('is-open', open);
+  if (!open && panel.contains(document.activeElement)) toggle.focus({preventScroll:true});
   panel.inert = !open;
   if (open) panel.hidden = false;
-  else {
-    exClosePills();
-    if (panel.contains(document.activeElement)) toggle.focus({preventScroll:true});
-  }
-  exFilterSpring.to(open ? inner.scrollHeight : 0);
+  else exClosePills();
+  if (open) exFilterHeight = inner.scrollHeight;
+  exFilterSpring.to(open ? exFilterHeight : 0);
 }
 function exSyncFilters(){
   exSyncPills();
@@ -2299,10 +2535,28 @@ function exStepNumber(input,direction){
   if(input.value===String(next))return;
   input.value=String(next);exSyncNumberSteppers();input.dispatchEvent(new Event('input',{bubbles:true}));
 }
-function exRange(v,a,b){const low=exEl(a),high=exEl(b),l=low.value,h=high.value;if(!low.validity.valid||!high.validity.valid)return false;return !l&&!h || v!==null&&(!l||v>=Number(l))&&(!h||v<=Number(h));}
-function exMatches(d){return (!exEl('brand').value||d.brand===exEl('brand').value)&&(currentCat==='处理器'||exRange(exValue(d,'price'),'price-min','price-max'))&&exRange(exValue(d,exEl('metric').value),'min','max');}
-function exRender(){if(currentCat==='处理器')renderProcessors();else render();}
-function exAddButtons(items){document.querySelectorAll('#grid > .card').forEach((card,i)=>{if(items[i])card.dataset.compareKey=exKey(items[i]);});exTray();}
+function exRange(key, from, to) {
+  const low = exEl(from), high = exEl(to);
+  if (!low.validity.valid || !high.validity.valid) return () => false;
+  if (!low.value && !high.value) return null;
+  const min = low.value ? Number(low.value) : -Infinity;
+  const max = high.value ? Number(high.value) : Infinity;
+  return item => {
+    const value = exValue(item, key);
+    return value !== null && value >= min && value <= max;
+  };
+}
+function exFilterItems(items) {
+  const brand = exEl('brand').value;
+  const price = currentCat !== '处理器' && exRange('price', 'price-min', 'price-max');
+  const metric = exRange(exEl('metric').value, 'min', 'max');
+  if (!brand && !price && !metric) return items;
+  return items.filter(item => (!brand || item.brand === brand) && (!price || price(item)) && (!metric || metric(item)));
+}
+function exRender() {
+  clearTimeout(exFilterInputTimer);
+  if (currentCat === '处理器') renderProcessors(); else render();
+}
 let exNoticeTimer;
 function exNotice(message){exEl('status').textContent=message;clearTimeout(exNoticeTimer);exNoticeTimer=setTimeout(()=>{exEl('status').textContent='';},3500);}
 const exFlights=new Map();
@@ -2323,7 +2577,13 @@ function exToggle(d,card){const key=exKey(d),first=exSelected.values().next().va
 let exCompareSpring, exCompareVisible;
 function exTray(){
   exSaveComparison();
-  document.querySelectorAll('#grid > .card[data-compare-key]').forEach(card=>card.classList.toggle('ex-selected',exSelected.has(card.dataset.compareKey)));
+  panelGrid.querySelectorAll('.card.ex-selected').forEach(card => {
+    if (!exSelected.has(card.dataset.compareKey)) card.classList.remove('ex-selected');
+  });
+  for (const key of exSelected.keys()) {
+    const card = panelGrid.querySelector('[data-compare-key="' + CSS.escape(key) + '"]');
+    if (card) card.classList.add('ex-selected');
+  }
   const visible=exSelected.size>0,button=exEl('compare');
   if (!exCompareSpring) {
     exCompareSpring = new SpringMotion(visible ? 58 : 0, position => {
@@ -2415,7 +2675,8 @@ async function copyDeviceParameters(d) {
 }
 function exSetupContext(){
   const grid=document.getElementById('grid'),menu=exEl('context'),action=exEl('context-action'),copy=exEl('context-copy'),detail=exEl('context-detail');
-  let selectedCard=null,selectedDevice=null,pressTimer=null,startX=0,startY=0,suppressClickUntil=0,menuEntrance=null;
+  let selectedCard=null,selectedDevice=null,pressTimer=null,startX=0,startY=0,menuEntrance=null;
+  let pressedCard=null, suppressClickUntil=0;
   function closeMenu(restore){if(menuEntrance)menuEntrance.finish();menu.hidden=true;if(restore&&selectedCard&&selectedCard.isConnected)selectedCard.focus({preventScroll:true});selectedCard=null;selectedDevice=null;}
   function cardFor(target){const card=target.closest('.card');return card&&grid.contains(card)&&!target.closest('.card-detail-panel, .perf-slider, button, a, input')?card:null;}
   function showMenu(card,x,y){
@@ -2441,14 +2702,43 @@ function exSetupContext(){
     detail.focus({preventScroll:true});
   }
   function cancelPress(){clearTimeout(pressTimer);pressTimer=null;}
-  grid.addEventListener('contextmenu',e=>{const card=cardFor(e.target);if(!card)return;e.preventDefault();cancelPress();showMenu(card,e.clientX,e.clientY);});
+  grid.addEventListener('contextmenu',e=>{
+    const card=cardFor(e.target);
+    if (!card) return;
+    e.preventDefault();
+    if (pressTimer || e.pointerType==='touch') suppressClickUntil=Date.now()+1000;
+    cancelPress();
+    if (menu.hidden || selectedCard!==card) showMenu(card,e.clientX,e.clientY);
+  });
   grid.addEventListener('keydown',e=>{const card=cardFor(e.target);if(card&&e.target===card&&(e.key==='ContextMenu'||(e.shiftKey&&e.key==='F10'))){e.preventDefault();const r=card.getBoundingClientRect();showMenu(card,r.left+16,r.top+16);}});
-  grid.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'||!e.isPrimary)return;const card=cardFor(e.target);if(!card)return;cancelPress();startX=e.clientX;startY=e.clientY;pressTimer=setTimeout(()=>{pressTimer=null;suppressClickUntil=Date.now()+1000;showMenu(card,startX,startY);},550);},{passive:true});
+  grid.addEventListener('pointerdown',e=>{
+    cancelPress();
+    suppressClickUntil=0;
+    pressedCard=null;
+    if (e.pointerType!=='touch' || !e.isPrimary) return;
+    const card=cardFor(e.target);
+    if (!card) return;
+    pressedCard=card;
+    startX=e.clientX;
+    startY=e.clientY;
+    pressTimer=setTimeout(()=>{
+      pressTimer=null;
+      if (!card.isConnected) return;
+      suppressClickUntil=Date.now()+1000;
+      showMenu(card,startX,startY);
+    },550);
+  },{passive:true});
   grid.addEventListener('pointermove',e=>{if(pressTimer&&Math.hypot(e.clientX-startX,e.clientY-startY)>10)cancelPress();},{passive:true});
   ['pointerup','pointercancel'].forEach(type=>window.addEventListener(type,cancelPress,{passive:true}));
   grid.addEventListener('lostpointercapture',cancelPress,{passive:true});
   window.addEventListener('scroll',()=>{cancelPress();if(!menu.hidden)closeMenu(false);},{passive:true});
-  grid.addEventListener('click',e=>{if(Date.now()<suppressClickUntil){suppressClickUntil=0;e.preventDefault();e.stopImmediatePropagation();}},true);
+  grid.addEventListener('click',e=>{
+    if (Date.now()<suppressClickUntil && cardFor(e.target)===pressedCard) {
+      suppressClickUntil=0;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }
+  },true);
   action.addEventListener('click',()=>{if(selectedDevice)exToggle(selectedDevice,selectedCard);closeMenu(true);});
   detail.addEventListener('click',()=>{const device=selectedDevice;if(!device)return;exSaveReturn(device);location.href=exDetailUrl(device);});
   copy.addEventListener('click',()=>{const device=selectedDevice;closeMenu(true);if(device)copyDeviceParameters(device);});
@@ -2471,14 +2761,14 @@ function exComparison(){
   if(rows.length<2){exEl('table').innerHTML='<p class="ex-note">'+(rows.length?'再加入 1 款同类设备即可开始对比。':'暂无已选设备。')+'</p>';return;}
   const fields=[['品牌',d=>d.brand],['型号',d=>d.model],['参考价',d=>d.price],['发布日期',d=>d.release_date||(d.specs||{})['发布日期']],...keys.filter(k=>k!=='发布日期').map(k=>[k,d=>(d.specs||{})[k]])];
   let body='';fields.forEach(([label,get])=>{const vs=rows.map(d=>get(d)==null||get(d)===''?'未收录':String(get(d)));if(vs.every(v=>v==='未收录'))return;const diff=new Set(vs).size>1;if(exEl('differences').checked&&!diff)return;body+='<tr'+(diff?' class="ex-diff"':'')+'><th scope="row">'+esc(label)+'</th>'+vs.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>';});
-  exEl('table').innerHTML='<table class="ex-table"><caption>同类设备参数对比</caption><thead><tr><th scope="col">参数</th>'+rows.map(d=>'<th scope="col">'+esc(d.name)+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>'+(!body?'<p class="ex-note">当前没有可显示的差异。</p>':'');
+  exEl('table').innerHTML='<table class="ex-table" aria-label="同类设备参数对比" style="--device-count:' + rows.length + '"><thead><tr><th scope="col">参数</th>'+rows.map(d=>'<th scope="col">'+esc(d.name)+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>'+(!body?'<p class="ex-note">当前没有可显示的差异。</p>':'');
 }
 const exPills = new Map();
 function exSyncPills() { exPills.forEach(function(c) { c.sync(); }); }
-function exClosePills(except) { exPills.forEach(function(c) { if (c !== except) c.close(false); }); }
+function exClosePills(except) { exPills.forEach(function(c) { if (c.isOpen && c !== except) c.close(false); }); }
 document.addEventListener('pointerdown', function(e) { if (!e.target.closest('.pill-select')) exClosePills(); });
 window.addEventListener('resize', function() { exClosePills(); });
-window.addEventListener('scroll', function(e) { if (!(e.target instanceof Element) || !e.target.closest('.pill-select')) exClosePills(); }, true);
+window.addEventListener('scroll', function(e) { if (!(e.target instanceof Element) || !e.target.closest('.pill-select')) exClosePills(); }, { capture:true, passive:true });
 function ExPillSelect(select) {
   this.select = select;
   this.field = select.closest('.ex-filter-group');
@@ -2526,6 +2816,10 @@ function ExPillSelect(select) {
 ExPillSelect.prototype.sync = function() {
   var options = Array.prototype.slice.call(this.select.options);
   var signature = JSON.stringify(options.map(function(o) { return [o.value, o.textContent, o.disabled]; }));
+  if (this.signature === signature && this.lastSelection === this.select.selectedIndex &&
+      this.lastDisabled === this.select.disabled) return;
+  this.lastSelection = this.select.selectedIndex;
+  this.lastDisabled = this.select.disabled;
   if (this.signature !== signature) {
     this.close(false); this.signature = signature; this.track.replaceChildren();
     var track = this.track, sid = this.select.id;
@@ -2574,12 +2868,11 @@ ExPillSelect.prototype.markHighlight = function() {
   else if (bottom > this.viewport.scrollTop + 216) this.viewport.scrollTop = bottom - 216;
 };
 ExPillSelect.prototype.close = function(focus) {
-  var wasOpen = this.isOpen;
-  this.isOpen = false; this.control.classList.remove('open');
-  if (wasOpen) {
-    this.control.classList.add('is-closing');
-    this.spring.to(36);
-  }
+  if (!this.isOpen) return;
+  this.isOpen = false;
+  this.control.classList.remove('open');
+  this.control.classList.add('is-closing');
+  this.spring.to(36);
   this.control.setAttribute('aria-expanded', 'false'); this.viewport.scrollTop = 0;
   this.track.setAttribute('aria-hidden', 'true');
   var index = Math.max(0, this.select.selectedIndex);
@@ -2635,7 +2928,16 @@ function exInit(){
 
 try {
   document.getElementById('footer-year').textContent = new Date().getFullYear();
-  exInit(); exLoadComparison(); validateData(); renderChangelog(); updateSortButtons(); setupEventDelegation(); updateCategoryIndicator(); exRender(); exRestoreReturn();
+  exInit();
+  exLoadComparison();
+  exTray();
+  validateData();
+  setupEventDelegation();
+  if (!exRestoreReturn()) {
+    updateSortButtons();
+    updateCategoryIndicator();
+    exRender();
+  }
   window.addEventListener('pageshow',function(e){if(e.persisted){exLoadComparison();exTray();}});
 } catch(e) {
   const g = document.getElementById('grid');

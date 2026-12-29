@@ -1334,7 +1334,7 @@ html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .ex-table t
 
 /* 浮动胶囊提示条（iOS Floating HUD Pill，含全面屏安全区） */
 html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .ex-toast {
-  bottom: calc(var(--searchbar-clearance, 72px) + 16px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(var(--searchbar-clearance, 72px) + 16px);
   border-radius: 999px;
   padding: 9px 18px;
   background: var(--lg-menu-bg);
@@ -1457,11 +1457,24 @@ html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .ex-toast {
   }
 }
 
+/* 触屏用渐变衔接固定栏，避免滚动和展开时在同一区域重复模糊。 */
+@media (pointer:coarse), (hover:none) {
+  html[data-page][data-theme]:not([data-theme-preset="ocean"]) {
+    --lg-blur: blur(12px) saturate(155%);
+  }
+  html[data-page][data-theme]:not([data-theme-preset="ocean"]) .lg-scroll-edge-top,
+  html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .lg-scroll-edge-bottom {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
 /* ----------------------------------------------------------------------------
  * 13. 无障碍适配（Apple HIG: Reduce Transparency & Reduce Motion）
  * ---------------------------------------------------------------------------- */
 @media (prefers-reduced-transparency: reduce) {
   html[data-page][data-theme]:not([data-theme-preset="ocean"]) {
+    --lg-blur: none;
     --topbar-bg: #f8f8fa;
     --drawer-bg: #f6f6f9;
     --modal-bg: #ffffff;
@@ -1485,7 +1498,8 @@ html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .ex-toast {
 
   html[data-page][data-theme]:not([data-theme-preset="ocean"]) .glass,
   html.lg-lens-ready[data-page][data-theme]:not([data-theme-preset="ocean"]) :is(.search-bar-bottom, .fab-toggle, .nav-toggle, .ex-fab).glass,
-  html[data-page][data-theme]:not([data-theme-preset="ocean"]) :is(.ex-dialog, .viewer, .manual-copy, .ex-toast, .review-play) {
+  html[data-page][data-theme]:not([data-theme-preset="ocean"]) :is(.ex-dialog, .viewer, .manual-copy, .ex-toast, .review-play, .about-mask, .changelog-mask, .pill-menu-bottom),
+  html[data-page][data-theme]:not([data-theme-preset="ocean"]) dialog::backdrop {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -1504,9 +1518,10 @@ html[data-page="index"][data-theme]:not([data-theme-preset="ocean"]) .ex-toast {
     .perf-scheme-button, .search-bar-bottom, .search-clear, .search-btn,
     .detail-full-link, .footer-author, .ex-context button,
     .about-close, .changelog-close, .ex-dialog .ex-btn,
-    #ex-differences, #ex-differences::after, .thumbs button,
+    #ex-differences, .thumbs button,
     .lg-scroll-edge-top, .lg-scroll-edge-bottom
   ),
+  html[data-page][data-theme]:not([data-theme-preset="ocean"]) #ex-differences::after,
   html[data-page][data-theme]:not([data-theme-preset="ocean"]) :is(#sort-buttons, .theme-presets, .perf-scheme-options)::before {
     transition: none;
   }

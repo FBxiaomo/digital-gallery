@@ -28,7 +28,14 @@
    * 1. 轻量 SVG 光学边缘微折射滤镜（仅中心零畸变、边缘温和折射）
    * -------------------------------------------------------------------------- */
   function initLensFilter() {
-    if (reduceTransparency.matches) return;
+    if (reduceTransparency.matches || !canHover.matches) {
+      root.classList.remove('lg-lens-ready');
+      return;
+    }
+    if (document.getElementById('lg-refract')) {
+      root.classList.add('lg-lens-ready');
+      return;
+    }
     // 仅在 Chromium 引擎上渐进启用 backdrop-filter SVG 滤镜，其余浏览器自动平滑回退标准毛玻璃
     var isChromium = typeof window.chrome !== 'undefined' &&
       typeof CSS !== 'undefined' &&
@@ -107,7 +114,9 @@
       var nextTop = showTop ? 'true' : 'false';
       if (topEdge.dataset.active !== nextTop) topEdge.dataset.active = nextTop;
     }
-    if (bottomEdge) {
+    if (bottomEdge && !activePreset) {
+      if (bottomEdge.dataset.active !== 'false') bottomEdge.dataset.active = 'false';
+    } else if (bottomEdge) {
       var docHeight = Math.max(document.body.scrollHeight, root.scrollHeight);
       var remaining = docHeight - window.innerHeight - window.scrollY;
       var showBottom = activePreset && docHeight > window.innerHeight + 60 && remaining > 36;
@@ -226,15 +235,21 @@
     }
     var w = active.offsetWidth;
     var h = active.offsetHeight;
+    var x = active.offsetLeft;
+    var y = active.offsetTop;
     if (w <= 0 || h <= 0) return;
 
     var wasReady = container.getAttribute('data-lg-seg') === 'ready';
+    if (wasReady && container.style.getPropertyValue('--seg-x') === x + 'px' &&
+        container.style.getPropertyValue('--seg-y') === y + 'px' &&
+        container.style.getPropertyValue('--seg-w') === w + 'px' &&
+        container.style.getPropertyValue('--seg-h') === h + 'px') return;
     if (!wasReady || instant) {
       container.setAttribute('data-lg-seg-init', 'true');
     }
 
-    container.style.setProperty('--seg-x', active.offsetLeft + 'px');
-    container.style.setProperty('--seg-y', active.offsetTop + 'px');
+    container.style.setProperty('--seg-x', x + 'px');
+    container.style.setProperty('--seg-y', y + 'px');
     container.style.setProperty('--seg-w', w + 'px');
     container.style.setProperty('--seg-h', h + 'px');
     container.setAttribute('data-lg-seg', 'ready');
@@ -269,31 +284,36 @@
   function initSegmentedControls() {
     syncAllSegmented(true);
 
-    // 监听排序按钮、主题预设及动态展开的处理器评分方案切换
-    var observeTargets = [
-      document.getElementById('sort-buttons'),
-      document.getElementById('theme-presets'),
-      document.getElementById('grid'),
-      document.getElementById('drawer-mask'),
-      document.getElementById('nav-mask')
-    ];
-
-    var segObserver = new MutationObserver(function () {
-      scheduleSegmented(false);
-    });
-
-    for (var i = 0; i < observeTargets.length; i++) {
-      var target = observeTargets[i];
-      if (!target) continue;
+    // 仅在分段器变化时测量。图片加载和普通卡片开合无需重新定位全部滑块。
+    var segObserver = new MutationObserver(function () { scheduleSegmented(false); });
+    document.querySelectorAll('#sort-buttons, #theme-presets, .site-nav').forEach(function (target) {
       segObserver.observe(target, {
-        childList: true,
-        subtree: true,
-        attributes: true,
-        attributeFilter: ['class', 'aria-pressed', 'aria-checked']
+        childList: true, subtree: true, attributes: true,
+        attributeFilter: ['class', 'aria-pressed', 'aria-checked', 'aria-current']
       });
+    });
+    var grid = document.getElementById('grid');
+    if (grid) {
+      var schemeObserver = new MutationObserver(function (records) {
+        for (var i = 0; i < records.length; i++) {
+          var record = records[i];
+          if (record.target === grid || !record.addedNodes.length) continue;
+          var node = record.addedNodes[0];
+          if (node.nodeType === 1 && (node.matches('.perf-scheme-row') ||
+              (node.matches('.card-detail-panel') && node.querySelector('.perf-scheme-options')))) {
+            scheduleSegmented(false);
+            return;
+          }
+        }
+      });
+      schemeObserver.observe(grid, {childList: true, subtree: true});
     }
-
-    window.addEventListener('resize', function () { scheduleSegmented(true); }, { passive: true });
+    var lastWidth = window.innerWidth;
+    window.addEventListener('resize', function () {
+      if (lastWidth === window.innerWidth) return;
+      lastWidth = window.innerWidth;
+      scheduleSegmented(false);
+    }, { passive: true });
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(function () { scheduleSegmented(true); });
     }
@@ -310,12 +330,11 @@
     });
     presetObserver.observe(root, { attributes: true, attributeFilter: ['data-theme-preset', 'data-theme'] });
 
+    canHover.addEventListener('change', initLensFilter);
     if (typeof reduceTransparency.addEventListener === 'function') {
       reduceTransparency.addEventListener('change', function () {
-        if (reduceTransparency.matches) {
-          clearSpot();
-          root.classList.remove('lg-lens-ready');
-        }
+        if (reduceTransparency.matches) clearSpot();
+        initLensFilter();
         scheduleScrollEdges();
       });
     }

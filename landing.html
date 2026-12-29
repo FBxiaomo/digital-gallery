@@ -247,7 +247,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   perspective: 1050px;
   perspective-origin: 50% 50%;
   cursor: grab;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
   user-select: none;
   -webkit-user-select: none;
   mask-image: linear-gradient(to right, transparent, #000 1.5%, #000 98.5%, transparent), linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
@@ -256,6 +256,12 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   -webkit-mask-composite: source-in;
 }
 .showcase-stage.is-dragging { cursor: grabbing; }
+.showcase-ring {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
 .device-card {
   position: absolute;
   top: 50%;
@@ -270,7 +276,6 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   box-shadow: 0 9px 24px rgba(18,24,30,.12), 0 1px 3px rgba(18,24,30,.08);
   color: #191919;
   transform-origin: 50% 50%;
-  will-change: transform, opacity;
 }
 .device-card::after {
   content: "";
@@ -495,6 +500,11 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 }
 .showcase-stage::before { left: 0; mask-image: linear-gradient(90deg, #000, transparent); -webkit-mask-image: linear-gradient(90deg, #000, transparent); }
 .showcase-stage::after { right: 0; mask-image: linear-gradient(270deg, #000, transparent); -webkit-mask-image: linear-gradient(270deg, #000, transparent); }
+.device-card[hidden] { display: none; }
+@media (pointer: coarse), (hover: none), (max-width: 768px), (prefers-reduced-transparency: reduce) {
+  .showcase-stage::before, .showcase-stage::after { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .device-card .edge-echo, .device-card::before { display: none; }
+}
 .device-card .edge-echo {
   position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   opacity: var(--edge-strength, 0); transform: translateX(var(--edge-shift, 0px)) scaleX(var(--edge-stretch, 1.02));
@@ -912,6 +922,7 @@ html[data-page="landing"]:not([data-theme-preset="ocean"]) .lg-scroll-edge-top[d
   var root = document.documentElement;
   var systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var simpleEdges = window.matchMedia('(pointer: coarse), (hover: none), (max-width: 768px), (prefers-reduced-transparency: reduce)');
   var stage = document.getElementById('showcase');
   var categoryFolders = { '手机': 'phones', '平板': 'tablets', '耳机': 'earphones', '充电器': 'chargers', '充电宝': 'powerbanks' };
   var tones = [
@@ -932,7 +943,9 @@ html[data-page="landing"]:not([data-theme-preset="ocean"]) .lg-scroll-edge-top[d
     if (item.image && item.image.indexOf('db/images/') === 0) add(item.image);
     var folder = categoryFolders[item.category];
     if (!folder) return paths;
-    var names = [item.id, item.model, item.name && item.name.replace(/\s+/g, '')].filter(Boolean);
+    var name = item.name && item.name.replace(/\s+/g, '');
+    var preferred = item.category === '手机' || item.category === '平板' ? name : item.model;
+    var names = Array.from(new Set([preferred, item.id, item.model, name].filter(Boolean)));
     names.forEach(function (raw) {
       var capitalized = raw.replace(/(^|-)([a-z])/g, function (match, prefix, letter) { return (prefix || '') + letter.toUpperCase(); });
       var variants = [raw, raw.replace(/-/g, ''), capitalized, capitalized.replace(/-/g, '')];
@@ -996,6 +1009,10 @@ html[data-page="landing"]:not([data-theme-preset="ocean"]) .lg-scroll-edge-top[d
     stage.appendChild(card);
   });
   var cards = Array.prototype.slice.call(stage.querySelectorAll('.device-card'));
+  var rotor = document.createElement('div');
+  rotor.className = 'showcase-ring';
+  rotor.append(...cards);
+  stage.appendChild(rotor);
   var motionButton = document.getElementById('motion-toggle');
   var wallButton = document.getElementById('wall-motion-toggle');
   var wall = document.getElementById('device-wall');
@@ -1076,32 +1093,25 @@ html[data-page="landing"]:not([data-theme-preset="ocean"]) .lg-scroll-edge-top[d
     if (delay) window.setTimeout(function () { el.classList.add('revealed'); }, delay);
     else el.classList.add('revealed');
   }
-  function revealInView() {
-    var limit = window.innerHeight * .92;
-    revealTargets = revealTargets.filter(function (el) {
-      if (el.getBoundingClientRect().top > limit) return true;
-      revealNow(el);
-      return false;
-    });
-    if (!revealTargets.length) {
-      document.removeEventListener('scroll', revealInView);
-      if (revealObserver) revealObserver.disconnect();
-    }
+  if ('IntersectionObserver' in window && !reducedMotion.matches) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        revealObserver.unobserve(entry.target);
+        revealNow(entry.target);
+      });
+    }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+    revealTargets.forEach(function (el) { revealObserver.observe(el); });
+  } else {
+    revealTargets.forEach(function (el) { el.classList.add('revealed'); });
   }
-  var revealObserver = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) { if (entry.isIntersecting) revealNow(entry.target); });
-    revealInView();
-  }, { threshold: 0, rootMargin: '0px 0px -8% 0px' }) : null;
-  revealTargets.forEach(function (el) { if (revealObserver) revealObserver.observe(el); });
-  if (!revealObserver) revealTargets.forEach(revealNow);
-  document.addEventListener('scroll', revealInView, { passive: true });
-  window.setTimeout(revealInView, 60);
 
   var position = cards.length / 2;
   var spacing = 130;
   var frame = 0;
   var lastTime = 0;
   var dragging = false;
+  var dragFrame = 0;
   var paused = reducedMotion.matches;
   var inView = true;
   var startX = 0;
@@ -1166,35 +1176,45 @@ html[data-page="landing"]:not([data-theme-preset="ocean"]) .lg-scroll-edge-top[d
     var perspective = radius * (1 - Math.cos(edge)) / (1 / farScale - 1 / nearScale);
     var w = Math.max(64, step * radius - gap);
     var h = Math.min(w * 1.55, H / (nearScale * 1.08));
-    ring = { radius: radius, camera: perspective / farScale - radius, perspective: perspective, step: step, edge: edge };
+    ring = { radius: radius, z: perspective - perspective / farScale + radius, step: step, edge: edge };
     stage.style.perspective = perspective.toFixed(1) + 'px';
     spacing = (w + gap) * farScale;
     cards.forEach(function (card) {
+      card.removeAttribute('data-slot');
       card.style.width = w.toFixed(1) + 'px';
       card.style.height = h.toFixed(1) + 'px';
     });
   }
   function render() {
+    // 把连续运动交给整个圆环，每张卡片只在跨越循环边界或重排时重新定位。
+    rotor.style.transform = 'translateZ(' + ring.z + 'px) rotateY(' + (position * ring.step) + 'rad)';
     cards.forEach(function (card, index) {
-      var offset = wrappedOffset(index);
-      var theta = offset * ring.step;
-      var distance = Math.abs(theta);
-      var depth = ring.camera + ring.radius * Math.cos(theta);
-      var x = ring.radius * Math.sin(theta);
-      var z = ring.perspective - depth;
-      var edgeFx = Math.max(0, Math.min(1, (distance / ring.edge - .62) / .38));
-      var opacity = distance > ring.edge + ring.step ? 0 : 1;
-      card.style.transform = 'translate(-50%, -50%) translate3d(' + x.toFixed(2) + 'px,0,' + z.toFixed(2) + 'px) rotateY(' + (-theta * 180 / Math.PI).toFixed(2) + 'deg)';
+      const offset = wrappedOffset(index);
+      const theta = offset * ring.step;
+      const distance = Math.abs(theta);
+      const hidden = distance > ring.edge + ring.step;
+      if (card.hidden !== hidden) card.hidden = hidden;
+      if (hidden) return;
+
+      const slot = Math.round(position + offset);
+      if (card.dataset.slot !== String(slot)) {
+        card.dataset.slot = String(slot);
+        card.style.transform = 'translate(-50%, -50%) rotateY(' + (-slot * ring.step) +
+          'rad) translateZ(' + (-ring.radius) + 'px)';
+      }
+      if (simpleEdges.matches) return;
+      const edgeFx = Math.max(0, Math.min(1, (distance / ring.edge - .62) / .38));
       card.style.setProperty('--edge-strength', (edgeFx * .52).toFixed(3));
       card.style.setProperty('--edge-shift', (Math.sign(theta) * edgeFx * 16).toFixed(2) + 'px');
       card.style.setProperty('--edge-stretch', (1 + edgeFx * .22).toFixed(3));
-      var blur = Math.max(0, (edgeFx - .08) / .92 * 1.8);
+      const blur = Math.max(0, (edgeFx - .08) / .92 * 1.8);
       card.style.filter = blur > .02 ? 'blur(' + blur.toFixed(2) + 'px)' : 'none';
-      card.style.opacity = opacity;
-      card.style.zIndex = String(Math.round(100 + distance * 10));
-      card.style.visibility = opacity ? 'visible' : 'hidden';
     });
   }
+  simpleEdges.addEventListener('change', function () {
+    if (simpleEdges.matches) cards.forEach(function (card) { card.style.removeProperty('filter'); });
+    render();
+  });
   function canAnimate() {
     return cards.length > 1 && !reducedMotion.matches && inView && !document.hidden && !dragging && (!paused || Math.abs(velocity) > .000001);
   }
@@ -1273,12 +1293,20 @@ html[data-page="landing"]:not([data-theme-preset="ocean"]) .lg-scroll-edge-top[d
     position = startPosition - (event.clientX - startX) / spacing;
     lastDragX = event.clientX;
     lastDragTime = now;
-    render();
+    if (!dragFrame) dragFrame = requestAnimationFrame(function () {
+      dragFrame = 0;
+      render();
+    });
   }
   stage.addEventListener('pointermove', updateDrag);
   function endDrag(event) {
     if (!dragging || event.pointerId !== activePointer) return;
     if (event.type === 'pointerup') updateDrag(event);
+    if (dragFrame) {
+      cancelAnimationFrame(dragFrame);
+      dragFrame = 0;
+      render();
+    }
     if (event.type === 'pointerup' && dragMoved) {
       autoDirection = dragDirection;
       velocity *= Math.exp(-Math.max(0, performance.now() - lastDragTime) / 90);
@@ -1296,7 +1324,8 @@ html[data-page="landing"]:not([data-theme-preset="ocean"]) .lg-scroll-edge-top[d
   stage.addEventListener('pointerup', endDrag);
   stage.addEventListener('pointercancel', endDrag);
   stage.addEventListener('lostpointercapture', endDrag);
-  window.addEventListener('resize', measure, { passive: true });
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(stage);
+  else window.addEventListener('resize', measure, { passive: true });
   document.addEventListener('visibilitychange', function () {
     if (document.hidden && dragging) endDrag({ type: 'pointercancel', pointerId: activePointer });
     velocity = paused ? 0 : autoDirection * autoSpeed;
@@ -1324,6 +1353,7 @@ html[data-page="landing"]:not([data-theme-preset="ocean"]) .lg-scroll-edge-top[d
       velocity = 0;
       position = cards.length / 2;
       root.classList.remove('has-motion');
+      if (revealObserver) revealObserver.disconnect();
       revealTargets.forEach(function (el) { el.classList.add('revealed'); });
       stopAnimation();
       render();
@@ -1358,8 +1388,9 @@ html[data-page="landing"]:not([data-theme-preset="ocean"]) .lg-scroll-edge-top[d
     svg.appendChild(probe);
     var total = probe.getComputedTextLength();
     var origin = 580 - total / 2;
+    var offsets = wmLetters.map(function (_, index) { return probe.getStartPositionOfChar(index).x; });
     wmLetters.forEach(function (letter, index) {
-      letter.setAttribute('x', (origin + probe.getStartPositionOfChar(index).x).toFixed(3));
+      letter.setAttribute('x', (origin + offsets[index]).toFixed(3));
     });
     svg.removeChild(probe);
     measureWordmark();

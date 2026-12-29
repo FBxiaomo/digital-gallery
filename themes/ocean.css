@@ -187,9 +187,11 @@ html[data-page="index"][data-theme-preset="ocean"] .card:not(.expanded) {
   box-shadow: var(--formgrid-shadow-soft);
 }
 
-html[data-page="index"][data-theme-preset="ocean"] .card:not(.expanded):hover {
-  transform: translateY(-1px);
-  box-shadow: var(--formgrid-shadow-hover);
+@media (hover:hover) and (pointer:fine) {
+  html[data-page="index"][data-theme-preset="ocean"] .card:not(.expanded):hover {
+    transform: translateY(-1px);
+    box-shadow: var(--formgrid-shadow-hover);
+  }
 }
 
 html[data-page="index"][data-theme-preset="ocean"] .card.expanded:hover { transform: none; }

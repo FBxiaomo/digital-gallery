@@ -3700,6 +3700,7 @@ var phones = [
   },
   {
     "id": "iqoo-15",
+    "image": "db/images/phones/iqoo15.webp",
     "processor_id": "sd8elite5",
     "category": "手机",
     "name": "iQOO 15",
